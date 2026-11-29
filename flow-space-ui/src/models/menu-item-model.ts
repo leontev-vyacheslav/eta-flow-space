@@ -12,6 +12,8 @@ export type MenuItemModel = {
 
   visible?: boolean;
 
+  disabled?: boolean;
+
   textColor? : string;
 
   textFontWeight? : string;

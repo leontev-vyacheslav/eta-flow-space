@@ -1,16 +1,18 @@
 import type { IPopupOptions } from 'devextreme-react/popup';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Popup as PopupRef } from 'devextreme-react/popup';
 import { AppDataProvider, useAppData } from '../../../contexts/app-data/app-data';
 import { SharedAreaProvider } from '../../../contexts/shared-area';
 import { AdditionalMenuIcon, RefreshIcon } from '../../../constants/app-icons';
 import type { DeviceModel } from '../../../models/flows/device-model';
 import type { MenuItemModel } from '../../../models/menu-item-model';
+import type { WeatherForecastModel } from '../../../models/weather-forecast-model';
 import { useScreenSize } from '../../../utils/media-query';
 import AppModalPopup from '../app-modal-popup/app-modal-popup';
 import { RootDialogService } from '../root-dialog-service';
 import { WeatherForecastDialogTitle } from './weather-forecast-dialog-title';
 import { getQuickGuid } from '../../../utils/uuid';
+import { WeatherForecastContent } from './weather-forecast-content';
 
 type WeatherForecastDialogParams = {
     objectLocationId: number;
@@ -23,6 +25,8 @@ const WeatherForecastDialog = ({ objectLocationId, device, ...props }: Pick<IPop
     const isCompact = isXSmall || isSmall;
     const popupRef = useRef<PopupRef>(null);
     const [refreshToken, setRefreshToken] = useState(getQuickGuid());
+    const [forecast, setForecast] = useState<WeatherForecastModel>();
+    const [loadState, setLoadState] = useState<'loading' | 'ready' | 'error'>('loading');
     const [dialogSize, setDialogSize] = useState<Pick<IPopupOptions, 'width' | 'height'>>(() => {
         try {
             const size = JSON.parse(localStorage.getItem('weatherForecastDialogSize') ?? 'null');
@@ -35,6 +39,11 @@ const WeatherForecastDialog = ({ objectLocationId, device, ...props }: Pick<IPop
         return { width: 640, height: 480 };
     });
 
+    const refreshForecast = useCallback(() => {
+        setLoadState('loading');
+        setRefreshToken(getQuickGuid());
+    }, []);
+
     const menuItems = useMemo<MenuItemModel[]>(() => [
         {
             icon: () => <AdditionalMenuIcon size={20} color='black' />,
@@ -42,20 +51,29 @@ const WeatherForecastDialog = ({ objectLocationId, device, ...props }: Pick<IPop
                 {
                     icon: () => <RefreshIcon size={20} />,
                     text: 'Обновить...',
-                    onClick: () => {
-                        setRefreshToken(getQuickGuid());
-                    }
+                    disabled: loadState === 'loading',
+                    onClick: refreshForecast
                 }
             ]
         }
-    ], []);
+    ], [loadState, refreshForecast]);
 
     useEffect(() => {
         let cancelled = false;
 
-        getWeatherForecastAsync(objectLocationId).then(forecast => {
-            if (!cancelled && forecast) {
-                console.log('Weather forecast:', forecast);
+        getWeatherForecastAsync(objectLocationId, true).then(result => {
+            if (cancelled) {
+                return;
+            }
+            if (result) {
+                setForecast(result);
+                setLoadState('ready');
+            } else {
+                setLoadState('error');
+            }
+        }).catch(() => {
+            if (!cancelled) {
+                setLoadState('error');
             }
         });
 
@@ -65,6 +83,7 @@ const WeatherForecastDialog = ({ objectLocationId, device, ...props }: Pick<IPop
     return (
         <AppModalPopup
             ref={popupRef}
+            wrapperAttr={{ class: 'app-popup weather-forecast-popup' }}
             title='Прогноз погоды'
             titleRender={() => <WeatherForecastDialogTitle device={device} popupRef={popupRef} menuItems={menuItems} />}
             showCloseButton={false}
@@ -94,7 +113,9 @@ const WeatherForecastDialog = ({ objectLocationId, device, ...props }: Pick<IPop
             }}
             hideOnOutsideClick
             {...props}
-        />
+        >
+            <WeatherForecastContent forecast={forecast} loading={loadState === 'loading'} error={loadState === 'error'} onRetry={refreshForecast} />
+        </AppModalPopup>
     );
 };
 

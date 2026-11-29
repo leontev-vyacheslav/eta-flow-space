@@ -48,6 +48,7 @@ export type GetMnemoschemaStylesheetsAsyncFunc = (
 ) => Promise<string | null | undefined>;
 export type GetWeatherForecastAsyncFunc = (
   objectLocationId: number,
+  suppressShowError?: boolean,
 ) => Promise<WeatherForecastModel | undefined>;
 
 export type AppDataContextFlowEndpointsModel = {
@@ -240,7 +241,7 @@ export const useFlowData = () => {
   );
 
   const getWeatherForecastAsync = useCallback<GetWeatherForecastAsyncFunc>(
-    async (objectLocationId: number) => {
+    async (objectLocationId: number, suppressShowError: boolean = false) => {
       const response = await authHttpRequest(
         {
           url: `${routes.host}${routes.weatherForecast}`,
@@ -248,6 +249,8 @@ export const useFlowData = () => {
           params: { objectLocationId },
         },
         true,
+        false,
+        suppressShowError,
       );
 
       if (response && response.status === HttpConstants.StatusCodes.Ok) {

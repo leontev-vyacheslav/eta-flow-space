@@ -33,6 +33,7 @@ export default defineConfig({
         { name: 'memory', testMatch: /memory\.spec\.ts/ },
         // These checks create and sign out their own sessions, including on phones.
         { name: 'map', testMatch: /map\.spec\.ts/ },
+        { name: 'weather', testMatch: /weather-forecast\.spec\.ts/ },
         // last: signing out ends the session on the server
         { name: 'sign-out', testMatch: /sign-out\.spec\.ts/, dependencies: ['smoke'] },
     ],

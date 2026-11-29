@@ -97,6 +97,13 @@ session, signs out afterward, and keeps raw snapshots in memory. Run it with
 `E2E_MEMORY_AUDIT=1 npx playwright test --project=memory`. This checks retained template handlers;
 it does not replace a long-running test on an affected user's browser and hardware.
 
+The weather forecast checks use fixture forecast responses while the dashboard reads through
+the existing API tunnel. They cover date selection, location-local times, expandable details,
+refresh, scrolling and error recovery on desktop and phones. Run
+`npx playwright test --project=weather`; each check signs out its viewing session.
+Formatting and timezone cases run separately with
+`node --test --test-isolation=none e2e/weather-forecast.test.ts`.
+
 ## Build and deployment
 
 The production image (`Dockerfile.ui`) builds the app and serves `dist/` with nginx (`nginx.conf`).
