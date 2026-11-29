@@ -35,7 +35,7 @@ export function WeatherForecastItem({ item, timezoneOffset }: { item: OpenWeathe
                 <span className='weather-forecast-secondary'>
                     <WeatherForecastWind wind={item.wind} />
                     <span className='weather-forecast-measure'>
-                        <WiRaindrops aria-hidden='true' />
+                        <WiRaindrops className='weather-forecast-precipitation-icon' aria-hidden='true' />
                         <span>Осадки: {formatForecastProbability(item.pop)} · {formatForecastNumber(precipitation)}{precipitation !== undefined ? ' мм' : ''}</span>
                     </span>
                 </span>
