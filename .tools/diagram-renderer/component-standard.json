@@ -21,8 +21,8 @@
     "hitbox": { "width": 27, "height": 27, "radius": 3, "offsetX": 9, "offsetY": 36 },
     "artwork": { "offsetX": 11, "offsetY": 37 },
     "fontSize": 8, "temperature": { "offsetX": 41, "baselineOffsetY": 46 },
-    "description": { "offsetX": 41, "offsetY": 49, "height": 19, "lineHeight": 9, "maxLines": 2 },
-    "clip": { "offsetX": 38, "offsetY": 35, "height": 33 },
+    "description": { "offsetX": 41, "offsetY": 49, "width": 65, "height": 19, "lineHeight": 9, "maxLines": 2 },
+    "clip": { "offsetX": 38, "offsetY": 35, "width": 68, "height": 33 },
     "missingOpacity": 0.4
   },
   "tank": { "reference": "nurlat-5-boiler-room", "width": 32, "height": 80, "topRadius": 10, "bottomRadius": 0, "bodyPath": "M0 80V10A10 10 0 0 1 10 0H22A10 10 0 0 1 32 10V80Z", "strokeWidth": 1, "fillColor": "#FFFFFF", "waterColor": "#0083CD", "levelMin": 0, "levelMax": 100, "waterPath": "M16 80V0", "waterStrokeWidth": 32, "missingLabel": "", "readingPlacement": "separate-instrument" },

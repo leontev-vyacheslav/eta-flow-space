@@ -26,7 +26,7 @@ The application retains its existing fit, zoom and pan behavior.
   two diesel-valve modes. Supply readings intentionally mirror their process instruments;
   labels retain Tsarevo-2's names rather than importing Spring-2 instrument tags.
   The widened final card retains the preceding right edge at **x=786.2**.
-  The weather description uses a **62-unit** column to keep clear of the shifted first card.
+  The weather description uses the shared **65-unit** column before the shifted first card.
 - The main process is inside **`translate(130 -40)`**, raised another **20 native pixels**
   from the preceding layout. The coordinates below are process-local unless marked canvas.
   Equipment dimensions and the boiler/network/source-water bank spacing are preserved. The gas and В1 inlets,
@@ -141,10 +141,10 @@ The outdoor controller temperature remains `tempOutAir`, separate from cached `w
 The station reuses Spring-2's exact Nurlat-style artwork, black **0.5-unit** strokes and
 non-interactive decorations. The **27 × 27** transparent hitbox is at canvas **(19,46)**,
 artwork at **(21,47)**, temperature anchor **(51,56)**, and description box **(51,59)**,
-**62 × 19**, narrowed **20 units** alongside the card row’s leftward shift. These are the shared offsets
-from the header's **(10,10)** origin. The first card at **x=116.8** leaves **3.8 units** after the text box;
+**65 × 19** as of **29 November 2026**, matching all weather description boxes. These are the shared offsets
+from the header's **(10,10)** origin. The first card at **x=116.8** leaves **0.8 units** after the text box;
 both temperature and description use **8 px**, with **9-unit** line height and two-line clamping.
-The clip starts at **(48,45)** and ends at **(113,78)**, clearing the first card and panel edge.
+The clip starts at **(48,45)** and ends at **(116,78)**, clearing the first card and panel edge.
 
 The icon lists **description, temp, pressure, humidity, wind.speed, wind.deg, wind.gust**;
 the description opens its full text. Weather is owned by **tsarevo2-boiler-room**. Missing weather

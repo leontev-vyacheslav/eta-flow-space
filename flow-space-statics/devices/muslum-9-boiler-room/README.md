@@ -242,7 +242,7 @@ and opens no empty popover. Nullable values display a dash; absent wind/gust fie
 See the [verification and deployment notes](../../../.reports/2026-11-20-b-weather/README.md).
 
 The weather column now shows **temperature first**, at **(54, 53.8)**, followed by a
-multiline description in a **47 × 19** box at **(54, 56.8)**. Both use the user's **8 px**
+multiline description in a **65 × 19** box at **(54, 56.8)**. Both use the user's **8 px**
 font. The description uses 9-unit line spacing and wraps to at most two lines. When it still exceeds
 the available space, an ellipsis indicates the remaining text. Clicking the description or tapping
 the station icon shows the full value in the existing popover. Missing values remain blank.

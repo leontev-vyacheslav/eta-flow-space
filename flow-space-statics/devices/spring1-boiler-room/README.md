@@ -40,7 +40,7 @@ retain their existing meanings and behavior. Weather schema fields are optional 
 The icon follows the user's latest Nurlat-5 reference, translated by **(-96, 4)** in this header.
 Its effective hitbox is **(-83, 48)**, size **27 × 27**, with artwork at **(-81, 49)**.
 The weather column now shows **temperature first**, at **(-51, 58)**, followed by a
-multiline description in a **180 × 19** box at **(-51, 61)**. Both use the user's **8 px**
+multiline description in a **65 × 19** box at **(-51, 61)**. Both use the user's **8 px**
 font. The description uses 9-unit line spacing and wraps to at most two lines. When it still exceeds
 the available space, an ellipsis indicates the remaining text. Clicking the description or tapping
 the station icon shows the full value in the existing popover. Missing values remain blank.

@@ -348,7 +348,7 @@ header frame's top-left corner, after every ancestor transform:
 | Transparent click target | (+9, +36) | 27 × 27; radius 3; transparent fill/stroke |
 | Station artwork origin | (+11, +37) | Original reference artwork, translated without scaling |
 | Temperature anchor | (+41, +46) | Left-aligned baseline; 8 px |
-| Description box origin | (+41, +49) | 19 units high; site-specific width; 8 px |
+| Description box origin | (+41, +49) | 65 × 19; 8 px |
 | Readout clip origin | (+38, +35) | 33 units high; right edge matches description box |
 
 Temperature appears **first**, with the description **below**. Use the schema-formatted
@@ -359,16 +359,19 @@ an SVG `foreignObject` containing an XHTML `div`: `Roboto,Arial,sans-serif`, **8
 ends with an ellipsis; its complete value remains in the popover. Keep the clip large
 enough for both lines and bold hover text. Do not shrink the agreed font to fit.
 
-Description width follows the space before the first card; it is not a universal
-45- or 50-unit limit. These are the current local layouts, in effective root coordinates:
+As requested on **29 November 2026**, every `weather-description-box` is **65 units**
+wide. Its readout clip is **68 units** wide, including the 3-unit left inset. Existing
+coordinates and neighboring cards retain their positions. These are the current local layouts,
+in effective root coordinates:
 
 | Diagrams | Header frame origin | Hitbox origin | Artwork origin | Temperature baseline | Description origin | Description width |
 |---|---|---|---|---|---|---:|
 | Gagarin, Komarova, Kirov | (4, 8) | (13, 44) | (15, 45) | (45, 54) | (45, 57) | 65 |
-| Nurlat-5 | (4, 8) | (13, 44) | (15, 45) | (45, 54) | (45, 57) | 45 |
-| Muslum-7/9 | (13, 7.8) | (22, 43.8) | (24, 44.8) | (54, 53.8) | (54, 56.8) | 47 |
-| Spring-1 | (-92, 12) | (-83, 48) | (-81, 49) | (-51, 58) | (-51, 61) | 180 |
-| Spring-2 | (-92, 12) | (-83, 48) | (-81, 49) | (-51, 58) | (-51, 61) | 82 |
+| Nurlat-5 | (4, 8) | (13, 44) | (15, 45) | (45, 54) | (45, 57) | 65 |
+| Muslum-7/9 | (13, 7.8) | (22, 43.8) | (24, 44.8) | (54, 53.8) | (54, 56.8) | 65 |
+| Spring-1 | (-92, 12) | (-83, 48) | (-81, 49) | (-51, 58) | (-51, 61) | 65 |
+| Spring-2 | (-92, 12) | (-83, 48) | (-81, 49) | (-51, 58) | (-51, 61) | 65 |
+| Tsarevo-2, Statum | (10, 10) | (19, 46) | (21, 47) | (51, 56) | (51, 59) | 65 |
 
 Spring-1's weather group uses `translate(-96 4)`. Spring-2 uses `translate(-26 4)`
 inside the header's `translate(-70 0)`. Preserve these ownership/layout arrangements

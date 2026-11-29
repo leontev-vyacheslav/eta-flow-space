@@ -34,6 +34,11 @@ application fit, zoom or pan behavior.
 
 ## State and interaction contract
 
+As of **29 November 2026**, the weather description box follows the shared **65 × 19**
+size at canvas **(51,59)**. Its **68 × 33** readout clip ends at **(116,78)**;
+the existing first header card starts at **x=116.8**. Weather position, fonts,
+bindings and card geometry are preserved.
+
 All **101 unique displayed property paths** resolve against Statum's schema. The schema
 retains exactly three boilers, three boiler valves and three ЩУК links, plus its existing
 pump enum definitions. Statum's collector maps network-pump alarms directly to their own

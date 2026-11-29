@@ -97,8 +97,8 @@ and the profile's `weather` section. Reuse Nurlat-5's current fixed station artw
 black 0.5-unit strokes and 27 × 27 transparent hitbox. Place the complete block using
 the documented header-relative offsets; measure through all ancestor transforms.
 Temperature comes first with a two-line wrapped description below, both at 8 px.
-Choose description width from available space before the first card, preserving the
-site's layout. The guide records existing site coordinates and the Spring translations.
+Use the shared 65-unit description width and 68-unit readout clip, preserving the
+site's positions. The guide records existing site coordinates and the Spring translations.
 Use the latest temperature-first implementation ahead of older report screenshots.
 
 Preserve ordered weather properties, controller ownership, blank missing labels,

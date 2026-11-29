@@ -136,7 +136,7 @@
 			</path>
 		</g>
 
-<clipPath id="weather-readout-clip"><rect x="42" y="43" width="65" height="33"/></clipPath>
+<clipPath id="weather-readout-clip"><rect x="42" y="43" width="68" height="33"/></clipPath>
 </defs>
 <g id="other-parameters">
 <rect id="other-parameters-frame" x="10" y="10" width="785" height="70" rx="10" class="card"/>
@@ -156,7 +156,7 @@
 			</g>
 			<g id="weather-readout" clip-path="url(#weather-readout-clip)">
 				<g id="weather-temperature-slot" data-state="states['statum-boiler-room'].weather.description;states['statum-boiler-room'].weather.temp;states['statum-boiler-room'].weather.pressure;states['statum-boiler-room'].weather.humidity;states['statum-boiler-room'].weather.wind.speed;states['statum-boiler-room'].weather.wind.deg;states['statum-boiler-room'].weather.wind.gust" data-colorizer-hint="none" data-state-eval="element.style.visibility = states['statum-boiler-room'].weather ? (states['statum-boiler-room'].weather.temp === null || states['statum-boiler-room'].weather.temp === undefined ? 'hidden' : 'visible') : 'hidden';"><text id="weather-temperature" x="45" y="54" font-size="8px" data-state="states['statum-boiler-room'].weather.temp" data-state-eval="if (value === null || value === undefined) { element.textContent = ''; }"></text></g>
-				<g id="weather-description-slot" data-state="states['statum-boiler-room'].weather.description;states['statum-boiler-room'].weather.temp;states['statum-boiler-room'].weather.pressure;states['statum-boiler-room'].weather.humidity;states['statum-boiler-room'].weather.wind.speed;states['statum-boiler-room'].weather.wind.deg;states['statum-boiler-room'].weather.wind.gust" data-colorizer-hint="none" data-state-eval="element.style.visibility = states['statum-boiler-room'].weather ? (states['statum-boiler-room'].weather.description === null || states['statum-boiler-room'].weather.description === undefined ? 'hidden' : 'visible') : 'hidden';"><foreignObject id="weather-description-box" pointer-events="all" data-state="states['statum-boiler-room'].weather.description" x="45" y="57" width="62" height="19">
+				<g id="weather-description-slot" data-state="states['statum-boiler-room'].weather.description;states['statum-boiler-room'].weather.temp;states['statum-boiler-room'].weather.pressure;states['statum-boiler-room'].weather.humidity;states['statum-boiler-room'].weather.wind.speed;states['statum-boiler-room'].weather.wind.deg;states['statum-boiler-room'].weather.wind.gust" data-colorizer-hint="none" data-state-eval="element.style.visibility = states['statum-boiler-room'].weather ? (states['statum-boiler-room'].weather.description === null || states['statum-boiler-room'].weather.description === undefined ? 'hidden' : 'visible') : 'hidden';"><foreignObject id="weather-description-box" pointer-events="all" data-state="states['statum-boiler-room'].weather.description" x="45" y="57" width="65" height="19">
 					<div xmlns="http://www.w3.org/1999/xhtml" id="weather-description" style="font-family:Roboto,Arial,sans-serif;font-size:8px;line-height:9px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;white-space:normal;pointer-events:none;" data-state="states['statum-boiler-room'].weather.description" data-state-eval="element.textContent = value === null || value === undefined ? '' : value;"></div>
 				</foreignObject></g>
 			</g>

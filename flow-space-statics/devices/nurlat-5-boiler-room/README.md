@@ -136,7 +136,7 @@ readings display **—** with their units. Hover uses the existing yellow outlin
 normal appearance on pointer leave. Other top-panel cards and bindings remain unchanged.
 
 The weather column now shows **temperature first**, at **(45, 54)**, followed by a
-multiline description in a **45 × 19** box at **(45, 57)**. Both use the user's **8 px**
+multiline description in a **65 × 19** box at **(45, 57)**. Both use the user's **8 px**
 font. The description uses 9-unit line spacing and wraps to at most two lines. When it still exceeds
 the available space, an ellipsis indicates the remaining text. Clicking the description or tapping
 the station icon shows the full value in the existing popover. Missing values remain blank.

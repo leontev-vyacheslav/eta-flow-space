@@ -80,7 +80,7 @@ a **27 × 27** transparent hitbox and **8 px** text: temperature above a descrip
 wrapped to two lines. The profile's `weather` section records header-relative offsets,
 hitbox geometry, text/clip dimensions and missing-data opacity. Follow the
 [weather station guide](../../.docs/mnemoschema-components.md#weather-station) for
-site-specific widths, translations, bindings, controller ownership and browser checks.
+the shared 65-unit description width, site-specific translations, bindings, controller ownership and browser checks.
 
 Water tanks/vessels default to **32 × 80**, with **10-unit top corners**, a flat
 bottom and solid **#0083CD** fill driven by level (0–100%). Nurlat-5 is the first
