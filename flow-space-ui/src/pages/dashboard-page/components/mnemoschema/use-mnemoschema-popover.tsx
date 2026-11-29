@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { useDashboardPage } from "../../dashboard-page-context"
 import dxPopover from "devextreme/ui/popover";
-import { DashboardIcon, GraphIcon, HelpIcon, JsonIcon, TypeIcon, VariableIcon } from "../../../../constants/app-icons";
+import { DashboardIcon, GraphIcon, HelpIcon, JsonIcon, TypeIcon, VariableIcon, WeatherForecastIcon } from "../../../../constants/app-icons";
 import type { SchemaTypeInfoPropertiesChainModel } from "../../../../helpers/data-helper";
 import { showAlertDialog } from "../../../../utils/dialogs";
 import { formatDateTime, formatNumber, getEnumDescription, isDateTime } from "../../../../helpers/state-value-format";
@@ -10,6 +10,7 @@ import { formatDateTime, formatNumber, getEnumDescription, isDateTime } from "..
 import './mnemoschema-popover.scss';
 import { graphService } from "../../../../components/dialogs/graph-dialog/graph-dialog";
 import { jsonViewService } from "../../../../components/dialogs/json-view-dialog/json-view-service";
+import { weatherForecastService } from "../../../../components/dialogs/weather-forecast-dialog/weather-forecast-dialog";
 import { selectIsAdmin } from "../../../../contexts/auth-selectors";
 import { useAuthStore } from "../../../../contexts/auth-store";
 import { useAppData } from "../../../../contexts/app-data/app-data";
@@ -34,7 +35,7 @@ function parseDataStateAttributesWithRegex(dataStateAttr: string): { deviceCode:
 
 export const useMnemoschemaPopover = () => {
     const isAdmin = useAuthStore(selectIsAdmin);
-    const { getDeviceByCodeAsync } = useAppData();
+    const { getDeviceAsync, getDeviceByCodeAsync } = useAppData();
     const { schemasTypeInfoPropertiesChain, dataschemas, device } = useDashboardPage();
     const popoverInstance = useRef<dxPopover<any>>(null);
     const escapeHandlerRef = useRef<((e: KeyboardEvent) => void) | null>(null); // Track the handler
@@ -52,6 +53,18 @@ export const useMnemoschemaPopover = () => {
             graphService.show({ device: graphDevice, schemaTypeInfos: [propertyInfo] });
         }
     }, [getDeviceByCodeAsync]);
+
+    const showWeatherForecast = useCallback(async (deviceCode: string) => {
+        popoverInstance.current?.hide();
+        const targetDevice = device?.code === deviceCode ? device : device?.linkedDevices.find(linkedDevice => linkedDevice.code === deviceCode);
+        if (!targetDevice) {
+            return;
+        }
+        const forecastDevice = targetDevice === device ? device : await getDeviceAsync(targetDevice.id);
+        if (forecastDevice?.objectLocation) {
+            weatherForecastService.show({ objectLocationId: forecastDevice.objectLocation.id, device: forecastDevice });
+        }
+    }, [device, getDeviceAsync]);
 
     const showEnumReference = useCallback((deviceCode: string, propertyInfo: SchemaTypeInfoPropertiesChainModel) => {
         const enumDescriptions: Record<string, string> = dataschemas?.[deviceCode]?.$defs?.[propertyInfo.typeInfo!.typeName]?.enumDescriptions ?? {};
@@ -230,11 +243,24 @@ export const useMnemoschemaPopover = () => {
             }
         }
 
+        const weatherDeviceCode = target.id === 'weather-icon-hitbox' ? Object.keys(propertyInfosDict)[0] : undefined;
+
         return (
-            <PropertyInfoTable propertyInfosDict={propertyInfosDict} formattedValues={formattedValues}
-                withStateJson={(target.getAttribute('href') ?? target.getAttribute('xlink:href')) === '#infoIcon'} />
+            <>
+                <PropertyInfoTable propertyInfosDict={propertyInfosDict} formattedValues={formattedValues}
+                    withStateJson={(target.getAttribute('href') ?? target.getAttribute('xlink:href')) === '#infoIcon'} />
+                {weatherDeviceCode &&
+                    <button
+                        type='button'
+                        className='mnemoschema-weather-forecast-link'
+                        disabled={weatherDeviceCode === device?.code && !device.objectLocation}
+                        onClick={() => showWeatherForecast(weatherDeviceCode)}>
+                        <WeatherForecastIcon size={16} aria-hidden='true' />
+                        <span>Прогноз погоды</span>
+                    </button>}
+            </>
         );
-    }, [PropertyInfoTable, dataschemas, isAdmin, showEnumReference]);
+    }, [PropertyInfoTable, dataschemas, device, isAdmin, showEnumReference, showWeatherForecast]);
 
     useEffect(() => {
         return () => {

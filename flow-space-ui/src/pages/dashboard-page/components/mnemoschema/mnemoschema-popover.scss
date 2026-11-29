@@ -1,3 +1,5 @@
+@use '../../../../themes/generated/variables.base.scss' as theme;
+
 .mnemoschema-popover .dx-popup-content {
     padding: 22px 22px;
 }
@@ -8,6 +10,29 @@
 
 
 .mnemoschema-popover {
+    .mnemoschema-weather-forecast-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 12px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: theme.$base-accent;
+        font: inherit;
+        text-decoration: underline;
+        cursor: pointer;
+
+        &:disabled {
+            color: #757575;
+            cursor: default;
+        }
+
+        svg {
+            flex-shrink: 0;
+        }
+    }
+
     a.popup-close-button {
         position: absolute;
         top: 3px;
