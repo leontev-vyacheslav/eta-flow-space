@@ -1,21 +1,54 @@
 import type { IPopupOptions } from 'devextreme-react/popup';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Popup as PopupRef } from 'devextreme-react/popup';
 import { AppDataProvider, useAppData } from '../../../contexts/app-data/app-data';
 import { SharedAreaProvider } from '../../../contexts/shared-area';
+import { AdditionalMenuIcon, RefreshIcon } from '../../../constants/app-icons';
+import type { DeviceModel } from '../../../models/flows/device-model';
+import type { MenuItemModel } from '../../../models/menu-item-model';
 import { useScreenSize } from '../../../utils/media-query';
 import AppModalPopup from '../app-modal-popup/app-modal-popup';
 import { RootDialogService } from '../root-dialog-service';
+import { WeatherForecastDialogTitle } from './weather-forecast-dialog-title';
+import { getQuickGuid } from '../../../utils/uuid';
 
-type WeatherForecastDialogParams = { objectLocationId: number };
+type WeatherForecastDialogParams = {
+    objectLocationId: number;
+    device?: Pick<DeviceModel, 'id' | 'name'>;
+};
 
-const WeatherForecastDialog = ({ objectLocationId, ...props }: Pick<IPopupOptions, 'onHidden'> & WeatherForecastDialogParams) => {
+const WeatherForecastDialog = ({ objectLocationId, device, ...props }: Pick<IPopupOptions, 'onHidden'> & WeatherForecastDialogParams) => {
     const { getWeatherForecastAsync } = useAppData();
     const { isXSmall, isSmall } = useScreenSize();
     const isCompact = isXSmall || isSmall;
-    const [dialogSize, setDialogSize] = useState<Pick<IPopupOptions, 'width' | 'height'>>({
-        width: '80%',
-        height: '80%'
+    const popupRef = useRef<PopupRef>(null);
+    const [refreshToken, setRefreshToken] = useState(getQuickGuid());
+    const [dialogSize, setDialogSize] = useState<Pick<IPopupOptions, 'width' | 'height'>>(() => {
+        try {
+            const size = JSON.parse(localStorage.getItem('weatherForecastDialogSize') ?? 'null');
+            if (Number.isFinite(size?.width) && size.width > 0 && Number.isFinite(size?.height) && size.height > 0) {
+                return { width: size.width, height: size.height };
+            }
+        } catch {
+            // Ignore malformed saved dimensions and use the initial size.
+        }
+        return { width: 640, height: 480 };
     });
+
+    const menuItems = useMemo<MenuItemModel[]>(() => [
+        {
+            icon: () => <AdditionalMenuIcon size={20} color='black' />,
+            items: [
+                {
+                    icon: () => <RefreshIcon size={20} />,
+                    text: 'Обновить...',
+                    onClick: () => {
+                        setRefreshToken(getQuickGuid());
+                    }
+                }
+            ]
+        }
+    ], []);
 
     useEffect(() => {
         let cancelled = false;
@@ -27,20 +60,37 @@ const WeatherForecastDialog = ({ objectLocationId, ...props }: Pick<IPopupOption
         });
 
         return () => { cancelled = true; };
-    }, [getWeatherForecastAsync, objectLocationId]);
+    }, [getWeatherForecastAsync, objectLocationId, refreshToken]);
 
     return (
         <AppModalPopup
+            ref={popupRef}
             title='Прогноз погоды'
+            titleRender={() => <WeatherForecastDialogTitle device={device} popupRef={popupRef} menuItems={menuItems} />}
+            showCloseButton={false}
             width={isCompact ? '95%' : dialogSize.width}
             height={isCompact ? '80%' : dialogSize.height}
+            maxWidth='95%'
+            maxHeight='95%'
             dragEnabled={!isCompact}
             resizeEnabled={!isCompact}
             onWidthChange={(width) => {
-                setDialogSize(size => ({ ...size, width }));
+                if (!isCompact) {
+                    setDialogSize(size => ({ ...size, width }));
+                }
             }}
             onHeightChange={(height) => {
-                setDialogSize(size => ({ ...size, height }));
+                if (!isCompact) {
+                    setDialogSize(size => ({ ...size, height }));
+                }
+            }}
+            onResizeEnd={(e) => {
+                if (!isCompact) {
+                    localStorage.setItem('weatherForecastDialogSize', JSON.stringify({
+                        width: e.width,
+                        height: e.height
+                    }));
+                }
             }}
             hideOnOutsideClick
             {...props}
