@@ -104,6 +104,15 @@ refresh, scrolling and error recovery on desktop and phones. Run
 Formatting and timezone cases run separately with
 `node --test --test-isolation=none e2e/weather-forecast.test.ts`.
 
+## Dialog headers
+
+Weather forecasts, emergency logs and graphs share `AppDialogTitle` in
+`src/components/dialogs/app-dialog-title/`. It renders the title, optional device name (with ID for
+admins), menu and close control. Supply `fallbackSubtitle` for a dialog without a device, such as
+«Все устройства», and `onClose` to keep popup references in the caller. Extra controls go in
+`actions`; `GraphDialogTitle` owns the graph parameter selector and its context.
+Shared styles truncate long captions and device names while keeping the menu controls accessible.
+
 ## Build and deployment
 
 The production image (`Dockerfile.ui`) builds the app and serves `dist/` with nginx (`nginx.conf`).

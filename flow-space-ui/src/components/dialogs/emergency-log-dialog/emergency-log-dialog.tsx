@@ -5,7 +5,7 @@ import type { MenuItemModel } from '../../../models/menu-item-model';
 import { AdditionalMenuIcon, DateRangeIcon, GroupedList, OneHourIcon, RefreshIcon, TwentyFourHourIcon, UngroupedList } from '../../../constants/app-icons';
 import { useEffect, useMemo, useRef } from 'react';
 import { Popup as PopupRef } from "devextreme-react/popup";
-import { EmergencyLogDialogTitle } from './emergency-log-dialog-title';
+import { AppDialogTitle } from '../app-dialog-title/app-dialog-title';
 import { getQuickGuid } from '../../../utils/uuid';
 import { EmergencyLogDialogContextProvider, useEmergencyLogDialog } from './emergency-log-dialog-context';
 import type { EmergencyLogDialogProps } from '../../../models/emergency-log-dialog-props';
@@ -76,7 +76,13 @@ const EmergencyLogDialogInternal = (props: EmergencyLogDialogProps) => {
             ref={popupRef}
             width={isXSmall || isSmall ? '95%' : undefined}
             height={isXSmall || isSmall ? '80%' : undefined}
-            titleRender={() => <EmergencyLogDialogTitle device={props.device} popupRef={popupRef} menuItems={menuItems} />}
+            titleRender={() => <AppDialogTitle
+                title='Журнал аварий'
+                device={props.device}
+                fallbackSubtitle='Все устройства'
+                menuItems={menuItems}
+                onClose={() => { popupRef.current?.instance.hide(); }}
+            />}
             dragEnabled={!(isXSmall || isSmall)}
             resizeEnabled
             hideOnOutsideClick

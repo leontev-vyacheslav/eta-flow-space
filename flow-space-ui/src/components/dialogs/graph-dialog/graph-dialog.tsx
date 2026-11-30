@@ -78,7 +78,12 @@ const GraphDialogInternal = (props: GraphDialogProps) => {
             ref={popupRef}
             width={isXSmall || isSmall ? '95%' : undefined}
             height={isXSmall || isSmall ? '80%' : undefined}
-            titleRender={() => <GraphDialogTitle device={props.device} popupRef={popupRef} menuItems={menuItems} schemaTypeInfos={props.schemaTypeInfos} />}
+            titleRender={() => <GraphDialogTitle
+                device={props.device}
+                menuItems={menuItems}
+                schemaTypeInfos={props.schemaTypeInfos}
+                onClose={() => { popupRef.current?.instance.hide(); }}
+            />}
             dragEnabled={!(isXSmall || isSmall)}
             resizeEnabled
             hideOnOutsideClick

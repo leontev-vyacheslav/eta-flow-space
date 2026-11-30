@@ -10,7 +10,7 @@ import type { WeatherForecastModel } from '../../../models/weather-forecast-mode
 import { useScreenSize } from '../../../utils/media-query';
 import AppModalPopup from '../app-modal-popup/app-modal-popup';
 import { RootDialogService } from '../root-dialog-service';
-import { WeatherForecastDialogTitle } from './weather-forecast-dialog-title';
+import { AppDialogTitle } from '../app-dialog-title/app-dialog-title';
 import { getQuickGuid } from '../../../utils/uuid';
 import { WeatherForecastContent } from './weather-forecast-content';
 
@@ -88,7 +88,12 @@ const WeatherForecastDialog = ({ device, ...props }: Pick<IPopupOptions, 'onHidd
             ref={popupRef}
             wrapperAttr={{ class: 'app-popup weather-forecast-popup' }}
             title='Прогноз погоды'
-            titleRender={() => <WeatherForecastDialogTitle device={device} popupRef={popupRef} menuItems={menuItems} />}
+            titleRender={() => <AppDialogTitle
+                title='Прогноз погоды'
+                device={device}
+                menuItems={menuItems}
+                onClose={() => { popupRef.current?.instance.hide(); }}
+            />}
             showCloseButton={false}
             width={isCompact ? '95%' : dialogSize.width}
             height={isCompact ? '80%' : dialogSize.height}
