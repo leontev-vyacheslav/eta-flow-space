@@ -313,7 +313,9 @@ square lower corners and a flat bottom, with solid **#0083CD** water rising from
 the bottom. Artwork clamps to 0–100%; numeric readings retain the actual value.
 Missing/non-finite levels leave the tank empty without any numeric text or
 «Нет данных» caption. The nearby PE6/PE7 instruments display numeric percentages
-using the regular 9 px reading style and a dash for unavailable readings. The
+using the regular 9 px reading style and schema formatting. The standalone
+null/undefined text overrides were removed on 30 November; initial SVG text
+remains in place until a bound value is formatted. The
 reusable tank artwork is defined once as `nurlat5-water-tank` in SVG `<defs>`;
 each tank instance uses `<use>` and supplies only the normalized water dash length.
 Shared artwork remains unbound, and its background stays opaque. Tank outlines

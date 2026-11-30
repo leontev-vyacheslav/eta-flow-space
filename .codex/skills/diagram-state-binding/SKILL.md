@@ -58,6 +58,22 @@ formatting. Use `data-state-format="date"` and `"time"` for separate timestamp l
 For combined styling, bind the relevant properties and read `states['<code>']` in `data-state-eval`;
 multi-property expressions do not receive `value`.
 
+### Text fallback checks
+
+Do not add standalone null/undefined checks in `data-state-eval` solely to replace bound
+text with a dash or an empty string. In particular, do not add either of these patterns:
+
+```xml
+data-state-eval="if (value === null || value === undefined) { element.textContent = '—'; }"
+data-state-eval="if (value === null || value === undefined) { element.textContent = ''; }"
+```
+
+Use normal `data-state` schema formatting and preserve initial SVG text instead.
+Reintroduce such fallback handling only when the user explicitly requests it. Preserve
+other expressions that handle formatting, state styling or weather-description text.
+
+### Expression syntax and colourizers
+
 Expressions use a restricted interpreter, not unrestricted JavaScript. Use its supported
 conditionals, style/text assignments, array `includes` and permitted `element.classList` methods.
 Do not embed functions, DOM queries, event handlers, `new Date` or formatting method calls.
@@ -105,9 +121,10 @@ retain `data-device` for the controller even when a linked meter is selected.
 
 Keep `data-colorizer-hint="none"` on the transparent hitbox and decorative artwork
 non-interactive. The description's bound `foreignObject` receives clicks; its bound
-XHTML `div` uses `textContent`, null/undefined-to-blank handling and no pointer events.
-Keep the schema-formatted temperature above it, blank when missing, and group opacity
-1 / 0.4 for present / absent weather. Preserve valid zero readings, bold description
+XHTML `div` retains its existing `textContent` expression and no pointer events.
+Keep the schema-formatted temperature above it with its existing initial SVG text;
+do not add standalone text fallback checks. Keep group opacity 1 / 0.4 for present /
+absent weather. Preserve valid zero readings, bold description
 hover, full-text details and the seven-property icon popup; absent weather opens no
 empty popup. The guide contains geometry, wrapping and focused browser checks.
 

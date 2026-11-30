@@ -70,6 +70,10 @@ previews agree. Emergency-panel headings use the general
 text role; numeric readings retain their own role.
 Weather temperature/description use the explicit 8 px exception in `weather.fontSize`.
 
+Follow the [text fallback rule](../diagram-state-binding/SKILL.md#text-fallback-checks):
+use normal state bindings and schema formatting; do not add standalone null/undefined
+`data-state-eval` checks that force a dash or an empty string.
+
 Apply `strokeWidths`, component/state widths, `hover` and radius settings to initial SVG
 attributes, embedded styles, state expressions and scoped CSS. Check computed styles:
 inline expressions and schema colourizers can override initial attributes. Preserve icon
@@ -101,7 +105,7 @@ Use the shared 65-unit description width and 68-unit readout clip, preserving th
 site's positions. The guide records existing site coordinates and the Spring translations.
 Use the latest temperature-first implementation ahead of older report screenshots.
 
-Preserve ordered weather properties, controller ownership, blank missing labels,
+Preserve ordered weather properties, controller ownership, initial readout text,
 dimmed absent weather and pointer targets through
 [diagram-state-binding](../diagram-state-binding/SKILL.md). Verify long text, popovers,
 hover and phone interaction using the guide's focused weather checks when changing
