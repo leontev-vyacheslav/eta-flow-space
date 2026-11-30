@@ -1,5 +1,20 @@
 # Нурлат, котельная №5
 
+## HV5 standard appearance — 30 November 2026
+
+HV5 now uses a white body and blue **#0000FF** actuator outline when
+`isGasValveOpenCommand === true`; otherwise the body is grey **#808080** and the
+actuator outline is black. The source explicitly defines **0 = close, 1 = open**.
+These colours describe the existing command feedback, not measured position;
+the property popover retains the original command label. Missing feedback keeps
+the neutral grey/black appearance. The other valves retain their existing colours.
+
+The 16 × 10 body, 11-unit stem, 8 × 8 white actuator and rotation about **(140, 281)**
+are unchanged. The upright HV5 caption now ends at **x = 116**, leaving the standard
+**5-unit gap** before the left actuator edge at **x = 121**. Body/actuator outlines
+remain **0.5**, the stem **1**; grouped yellow hover and the single-property popover
+apply to both body halves, stem and actuator.
+
 ## Unified valve interaction — 20 November 2026
 
 Applied the latest Spring-2/Tsarevo-1 `.valve` grouping and hover rules to
@@ -287,7 +302,9 @@ PE8 keeps the legacy drawing's upper-header placement and the source description
 ТОА”, without reinterpreting that channel. Each instrument shows its own sensor-error,
 warning and alarm flags. Running/stopped pumps do not generate inferred faults. Boiler
 fault/alarm and pump dry-run/input signals remain independent and available in their details.
-Valve blue/grey colouring represents command feedback, not measured valve position.
+Valve colouring represents command feedback, not measured valve position. HV5 uses
+the standard white/grey body and blue/black actuator outline described above;
+the other valves retain blue/grey body colouring.
 
 Pressures retain the existing bar conversion. Tank levels use **percent** after the
 21 November normalization: the supplied network level `89.82943` displays as

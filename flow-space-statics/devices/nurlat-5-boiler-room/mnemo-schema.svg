@@ -458,11 +458,11 @@
     </g>
         <text x="745" y="388" text-anchor="middle" pointer-events="none">HV4</text>
     <g id="HV5" class="valve" data-state="states['nurlat-5-boiler-room'].isGasValveOpenCommand" data-colorizer-hint="none" transform="translate(140 281) rotate(-90)">
-        <path id="HV5-state" d="M-8 -5L8 5V-5L-8 5Z" class="valve-body" data-state="states['nurlat-5-boiler-room'].isGasValveOpenCommand" data-state-eval="element.style.fill = value === true ? '#0072C6' : '#808080';" data-colorizer-hint="none"/>
+        <path id="HV5-state" d="M-8 -5L8 5V-5L-8 5Z" class="valve-body" data-state="states['nurlat-5-boiler-room'].isGasValveOpenCommand" data-state-eval="element.style.fill = value === true ? '#FFFFFF' : '#808080';" data-colorizer-hint="none"/>
         <path d="M0 0V-11" class="valve-stem" fill="none" stroke="#000000" stroke-width="1" pointer-events="stroke"/>
-        <rect id="HV5-actuator" class="valve-actuator" x="-4" y="-19" width="8" height="8" fill="#FFFFFF" stroke="#000000" stroke-width="0.5"/>
+        <rect id="HV5-actuator" class="valve-actuator" x="-4" y="-19" width="8" height="8" fill="#FFFFFF" stroke="#000000" stroke-width="0.5" data-state="states['nurlat-5-boiler-room'].isGasValveOpenCommand" data-colorizer-hint="none" data-state-eval="element.style.stroke = value === true ? '#0000FF' : '#000000';"/>
     </g>
-        <text x="110" y="284" text-anchor="middle" pointer-events="none">HV5</text>
+        <text x="116" y="284" text-anchor="end" pointer-events="none">HV5</text>
         <path d="M359 413L369 408V418Z M372 407V419" fill="#000000" stroke="#000000" stroke-width="0.5"/>
         <path d="M769 413L779 408V418Z M782 407V419" fill="#000000" stroke="#000000" stroke-width="0.5"/>
         <g id="boiler-pumps-1-alarm" class="alarm-summary">
