@@ -2,13 +2,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Popup as PopupRef, type IPopupOptions } from 'devextreme-react/popup';
 import { formatMessage } from 'devextreme/localization';
 import AppModalPopup from '../app-modal-popup/app-modal-popup';
+import { AppDialogTitle } from '../app-dialog-title/app-dialog-title';
 import { type AppModalPopupProps } from '../../../models/app-modal-popup-props';
 import type { MenuItemModel } from '../../../models/menu-item-model';
 import { RootDialogService } from '../root-dialog-service';
 import { SharedAreaProvider } from '../../../contexts/shared-area';
 import { AppDataProvider, useAppData } from '../../../contexts/app-data/app-data';
-import { MainMenu } from '../../menu/main-menu/main-menu';
-import { AdditionalMenuIcon, CloseIcon, CopyIcon, RefreshIcon, StateTimeIcon } from '../../../constants/app-icons';
+import { AdditionalMenuIcon, CopyIcon, RefreshIcon, StateTimeIcon } from '../../../constants/app-icons';
 import { useScreenSize } from '../../../utils/media-query';
 import { highlightJson } from '../../../utils/json-highlight';
 import { proclaim } from '../../../utils/proclaim';
@@ -123,29 +123,23 @@ const JsonViewDialog = ({ kind, statesDeviceId, device, ...props }: JsonViewDial
             dragEnabled={!(isXSmall || isSmall)}
             resizeEnabled={!(isXSmall || isSmall)}
             titleRender={() => (
-                <div className='json-view-title'>
-                    <div style={{ display: 'flex', flexDirection: 'column' }}>
-                        <span style={{ fontSize: '20px', fontWeight: 500 }}>{texts.title}</span>
-                        <span style={{ fontSize: '12px', color: 'rgb(118, 118, 118)' }}>{`${device.name} [${device.id}]`}</span>
-                        {/* the state's time line keeps its place before the state arrives: the popup sizes its content by the first title height */}
-                        {kind === 'state' &&
-                            <span style={{ fontSize: '12px', color: 'rgb(118, 118, 118)', display: 'flex', alignItems: 'center', gap: 5 }}>
-                                {stateTime
-                                    ? <><StateTimeIcon size={12} />{stateTime.toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' })}</>
-                                    : ' '}
-                            </span>}
-                    </div>
-                    <div style={{ display: 'flex' }}>
-                        <MainMenu items={[{
-                            icon: () => <AdditionalMenuIcon size={20} color='black' />,
-                            items: commands
-                        }]} />
-                        <MainMenu items={[{
-                            icon: () => <CloseIcon size={20} color='black' />,
-                            onClick: () => { popupRef.current?.instance.hide(); }
-                        }]} />
-                    </div>
-                </div>
+                <AppDialogTitle
+                    title={texts.title}
+                    device={device}
+                    menuItems={[{
+                        icon: () => <AdditionalMenuIcon size={20} color='black' />,
+                        items: commands
+                    }]}
+                    onClose={() => { popupRef.current?.instance.hide(); }}
+                >
+                    {/* the state's time line keeps its place before the state arrives: the popup sizes its content by the first title height */}
+                    {kind === 'state' &&
+                        <span className='app-dialog-title-subtitle json-view-state-time'>
+                            {stateTime
+                                ? <><StateTimeIcon size={12} />{stateTime.toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' })}</>
+                                : ' '}
+                        </span>}
+                </AppDialogTitle>
             )}
             contentRender={() => highlightedJson
                 ? <pre className='json-view'>{highlightedJson}</pre>

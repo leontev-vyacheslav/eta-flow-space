@@ -15,9 +15,10 @@ export type AppDialogTitleProps = {
     menuItems: MenuItemModel[];
     onClose: () => void;
     actions?: ReactNode;
+    children?: ReactNode;
 };
 
-export const AppDialogTitle = ({ title, device, fallbackSubtitle, menuItems, onClose, actions }: AppDialogTitleProps) => {
+export const AppDialogTitle = ({ title, device, fallbackSubtitle, menuItems, onClose, actions, children }: AppDialogTitleProps) => {
     const isAdmin = useAuthStore(selectIsAdmin);
     const subtitle = device ? device.name + (isAdmin ? ` [${device.id}]` : '') : fallbackSubtitle;
 
@@ -26,6 +27,7 @@ export const AppDialogTitle = ({ title, device, fallbackSubtitle, menuItems, onC
             <div className='app-dialog-title-text'>
                 <span className='app-dialog-title-caption'>{title}</span>
                 {subtitle && <span className='app-dialog-title-subtitle'>{subtitle}</span>}
+                {children}
             </div>
             <div className='app-dialog-title-actions'>
                 {actions && <div className='app-dialog-title-extra-actions'>{actions}</div>}

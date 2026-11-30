@@ -106,11 +106,13 @@ Formatting and timezone cases run separately with
 
 ## Dialog headers
 
-Weather forecasts, emergency logs and graphs share `AppDialogTitle` in
+Weather forecasts, emergency logs, graphs and JSON views share `AppDialogTitle` in
 `src/components/dialogs/app-dialog-title/`. It renders the title, optional device name (with ID for
 admins), menu and close control. Supply `fallbackSubtitle` for a dialog without a device, such as
 «Все устройства», and `onClose` to keep popup references in the caller. Extra controls go in
 `actions`; `GraphDialogTitle` owns the graph parameter selector and its context.
+Additional text lines go in `children`; the JSON state view uses this for its poll timestamp,
+reserving the line before the state arrives so the popup measures the correct header height.
 Shared styles truncate long captions and device names while keeping the menu controls accessible.
 
 ## Build and deployment
