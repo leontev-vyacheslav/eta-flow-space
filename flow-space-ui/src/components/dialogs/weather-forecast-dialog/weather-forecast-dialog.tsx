@@ -15,11 +15,11 @@ import { getQuickGuid } from '../../../utils/uuid';
 import { WeatherForecastContent } from './weather-forecast-content';
 
 type WeatherForecastDialogParams = {
-    objectLocationId: number;
-    device?: Pick<DeviceModel, 'id' | 'name'>;
+    device: Pick<DeviceModel, 'id' | 'name' | 'objectLocation'>;
 };
 
-const WeatherForecastDialog = ({ objectLocationId, device, ...props }: Pick<IPopupOptions, 'onHidden'> & WeatherForecastDialogParams) => {
+const WeatherForecastDialog = ({ device, ...props }: Pick<IPopupOptions, 'onHidden'> & WeatherForecastDialogParams) => {
+    const objectLocationId = device.objectLocation?.id;
     const { getWeatherForecastAsync } = useAppData();
     const { isXSmall, isSmall } = useScreenSize();
     const isCompact = isXSmall || isSmall;
@@ -60,8 +60,11 @@ const WeatherForecastDialog = ({ objectLocationId, device, ...props }: Pick<IPop
 
     useEffect(() => {
         let cancelled = false;
+        const forecastRequest = objectLocationId === undefined
+            ? Promise.resolve(undefined)
+            : getWeatherForecastAsync(objectLocationId, true);
 
-        getWeatherForecastAsync(objectLocationId, true).then(result => {
+        forecastRequest.then(result => {
             if (cancelled) {
                 return;
             }

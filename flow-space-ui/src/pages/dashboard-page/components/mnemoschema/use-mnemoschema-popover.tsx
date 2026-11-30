@@ -62,7 +62,7 @@ export const useMnemoschemaPopover = () => {
         }
         const forecastDevice = targetDevice === device ? device : await getDeviceAsync(targetDevice.id);
         if (forecastDevice?.objectLocation) {
-            weatherForecastService.show({ objectLocationId: forecastDevice.objectLocation.id, device: forecastDevice });
+            weatherForecastService.show({ device: forecastDevice });
         }
     }, [device, getDeviceAsync]);
 

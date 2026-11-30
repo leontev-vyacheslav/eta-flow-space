@@ -189,7 +189,7 @@ const DashboardPageInner = () => {
                         disabled: !device?.objectLocation,
                         onClick: () => {
                             if (device?.objectLocation) {
-                                weatherForecastService.show({ objectLocationId: device.objectLocation.id, device });
+                                weatherForecastService.show({ device });
                             }
                         }
                     },
