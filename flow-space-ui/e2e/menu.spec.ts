@@ -1,5 +1,7 @@
 import { test, expect, devices, type Locator, type Page } from '@playwright/test';
 import { collectPageErrors } from './helpers';
+import type { DeviceModel } from '../src/models/flows/device-model';
+import type { ReportModel } from '../src/models/flows/report-model';
 
 // This dashboard has a controller and two linked meters, so its graphs menu has a second level.
 const dashboardPath = process.env.E2E_MENU_PATH ?? '/#/spring2-boiler-room/device/9';
@@ -144,4 +146,97 @@ test.describe('touch menus', () => {
             expect(errors).toEqual([]);
         });
     }
+});
+
+test.describe('reports for diagram devices', () => {
+    const report = (id: number, deviceId: number): ReportModel => ({
+        id, deviceId, description: 'Ведомость учета', url: '/unused',
+        settings: { initialParams: {}, parameters: [] },
+    });
+
+    async function openReportsDashboard(page: Page, mode: 'linked' | 'single' | 'none') {
+        let reportDevices: DeviceModel['linkedDevices'] = [];
+        // The API change is not deployed: override only report metadata; diagrams and states stay live.
+        await page.route(/\/api\/devices\/\d+$/, async route => {
+            const response = await route.fetch();
+            const device: DeviceModel = await response.json();
+            device.reports = [];
+            device.linkedDevices = device.linkedDevices.map(linkedDevice => ({ ...linkedDevice, reports: [] }));
+            if (mode === 'linked') {
+                reportDevices = device.linkedDevices.filter(linkedDevice => linkedDevice.id !== device.id).slice(0, 2);
+                expect(reportDevices).toHaveLength(2);
+                reportDevices.forEach((linkedDevice, index) => {
+                    linkedDevice.reports = [report(91001 + index, linkedDevice.id)];
+                });
+            } else if (mode === 'single') {
+                device.reports = [report(91003, device.id)];
+                device.linkedDevices = [{ ...device, reports: device.reports }];
+            }
+            await route.fulfill({ response, json: device });
+        });
+        const panel = await openDashboardMenu(page);
+        return { panel, reportDevices };
+    }
+
+    for (const width of [1400, 390, 320]) {
+        test.describe(`${width}px`, () => {
+            const phone = width < 500;
+            test.use({
+                viewport: { width, height: 900 },
+                ...(phone ? { hasTouch: true, isMobile: true, userAgent: devices['Pixel 7'].userAgent } : {}),
+            });
+
+            test('linked-device reports open the right page', async ({ page }, testInfo) => {
+                const errors = collectPageErrors(page);
+                const { panel, reportDevices } = await openReportsDashboard(page, 'linked');
+                // No controller reports: the menu must still show both linked meters.
+                const reportsItem = panel.getByText('Отчеты...', { exact: true });
+                if (phone) {
+                    await reportsItem.tap();
+                } else {
+                    await reportsItem.hover();
+                }
+                const reports = reportsItem.locator('xpath=ancestor::*[@role="menuitem"][1]').locator(':scope > .dx-submenu');
+                await expect(reports).toBeVisible();
+                await expectInsideViewport(reports, page);
+                for (const linkedDevice of reportDevices) {
+                    await expect(reports.getByText(linkedDevice.name, { exact: true })).toBeVisible();
+                }
+                const target = reports.getByRole('menuitem').filter({ hasText: reportDevices[1].name });
+                await expect(target).toBeInViewport();
+                await testInfo.attach('linked-device-reports', {
+                    body: await page.screenshot({ path: `../.previews/dashboard-reports-${width}.png` }),
+                    contentType: 'image/png',
+                });
+                await page.route('**/api/reporting/reports/91002', route => route.fulfill({ json: null }));
+                if (phone) {
+                    await target.tap();
+                } else {
+                    await target.click();
+                }
+                await expect(page).toHaveURL(/#\/reports\/91002$/);
+                await expect(page.getByRole('heading', { name: 'Отчёт', exact: true })).toBeVisible();
+                expect(errors).toEqual([]);
+            });
+        });
+    }
+
+    test('a single device keeps its direct report list', async ({ page }) => {
+        const errors = collectPageErrors(page);
+        const { panel } = await openReportsDashboard(page, 'single');
+        await panel.getByText('Отчеты...', { exact: true }).hover();
+        const target = panel.getByText('Ведомость учета...', { exact: true });
+        await expect(target).toBeVisible();
+        await page.route('**/api/reporting/reports/91003', route => route.fulfill({ json: null }));
+        await target.click();
+        await expect(page).toHaveURL(/#\/reports\/91003$/);
+        expect(errors).toEqual([]);
+    });
+
+    test('reports stay hidden when no diagram device has reports', async ({ page }) => {
+        const errors = collectPageErrors(page);
+        const { panel } = await openReportsDashboard(page, 'none');
+        await expect(panel.getByText('Отчеты...', { exact: true })).toHaveCount(0);
+        expect(errors).toEqual([]);
+    });
 });

@@ -2,6 +2,9 @@
 
 A NestJS-based REST API for the Eta Flow Space
 
+`GET /api/devices/:deviceId` includes each diagram-linked device's `reports`, so the dashboard
+can list reports for the whole diagram. Devices without reports have an empty list.
+
 `DevicePoolSyncService` refreshes the shared Redis device cache at API startup and every five minutes.
 Each `device:<id>` JSON item includes `objectLocationId` and a nested `objectLocation` with `id`,
 `address`, `locality`, `latitude` and `longitude`. Devices without a linked location have

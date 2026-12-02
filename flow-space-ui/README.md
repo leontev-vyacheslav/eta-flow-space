@@ -39,13 +39,13 @@ To use a locally running API, set `VITE_API_HOST=http://localhost:3001` in
 
 ## Scripts
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Dev server with hot reload on port 3000 |
-| `npm run build` | Type check (`tsc -b`) and production build into `dist/` |
-| `npm run lint` | ESLint |
-| `npm run preview` | Serve the production build locally |
-| `npm run e2e` | Smoke tests in a headless browser (see below) |
+| Command             | Description                                                 |
+| ------------------- | ----------------------------------------------------------- |
+| `npm run dev`     | Dev server with hot reload on port 3000                     |
+| `npm run build`   | Type check (`tsc -b`) and production build into `dist/` |
+| `npm run lint`    | ESLint                                                      |
+| `npm run preview` | Serve the production build locally                          |
+| `npm run e2e`     | Smoke tests in a headless browser (see below)               |
 
 ## Smoke tests
 
@@ -84,6 +84,11 @@ The tests are in `e2e/`, the settings in `playwright.config.ts`; each run writes
 The submenu regression checks in `e2e/menu.spec.ts` use the Весна-2 dashboard, whose diagram includes
 linked meters. Set `E2E_MENU_PATH` to another dashboard with linked meters if the test account does
 not have access to that object. Run them with `npx playwright test --project=smoke menu.spec.ts`.
+
+The dashboard's «Отчеты» menu lists reports for all devices sharing the diagram. Each entry shows
+the device name and report title without an extra submenu. Devices without reports are omitted;
+a single-device diagram keeps the direct report list.
+This requires the API's linked-device report metadata in `GET /api/devices/:deviceId`.
 
 The map regression checks in `e2e/map.spec.ts` cover changing locality with a device popup open,
 browser Back, saved selections, removed localities and keyboard selection on desktop, plus the

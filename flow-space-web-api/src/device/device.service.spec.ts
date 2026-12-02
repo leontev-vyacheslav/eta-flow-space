@@ -1,5 +1,5 @@
 import { DeviceService } from './device.service';
-import { DeviceDataModel, MnemoschemaSelectorDataModel } from '../database/models';
+import { DeviceDataModel, MnemoschemaSelectorDataModel, ReportDataModel } from '../database/models';
 
 describe('DeviceService.getDevice', () => {
     const own = { id: 7, code: 'new-boiler-room', name: 'New', description: 'New boiler room' };
@@ -21,26 +21,41 @@ describe('DeviceService.getDevice', () => {
         };
         const service = new DeviceService(deviceModel as unknown as typeof DeviceDataModel, selectorModel as unknown as typeof MnemoschemaSelectorDataModel);
 
-        return { service, selectorModel };
+        return { service, deviceModel, selectorModel };
     };
 
     it('a device without a diagram selector uses its own diagram (was a 500)', async () => {
-        const { service, selectorModel } = setup(null);
+        const { service, deviceModel, selectorModel } = setup(null);
 
         const device = (await service.getDevice(7)) as unknown as { mnemoschemaCode: string; linkedDevices: object[] };
 
         expect(device.mnemoschemaCode).toBe('new-boiler-room');
         expect(device.linkedDevices).toEqual([own]);
+        expect(deviceModel.findAll).toHaveBeenCalledWith(
+            expect.objectContaining({
+                include: [{ model: ReportDataModel, as: 'reports', limit: 10 }],
+            }),
+        );
         expect(selectorModel.findAll).not.toHaveBeenCalled();
     });
 
     it('a device with a selector uses the source device diagram and lists every device on it', async () => {
-        const other = { id: 8, code: 'meter', name: 'Meter', description: 'Heat meter' };
-        const { service } = setup({ sourceDeviceId: 3 }, [{ device: own }, { device: other }]);
+        const other = { id: 8, code: 'meter', name: 'Meter', description: 'Heat meter', reports: [{ id: 42, description: 'Daily report' }] };
+        const { service, selectorModel } = setup({ sourceDeviceId: 3 }, [{ device: own }, { device: other }]);
 
         const device = (await service.getDevice(7)) as unknown as { mnemoschemaCode: string; linkedDevices: object[] };
 
         expect(device.mnemoschemaCode).toBe('source-boiler-room');
         expect(device.linkedDevices).toEqual([own, other]);
+        expect(selectorModel.findAll).toHaveBeenCalledWith(
+            expect.objectContaining({
+                include: [
+                    expect.objectContaining({
+                        as: 'device',
+                        include: [{ model: ReportDataModel, as: 'reports', limit: 10 }],
+                    }),
+                ],
+            }),
+        );
     });
 });

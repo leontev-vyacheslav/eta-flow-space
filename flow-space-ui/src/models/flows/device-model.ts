@@ -4,6 +4,7 @@ import type { TimestampBaseModel } from "../abstractions/timestamp-base-model";
 import type { DeviceSettingsModel } from "./device-settings.model";
 import type { FlowModel } from "./flow-model";
 import type { ObjectLocationModel } from "./object-location-model";
+import type { ReportModel } from "./report-model";
 
 export interface DeviceModel extends EntityModel, DescriptiveBaseModel, TimestampBaseModel {
     flowId: number;
@@ -21,11 +22,11 @@ export interface DeviceModel extends EntityModel, DescriptiveBaseModel, Timestam
 
     settings: DeviceSettingsModel,
 
-    reports?: any[];
+    reports?: ReportModel[];
 
     mnemoschemaCode: string;
 
-    linkedDevices: (EntityModel & DescriptiveBaseModel) [];
+    linkedDevices: (EntityModel & DescriptiveBaseModel & { reports?: ReportModel[] }) [];
 }
 
 export interface MnemoschemaSelectorModel  {

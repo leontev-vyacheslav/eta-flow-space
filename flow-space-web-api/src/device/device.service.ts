@@ -49,13 +49,14 @@ export class DeviceService {
     // selector shows its own diagram alone, the same as a selector that points to itself.
     private async getLinkedDevices(deviceId: number): Promise<DeviceDataModel[]> {
         const attributes = ['id', 'code', 'description', 'name'];
+        const include = [{ model: ReportDataModel, as: 'reports', limit: 10 }];
         const source = await this.mnemoschemaSelectorModel.findOne({
             attributes: ['sourceDeviceId'],
             where: { deviceId: deviceId },
         });
 
         if (!source) {
-            return this.deviceModel.findAll({ attributes, where: { id: deviceId } });
+            return this.deviceModel.findAll({ attributes, include, where: { id: deviceId } });
         }
 
         const selectors = await this.mnemoschemaSelectorModel.findAll({
@@ -65,6 +66,7 @@ export class DeviceService {
                     model: DeviceDataModel,
                     as: 'device',
                     attributes,
+                    include,
                     required: true,
                 },
             ],

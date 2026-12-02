@@ -208,22 +208,32 @@ const DashboardPageInner = () => {
             },
 
         ] as MenuItemModel[];
-        if (device && device.reports && device.reports.length > 0) {
-            menuItems[1].items!
-                .splice(1, 0,
-                    {
-                        render: () => <MenuItemWithSubMenu icon={<ReportIcon size={20} />} text={'Отчеты...'} />,
-                        items: device.reports.map((report: any) => ({
-                            icon: () => <ReportIcon size={20} />,
-                            text: `${report.description}...`,
-                            onClick: () => {
-                                if (device) {
-                                    navigate(`/reports/${report.id}`);
-                                }
-                            }
-                        }))
+        if (device) {
+            const reportItems = device.linkedDevices.flatMap(linkedDevice =>
+                (linkedDevice.id === device.id ? device.reports : linkedDevice.reports)?.map(report => ({
+                    icon: () => <ReportIcon size={20} />,
+                    text: `${report.description}...`,
+                    render: device.linkedDevices.length > 1 ? () => (
+                        <div className='menu-item'>
+                            <ReportIcon size={20} />
+                            <div className='dx-menu-item-text'>
+                                <div>{kebabToCamel(linkedDevice.name || linkedDevice.code)}</div>
+                                <div style={{ fontSize: 11, color: AppConstants.colors.baseDarkgreyTextColor }}>{report.description}...</div>
+                            </div>
+                        </div>
+                    ) : undefined,
+                    onClick: () => {
+                        navigate(`/reports/${report.id}`);
                     }
-                )
+                })) ?? []
+            );
+
+            if (reportItems.length > 0) {
+                menuItems[1].items!.splice(1, 0, {
+                    render: () => <MenuItemWithSubMenu icon={<ReportIcon size={20} />} text={'Отчеты...'} />,
+                    items: reportItems
+                });
+            }
         }
 
         return menuItems;
