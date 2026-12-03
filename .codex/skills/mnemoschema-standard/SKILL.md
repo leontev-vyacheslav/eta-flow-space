@@ -81,8 +81,9 @@ artwork and components whose corners are square in the standard.
 
 For boiler burners, apply the guide's
 [burner and flame-glow rules](../../../.docs/mnemoschema-components.md#boiler-burners-and-flame-glow):
-grey backgrounds in running and stopped states, Spring-2's exact filter phases and
-the profile's pulse timing. Use diagram-scoped CSS and a unique keyframe name on the
+grey backgrounds in running and stopped states, Spring-2's fixed 4 px glow, and
+the profile's opacity range and pulse timing. Animate only opacity; keep the filter
+outside the keyframes. Use diagram-scoped CSS and a unique keyframe name on the
 existing flame instance; avoid stacking the old inner shadow. Keep flame artwork
 non-interactive so the burner remains the property-popover target. Update initial
 and evaluated fills together while preserving ordered bindings, hints, other state

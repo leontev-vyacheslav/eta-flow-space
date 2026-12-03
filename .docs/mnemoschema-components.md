@@ -444,8 +444,10 @@ animated orange glow from Spring-2, replacing the previous `#333333` running
 background. Keep the site's own boiler-body colours, locked/fault indicators,
 ordered property lists and exact flame-visibility predicate.
 
-Use Spring-2's flame filter keyframes with a **3-second**, **ease-in-out**,
-**infinite** pulse. The timing/reference are recorded under `flameGlow` in the
+Use Spring-2's fixed **4 px** orange `drop-shadow` and animate only **opacity
+0.6 → 1 → 0.6** with a **3-second**, **ease-in-out**, **infinite** pulse.
+This replaces the three animated shadows and brightness filter on **3 December 2026**
+to reduce rendering work. The filter, opacity and timing are recorded under `flameGlow` in the
 profile. Add `boiler-flame-animation` to the existing 18 × 27 flame instances,
 with a diagram-scoped selector and unique keyframe name; flame artwork remains
 non-interactive so clicks reach the burner. Apply the animation to the flame
@@ -454,12 +456,18 @@ The original flame paths and component geometry stay unchanged.
 
 The animation source is
 [Spring-2's CSS](../flow-space-statics/devices/spring2-boiler-room/mnemo-schema.css).
-Copy its filter declarations at **0 / 25 / 50 / 75 / 100%** unchanged, giving the
-keyframes a name unique to the target diagram. For example,
+Keep the filter fixed outside the keyframes; animate opacity at **0 / 50 / 100%**,
+giving the keyframes a name unique to the target diagram. For example,
 [Kirov's CSS](../flow-space-statics/devices/kirov-boiler-room/mnemo-schema.css) uses:
 
 ```css
+@keyframes kirov_mnemoschema_burner_glow {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
 #kirov-mnemoschema .boiler-flame-animation {
+    filter: drop-shadow(0 0 4px rgba(255, 100, 0, 0.8));
     animation: kirov_mnemoschema_burner_glow 3s ease-in-out infinite;
     pointer-events: none;
 }
@@ -551,7 +559,8 @@ keep screenshots and machine-readable results beside the work report.
 
 For burner-glow changes, check every affected burner in running and stopped cases,
 plus the site's locked/fault appearance. In the application, confirm the grey fill,
-unchanged flame visibility and body colours, all five animation phases and the
+unchanged flame visibility and body colours, the fixed filter and opacity phases at
+**0 / 25 / 50 / 75 / 100%**, and the
 profile's timing. When multiple burners run together, every visible flame must
 animate under its existing predicate. Check full burner property popovers, hover/restoration
 and phone taps through the non-interactive flame. Save before/after captures with
