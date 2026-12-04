@@ -95,6 +95,19 @@ stop/start commands, and limitations.
 | `2026-11-18-spring2-sensor-status-emergencies.sql` | not yet; all 22 SensorStatus fields, seven existing rules extended and 15 added; 141 evaluator and 25 isolated PostgreSQL checks passed |
 | `2026-11-24-tsarevo2-boiler-control-link-emergency.sql` | not yet; combined ЩУК reason 33 when any of four links is exactly false; 30 UI/API evaluator cases and 13 isolated PostgreSQL checks passed |
 | `2026-11-28-constrain-object-location-coordinates.sql` | yes (applied and verified 2026-11-28; both range checks validated, all 13 locations unchanged; 33 disposable PostgreSQL checks passed) |
+| `2026-12-04-fix-spring1-sensor-alarm-paths.sql` | yes (applied and verified 2026-12-04; reasons 20–38 now use `state.sensors`; 178 API evaluator and 23 disposable PostgreSQL checks passed) |
+
+The Spring-1 sensor-path migration corrects the four sensor-error rules and 15
+pressure/temperature limit rules to read `state.sensors.<flag>`, matching the
+controller collector. Missing historical `sensors` objects are guarded, and only
+boolean `true` activates a reason. Existing IDs, descriptions, ordering, unrelated
+rules and registration metadata are preserved apart from the change timestamp.
+Identical reruns change nothing; missing or conflicting managed rules and malformed
+or duplicate registrations abort. This is a data-only correction, so no reference
+schema, ORM, Node-RED deployment or service restart is needed.
+Production readback confirmed exactly 19 expressions changed, with all 38 reason
+IDs, descriptions and ordering preserved. A private backup was restored and
+verified before application. See the [verification report](../.reports/2026-12-04-spring1-sensor-alarm-fix/README.md).
 
 The coordinate migration adds `object_location_latitude_range_check` for latitude in `[-90, 90]`
 and `object_location_longitude_range_check` for longitude in `[-180, 180]`. Existing `NOT NULL`
