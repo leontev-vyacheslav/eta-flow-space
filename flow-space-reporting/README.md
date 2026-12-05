@@ -45,6 +45,18 @@ Reports use Liberation Serif (metric-compatible with Times New Roman), bundled i
 `app/templates/assets/fonts/` under the SIL Open Font License (`OFL.txt`) and loaded for
 every report by `app/helpers/pdf.py`, so PDFs render the same in development and Docker.
 
+## Shared report styles
+
+Accounting sheets (Irvis, Mercury 230 and Vzljot 026/VKT-7) and the emergency
+summary share `app/templates/assets/styles/report.css`. It defines page margins,
+typography, headings, tables, page breaks and logo colors. Each template links
+the stylesheet through an absolute local file URI, like its existing logo asset,
+so WeasyPrint loads it without a web server. The Docker image includes these assets.
+
+Keep report content and column widths in the individual templates. Put changes
+intended for every report in the shared stylesheet; bundled font declarations
+remain in `assets/fonts/fonts.css` and are loaded by the PDF helper.
+
 ## API Endpoints
 
 | Method | Endpoint | Description |
