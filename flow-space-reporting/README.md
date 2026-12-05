@@ -51,6 +51,30 @@ every report by `app/helpers/pdf.py`, so PDFs render the same in development and
 |--------|----------|-------------|
 | `GET` | `/health-check` | Health check |
 | `GET` | `/api/reports/device-state/{device_id}` | Generate device state PDF report |
+| `GET` | `/api/device/vkt7/accounting-sheets` | VKT-7 heat consumption accounting sheet |
+
+## Spring-2 VKT-7 heat accounting sheet
+
+The VKT-7 report uses the same PDF template as Vzljot 026, with daily heat
+consumption (Gcal), supply/return mass (t), supply/return volume (m³), their
+differences, monthly totals and total heat for the selected period. Consumption
+is the difference between the last stored cumulative readings on consecutive
+calendar days in the requested timezone. Missing readings remain `-`.
+
+The endpoint accepts `deviceId`, `periodType` (`month`, `previous_month`,
+`all_time`) and `timezone` (default `Europe/Moscow`), with the same authentication
+and device access checks as the existing accounting sheets. As in those reports,
+`all_time` covers the current month and the preceding three months.
+
+Spring-2's `spring2-vkt7-289452` collector already stores the five required fields:
+`totalHeatConsumption`, `massInputPipe`, `massReturnPipe`, `volumeInputPipe` and
+`volumeReturnPipe`. No collector or schema change is required. This registration
+does not include the VKT-7 used as a gas pulse counter at Tsarevo-1.
+
+After deploying the reporting service, apply
+[`2026-12-05-add-spring2-vkt7-accounting-report.sql`](../database/migrations/2026-12-05-add-spring2-vkt7-accounting-report.sql)
+to add the report to Spring-2's existing linked-device report menu. The migration
+is prepared locally; its presence does not indicate production application.
 
 ## Project Structure
 

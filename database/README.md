@@ -96,6 +96,16 @@ stop/start commands, and limitations.
 | `2026-11-24-tsarevo2-boiler-control-link-emergency.sql` | not yet; combined ЩУК reason 33 when any of four links is exactly false; 30 UI/API evaluator cases and 13 isolated PostgreSQL checks passed |
 | `2026-11-28-constrain-object-location-coordinates.sql` | yes (applied and verified 2026-11-28; both range checks validated, all 13 locations unchanged; 33 disposable PostgreSQL checks passed) |
 | `2026-12-04-fix-spring1-sensor-alarm-paths.sql` | yes (applied and verified 2026-12-04; reasons 20–38 now use `state.sensors`; 178 API evaluator and 23 disposable PostgreSQL checks passed) |
+| `2026-12-05-add-spring2-vkt7-accounting-report.sql` | not yet; registers the heat accounting sheet for `spring2-vkt7-289452`; 35 report/migration integration checks passed; deploy the reporting endpoint before applying |
+
+The Spring-2 VKT-7 report migration adds «Ведомость учета» for that meter only, using
+its device code to resolve the registration and default parameters. It offers the
+same current-month, previous-month and all-time choices as the Vzljot report.
+Identical reruns preserve IDs and timestamps; missing devices, duplicate reports
+and conflicting registrations abort. No schema or ORM change is needed. Deploy
+the reporting service's `/api/device/vkt7/accounting-sheets` endpoint before applying
+the migration. The existing dashboard menu displays the registered report for the
+linked VKT-7 device without a UI change.
 
 The Spring-1 sensor-path migration corrects the four sensor-error rules and 15
 pressure/temperature limit rules to read `state.sensors.<flag>`, matching the
