@@ -55,6 +55,10 @@ instructions refer to the repository root unless the link or instruction says ot
   existing diagrams and site-specific state semantics.
 - Draw all non-gas pipelines and junction dots in black; gas remains orange.
   Retain red/blue/cyan end connectors with short captions, following the profile.
+- Use equipment-label prefixes `НК` (boiler pump), `НС` (network pump), `НП`
+  (makeup/supply-water pump), `НВ` (source-water pump), and Latin `K` (boiler).
+  Follow the shared naming guide; naming-only changes preserve variable names,
+  SVG IDs, state bindings, expressions, geometry and existing numeric suffixes.
 - In diagram SVGs, always use `<rect>` for rectangles wherever the exact geometry permits,
   including rounded rectangles via `rx`/`ry`. Declare the SVG namespace on the root and
   avoid repeating inherited namespace declarations on descendants; preserve necessary

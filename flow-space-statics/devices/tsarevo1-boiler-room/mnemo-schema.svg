@@ -69,7 +69,7 @@
 	<!-- boilers: frame, burner, recirculation pump loop on the left, sensors on the risers, return valve -->
 	<g data-section="boilers[0]">
 		<rect x="190" y="130" width="63.6" height="69.3" style="fill:#FFFFFF;stroke:#000000;stroke-miterlimit:10;" />
-		<text transform="matrix(1 0 0 1 190 127)" style="font-family:'Roboto'; font-size:10px;">К1</text>
+		<text transform="matrix(1 0 0 1 190 127)" style="font-family:'Roboto'; font-size:10px;">K1</text>
 		<g data-section="boilers[0].burner">
 			<rect x="202.6" y="167.3" width="38.4" height="28.9" rx="4.5" style="fill:#808080;stroke:#000000;stroke-miterlimit:10;" />
 			<use href="#boilerFlame" style="display:none" transform="translate(207, 168.8) scale(0.06)" />
@@ -124,7 +124,7 @@
 	<circle style="fill:#000000;stroke:#000000;stroke-miterlimit:10;" cx="221.8" cy="300" r="1.3" />
 	<g data-section="boilers[1]">
 		<rect x="362" y="130" width="63.6" height="69.3" style="fill:#FFFFFF;stroke:#000000;stroke-miterlimit:10;" />
-		<text transform="matrix(1 0 0 1 362 127)" style="font-family:'Roboto'; font-size:10px;">К2</text>
+		<text transform="matrix(1 0 0 1 362 127)" style="font-family:'Roboto'; font-size:10px;">K2</text>
 		<g data-section="boilers[1].burner">
 			<rect x="374.6" y="167.3" width="38.4" height="28.9" rx="4.5" style="fill:#808080;stroke:#000000;stroke-miterlimit:10;" />
 			<use href="#boilerFlame" style="display:none" transform="translate(379, 168.8) scale(0.06)" />
@@ -179,7 +179,7 @@
 	<circle style="fill:#000000;stroke:#000000;stroke-miterlimit:10;" cx="393.8" cy="300" r="1.3" />
 	<g data-section="boilers[2]">
 		<rect x="502" y="130" width="63.6" height="69.3" style="fill:#FFFFFF;stroke:#000000;stroke-miterlimit:10;" />
-		<text transform="matrix(1 0 0 1 502 127)" style="font-family:'Roboto'; font-size:10px;">К3</text>
+		<text transform="matrix(1 0 0 1 502 127)" style="font-family:'Roboto'; font-size:10px;">K3</text>
 		<g data-section="boilers[2].burner">
 			<rect x="514.6" y="167.3" width="38.4" height="28.9" rx="4.5" style="fill:#808080;stroke:#000000;stroke-miterlimit:10;" />
 			<use href="#boilerFlame" style="display:none" transform="translate(519, 168.8) scale(0.06)" />
@@ -234,7 +234,7 @@
 	<circle style="fill:#000000;stroke:#000000;stroke-miterlimit:10;" cx="533.8" cy="300" r="1.3" />
 	<g data-section="boilers[3]">
 		<rect x="674" y="130" width="63.6" height="69.3" style="fill:#FFFFFF;stroke:#000000;stroke-miterlimit:10;" />
-		<text transform="matrix(1 0 0 1 674 127)" style="font-family:'Roboto'; font-size:10px;">К4</text>
+		<text transform="matrix(1 0 0 1 674 127)" style="font-family:'Roboto'; font-size:10px;">K4</text>
 		<g data-section="boilers[3].burner">
 			<rect x="686.6" y="167.3" width="38.4" height="28.9" rx="4.5" style="fill:#808080;stroke:#000000;stroke-miterlimit:10;" />
 			<use href="#boilerFlame" style="display:none" transform="translate(691, 168.8) scale(0.06)" />
@@ -321,7 +321,7 @@
 	<!-- return header; network pumps under boiler 1, between the return header and Т2 -->
 	<line style="fill:none;stroke:#000000;stroke-miterlimit:10;" x1="171.8" y1="300" x2="705.8" y2="300" />
 	<g data-section="networkPumps[0]">
-		<text transform="matrix(1 0 0 1 156.8 319.5)" style="font-family:'Roboto'; font-size:10px; text-anchor:end">СН1</text>
+		<text transform="matrix(1 0 0 1 156.8 319.5)" style="font-family:'Roboto'; font-size:10px; text-anchor:end">НС1</text>
 		<circle style="fill:#808080;stroke:#000000;stroke-miterlimit:10;" cx="171.8" cy="335" r="10.6" />
 		<circle style="fill:none;stroke:#000000;stroke-width:0.25;stroke-miterlimit:10;" cx="171.8" cy="335" r="9.3" />
 		<polygon style="stroke:#4D4D4D;stroke-width:0.25;stroke-miterlimit:10;" points="171.8,326.3 175.75,332.9 167.85,332.9" />
@@ -331,7 +331,7 @@
 	<line style="fill:none;stroke:#000000;stroke-miterlimit:10;" x1="171.8" y1="300" x2="171.8" y2="321.6" />
 	<line style="fill:none;stroke:#000000;stroke-miterlimit:10;" x1="171.8" y1="348.4" x2="171.8" y2="370" />
 	<g data-section="networkPumps[1]">
-		<text transform="matrix(1 0 0 1 206.8 319.5)" style="font-family:'Roboto'; font-size:10px; text-anchor:end">СН2</text>
+		<text transform="matrix(1 0 0 1 206.8 319.5)" style="font-family:'Roboto'; font-size:10px; text-anchor:end">НС2</text>
 		<circle style="fill:#808080;stroke:#000000;stroke-miterlimit:10;" cx="221.8" cy="335" r="10.6" />
 		<circle style="fill:none;stroke:#000000;stroke-width:0.25;stroke-miterlimit:10;" cx="221.8" cy="335" r="9.3" />
 		<polygon style="stroke:#4D4D4D;stroke-width:0.25;stroke-miterlimit:10;" points="221.8,326.3 225.75,332.9 217.85,332.9" />
@@ -343,7 +343,7 @@
 	<circle style="fill:#000000;stroke:#000000;stroke-miterlimit:10;" cx="221.8" cy="300" r="1.3" />
 	<circle style="fill:#000000;stroke:#000000;stroke-miterlimit:10;" cx="221.8" cy="370" r="1.3" />
 	<g data-section="networkPumps[2]">
-		<text transform="matrix(1 0 0 1 256.8 319.5)" style="font-family:'Roboto'; font-size:10px; text-anchor:end">СН3</text>
+		<text transform="matrix(1 0 0 1 256.8 319.5)" style="font-family:'Roboto'; font-size:10px; text-anchor:end">НС3</text>
 		<circle style="fill:#808080;stroke:#000000;stroke-miterlimit:10;" cx="271.8" cy="335" r="10.6" />
 		<circle style="fill:none;stroke:#000000;stroke-width:0.25;stroke-miterlimit:10;" cx="271.8" cy="335" r="9.3" />
 		<polygon style="stroke:#4D4D4D;stroke-width:0.25;stroke-miterlimit:10;" points="271.8,326.3 275.75,332.9 267.85,332.9" />
@@ -450,7 +450,7 @@
 	<line style="fill:none;stroke:#000000;stroke-miterlimit:10;" x1="300" y1="565" x2="300" y2="603.7" />
 	<line style="fill:none;stroke:#000000;stroke-miterlimit:10;" x1="395" y1="565" x2="395" y2="603.7" />
 	<g data-section="makeupPumps[0]">
-		<text transform="matrix(1 0 0 1 316.7 560.5)" style="font-family:'Roboto'; font-size:10px; text-anchor:middle">ПН1</text>
+		<text transform="matrix(1 0 0 1 316.7 560.5)" style="font-family:'Roboto'; font-size:10px; text-anchor:middle">НП1</text>
 		<circle style="fill:#808080;stroke:#000000;stroke-miterlimit:10;" cx="347.5" cy="565" r="10.6" />
 		<circle style="fill:none;stroke:#000000;stroke-width:0.25;stroke-miterlimit:10;" cx="347.5" cy="565" r="9.3" />
 		<polygon style="stroke:#4D4D4D;stroke-width:0.25;stroke-miterlimit:10;" points="356.2,565 349.6,568.95 349.6,561.05" />
@@ -460,7 +460,7 @@
 	<line style="fill:none;stroke:#000000;stroke-miterlimit:10;" x1="300" y1="565" x2="334.1" y2="565" />
 	<line style="fill:none;stroke:#000000;stroke-miterlimit:10;" x1="360.9" y1="565" x2="395" y2="565" />
 	<g data-section="makeupPumps[1]">
-		<text transform="matrix(1 0 0 1 316.7 599.2)" style="font-family:'Roboto'; font-size:10px; text-anchor:middle">ПН2</text>
+		<text transform="matrix(1 0 0 1 316.7 599.2)" style="font-family:'Roboto'; font-size:10px; text-anchor:middle">НП2</text>
 		<circle style="fill:#808080;stroke:#000000;stroke-miterlimit:10;" cx="347.5" cy="603.7" r="10.6" />
 		<circle style="fill:none;stroke:#000000;stroke-width:0.25;stroke-miterlimit:10;" cx="347.5" cy="603.7" r="9.3" />
 		<polygon style="stroke:#4D4D4D;stroke-width:0.25;stroke-miterlimit:10;" points="356.2,603.7 349.6,607.65 349.6,599.75" />
@@ -682,7 +682,7 @@
 			<polygon style="stroke:#000000;stroke-width:0.25;" points="85,169 80.5,166.2 80.5,171.8" />
 			<line style="fill:none;stroke:#000000;stroke-miterlimit:10;" x1="71.5" y1="169" x2="67" y2="169" />
 			<line style="fill:none;stroke:#000000;stroke-miterlimit:10;" x1="86.5" y1="169" x2="91" y2="169" />
-			<text transform="matrix(1 0 0 1 79 187)" style="font-family:'Roboto'; font-size:7px; text-anchor:middle">давл. ПН</text>
+			<text transform="matrix(1 0 0 1 79 187)" style="font-family:'Roboto'; font-size:7px; text-anchor:middle">давл. НП</text>
 		</g>
 		<g data-section="isPressNetworkPumps">
 			<rect x="10.2" y="203.2" width="37.6" height="37.6" rx="8" style="fill:none;stroke:#060606;stroke-linecap:round;stroke-miterlimit:10;" />
@@ -690,7 +690,7 @@
 			<polygon style="stroke:#000000;stroke-width:0.25;" points="35,217 30.5,214.2 30.5,219.8" />
 			<line style="fill:none;stroke:#000000;stroke-miterlimit:10;" x1="21.5" y1="217" x2="17" y2="217" />
 			<line style="fill:none;stroke:#000000;stroke-miterlimit:10;" x1="36.5" y1="217" x2="41" y2="217" />
-			<text transform="matrix(1 0 0 1 29 235)" style="font-family:'Roboto'; font-size:7px; text-anchor:middle">давл. СН</text>
+			<text transform="matrix(1 0 0 1 29 235)" style="font-family:'Roboto'; font-size:7px; text-anchor:middle">давл. НС</text>
 		</g>
 	</g>
 

@@ -85,3 +85,20 @@ See the [before/after previews and browser checks](../../../.reports/2026-11-25-
 The diagram change was committed separately. See the
 [weather-flow follow-up and offline checks](../../../.reports/2026-11-25-statum-weather/README.md).
 The weather-flow change is local; no production deployment or database migration was performed.
+
+## Equipment labels — 16 December 2026
+
+The diagram follows the shared [equipment naming standard](../../../.docs/mnemoschema-components.md#equipment-naming).
+Only visible captions and matching accessible/alarm labels change; variables,
+SVG IDs, bindings, expressions, schemas, collectors, positions and fonts remain unchanged.
+
+| Role | Current diagram labels |
+|---|---|
+| Boilers | K1–K3 |
+| Boiler pumps | НК1–НК3 |
+| Network pumps | НС1–НС4 |
+| Source-water pumps | НВ1–НВ2 |
+| Makeup pumps | НП1–НП2 |
+
+Existing numeric/dotted suffixes and physical pump numbers are preserved.
+Earlier protocol/workbook tag descriptions remain source references.

@@ -72,8 +72,8 @@ properties from this site's schema. The collector and schema are unchanged.
 | TE11 / TE12 | `tempOutBoiler` / `tempInBoiler` (common boiler-circuit supply / return) |
 | PE1 / PE2 | `pressOutNet` / `pressInNet` |
 | PE11 / PE21 | `pressOutBoiler` / `pressInBoiler` |
-| Н1 / Н2 / Н3 | `networkPumps[0..2]`: number, running state, start/stop command feedback |
-| Н4 / Н5 | `boilerPumps[0..1]`: number, running state, start/stop command feedback |
+| НС1 / НС2 / НС3 | `networkPumps[0..2]`: number, running state, start/stop command feedback |
+| НК4 / НК5 | `boilerPumps[0..1]`: number, running state, start/stop command feedback |
 | Boiler body and burner | Running, locked, powered, minimum/maximum burning, four command-feedback bits, start order |
 | Boiler emergency tiles | The corresponding `isAlarm` and `isStartError` flags |
 | Security / fire / gas tiles | The corresponding decoded alarm and original input flags |
@@ -259,3 +259,18 @@ all artwork, orientation, spacing and static semantics. The valve centre is now
 the valve's left port x = 195.5. The inter-valve pipe spans x = 211.5–223.65;
 the check-valve outlet at x = 236.65 joins the unchanged return connection.
 See [before/after verification](../../../.reports/2026-11-22-muslum-valves/README.md).
+
+## Equipment labels — 16 December 2026
+
+The diagram follows the shared [equipment naming standard](../../../.docs/mnemoschema-components.md#equipment-naming).
+Only visible captions and matching accessible/alarm labels change; variables,
+SVG IDs, bindings, expressions, schemas, collectors, positions and fonts remain unchanged.
+
+| Role | Current diagram labels |
+|---|---|
+| Boilers | K1–K2 |
+| Network pumps | НС1–НС3 |
+| Boiler pumps | НК4, НК5 |
+
+Existing numeric/dotted suffixes and physical pump numbers are preserved.
+Earlier protocol/workbook tag descriptions remain source references.

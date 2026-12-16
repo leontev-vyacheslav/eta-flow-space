@@ -6,7 +6,7 @@
     role="img" aria-label="Котельная Муслюмово-9" aria-describedby="muslum9-description"
     style="font-family:Roboto,Arial,sans-serif;font-size:10px;fill:#000000;">
     <desc id="muslum9-description">Два котла, два выхода подачи Т1 и два ввода обратки Т2,
-        три параллельных сетевых насоса Н1, Н2 и Н3, подготовка подпиточной воды,
+        три параллельных сетевых насоса НС1, НС2 и НС3, подготовка подпиточной воды,
         дренаж и шесть групп аварийных сигналов. Гидрострелки и отдельных котловых насосов нет.
         Показания и состояния оборудования подключены к данным котельной.</desc>
 
@@ -177,7 +177,7 @@
 
         <!-- Boiler flames follow the reported running state. -->
         <g id="boiler-1">
-            <text x="39" y="129.35" font-size="10">К1</text>
+            <text x="39" y="129.35" font-size="10">K1</text>
             <rect id="boiler-1-frame" x="39" y="134" width="65" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="1"
             data-state="states['muslum-9-boiler-room'].boilers[0].isWorking;states['muslum-9-boiler-room'].boilers[0].isLocked;states['muslum-9-boiler-room'].boilers[0].temperature;states['muslum-9-boiler-room'].boilers[0].isManualStartCommand;states['muslum-9-boiler-room'].boilers[0].isManualStopCommand;states['muslum-9-boiler-room'].boilers[0].isManualIncreaseCommand;states['muslum-9-boiler-room'].boilers[0].isManualDecreaseCommand;states['muslum-9-boiler-room'].boilers[0].isManualModulationResetCommand;states['muslum-9-boiler-room'].boilers[0].isAutoIncreaseCommand;states['muslum-9-boiler-room'].boilers[0].isAutoDecreaseCommand;states['muslum-9-boiler-room'].boilers[0].pidProportionalGain;states['muslum-9-boiler-room'].boilers[0].pidIntegralTime;states['muslum-9-boiler-room'].boilers[0].pidDeadband;states['muslum-9-boiler-room'].boilers[0].pidMinPulseTime;states['muslum-9-boiler-room'].boilers[0].pidMinPauseTime;states['muslum-9-boiler-room'].boilers[0].pidActuatorTravelTime" data-state-eval="element.style.fill = states['muslum-9-boiler-room'].boilers[0].isLocked === true ? '#FFC107' : '#FFFFFF'; element.style.stroke = states['muslum-9-boiler-room'].boilers[0].isWorking === true ? '#0000FF' : '#000000'; element.style.strokeWidth = '1';"/>
             <text id="boiler-1-status" x="71.5" y="159.9" text-anchor="middle" data-state="states['muslum-9-boiler-room'].boilers[0].isWorking;states['muslum-9-boiler-room'].boilers[0].isLocked" data-state-eval="element.textContent = states['muslum-9-boiler-room'].boilers[0].isLocked === true ? 'Блок.' : (states['muslum-9-boiler-room'].boilers[0].isWorking === true ? 'Работа' : 'Останов');" pointer-events="none" font-size="10">—</text>
@@ -185,7 +185,7 @@
             <use id="boiler-1-flame" href="#boilerFlame" x="62.5" y="173.7" width="18" height="27" data-state="states['muslum-9-boiler-room'].boilers[0].isWorking" data-state-eval="element.style.display = states['muslum-9-boiler-room'].boilers[0].isWorking === true ? 'inline' : 'none';" style="display:none;pointer-events:none" data-colorizer-hint="none" class="boiler-flame-animation"/>
         </g>
         <g id="boiler-2">
-            <text x="156" y="129.35" font-size="10">К2</text>
+            <text x="156" y="129.35" font-size="10">K2</text>
             <rect id="boiler-2-frame" x="156" y="134" width="65" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="1" data-state="states['muslum-9-boiler-room'].boilers[1].isWorking;states['muslum-9-boiler-room'].boilers[1].isLocked;states['muslum-9-boiler-room'].boilers[1].temperature;states['muslum-9-boiler-room'].boilers[1].isManualStartCommand;states['muslum-9-boiler-room'].boilers[1].isManualStopCommand;states['muslum-9-boiler-room'].boilers[1].isManualIncreaseCommand;states['muslum-9-boiler-room'].boilers[1].isManualDecreaseCommand;states['muslum-9-boiler-room'].boilers[1].isManualModulationResetCommand;states['muslum-9-boiler-room'].boilers[1].isAutoIncreaseCommand;states['muslum-9-boiler-room'].boilers[1].isAutoDecreaseCommand;states['muslum-9-boiler-room'].boilers[1].pidProportionalGain;states['muslum-9-boiler-room'].boilers[1].pidIntegralTime;states['muslum-9-boiler-room'].boilers[1].pidDeadband;states['muslum-9-boiler-room'].boilers[1].pidMinPulseTime;states['muslum-9-boiler-room'].boilers[1].pidMinPauseTime;states['muslum-9-boiler-room'].boilers[1].pidActuatorTravelTime" data-state-eval="element.style.fill = states['muslum-9-boiler-room'].boilers[1].isLocked === true ? '#FFC107' : '#FFFFFF'; element.style.stroke = states['muslum-9-boiler-room'].boilers[1].isWorking === true ? '#0000FF' : '#000000'; element.style.strokeWidth = '1';"/>
             <text id="boiler-2-status" x="188.5" y="159.9" text-anchor="middle" data-state="states['muslum-9-boiler-room'].boilers[1].isWorking;states['muslum-9-boiler-room'].boilers[1].isLocked" data-state-eval="element.textContent = states['muslum-9-boiler-room'].boilers[1].isLocked === true ? 'Блок.' : (states['muslum-9-boiler-room'].boilers[1].isWorking === true ? 'Работа' : 'Останов');" pointer-events="none" font-size="10">—</text>
             <rect id="boiler-2-burner" x="168.5" y="172.2" width="40" height="30" rx="5" fill="#808080" data-state="states['muslum-9-boiler-room'].boilers[1].isWorking;states['muslum-9-boiler-room'].boilers[1].isLocked;states['muslum-9-boiler-room'].boilers[1].temperature;states['muslum-9-boiler-room'].boilers[1].isManualStartCommand;states['muslum-9-boiler-room'].boilers[1].isManualStopCommand;states['muslum-9-boiler-room'].boilers[1].isManualIncreaseCommand;states['muslum-9-boiler-room'].boilers[1].isManualDecreaseCommand;states['muslum-9-boiler-room'].boilers[1].isManualModulationResetCommand;states['muslum-9-boiler-room'].boilers[1].isAutoIncreaseCommand;states['muslum-9-boiler-room'].boilers[1].isAutoDecreaseCommand;states['muslum-9-boiler-room'].boilers[1].pidProportionalGain;states['muslum-9-boiler-room'].boilers[1].pidIntegralTime;states['muslum-9-boiler-room'].boilers[1].pidDeadband;states['muslum-9-boiler-room'].boilers[1].pidMinPulseTime;states['muslum-9-boiler-room'].boilers[1].pidMinPauseTime;states['muslum-9-boiler-room'].boilers[1].pidActuatorTravelTime" data-state-eval="element.style.fill = '#808080';" data-colorizer-hint="fill"/>
@@ -194,21 +194,21 @@
 
         <!-- Three network pumps in parallel; both return inlets feed the right manifold. -->
         <g id="network-pump-1" data-state="states['muslum-9-boiler-room'].networkPumps[0].number;states['muslum-9-boiler-room'].networkPumps[0].isWorking">
-            <text x="383.5" y="196.95" text-anchor="middle" font-size="10">Н1</text>
+            <text x="383.5" y="196.95" text-anchor="middle" font-size="10">НС1</text>
             <rect id="network-pump-1-frame" x="370" y="201" width="27" height="27" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1" data-state="states['muslum-9-boiler-room'].networkPumps[0].number;states['muslum-9-boiler-room'].networkPumps[0].isWorking" data-state-eval="element.style.stroke = (states['muslum-9-boiler-room'].networkPumps[0].isWorking === true ? '#0000FF' : '#000000'); element.style.strokeWidth = '1';"/>
             <circle id="network-pump-1-state" cx="383.5" cy="214.5" r="10" fill="#808080" stroke="#000000" stroke-width="1" data-state="states['muslum-9-boiler-room'].networkPumps[0].number;states['muslum-9-boiler-room'].networkPumps[0].isWorking" data-state-eval="element.style.fill = (states['muslum-9-boiler-room'].networkPumps[0].isWorking === true ? '#FFFFFF' : '#808080'); element.style.stroke = states['muslum-9-boiler-room'].networkPumps[0].isWorking === true ? '#0000FF' : '#000000'; element.style.strokeWidth = '1';"/>
             <circle cx="383.5" cy="214.5" r="10" fill="none" stroke="#000000" stroke-width="0.25" pointer-events="none"/>
             <path d="M375.7 214.5L384.15 209.95V219.05Z" fill="#000000" pointer-events="none"/>
         </g>
         <g id="network-pump-2" data-state="states['muslum-9-boiler-room'].networkPumps[1].number;states['muslum-9-boiler-room'].networkPumps[1].isWorking">
-            <text x="383.5" y="242.45" text-anchor="middle" font-size="10">Н2</text>
+            <text x="383.5" y="242.45" text-anchor="middle" font-size="10">НС2</text>
             <rect id="network-pump-2-frame" x="370" y="246.5" width="27" height="27" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1" data-state="states['muslum-9-boiler-room'].networkPumps[1].number;states['muslum-9-boiler-room'].networkPumps[1].isWorking" data-state-eval="element.style.stroke = (states['muslum-9-boiler-room'].networkPumps[1].isWorking === true ? '#0000FF' : '#000000'); element.style.strokeWidth = '1';"/>
             <circle id="network-pump-2-state" cx="383.5" cy="260" r="10" fill="#808080" stroke="#000000" stroke-width="1" data-state="states['muslum-9-boiler-room'].networkPumps[1].number;states['muslum-9-boiler-room'].networkPumps[1].isWorking" data-state-eval="element.style.fill = (states['muslum-9-boiler-room'].networkPumps[1].isWorking === true ? '#FFFFFF' : '#808080'); element.style.stroke = states['muslum-9-boiler-room'].networkPumps[1].isWorking === true ? '#0000FF' : '#000000'; element.style.strokeWidth = '1';"/>
             <circle cx="383.5" cy="260" r="10" fill="none" stroke="#000000" stroke-width="0.25" pointer-events="none"/>
             <path d="M375.7 260L384.15 255.45V264.55Z" fill="#000000" pointer-events="none"/>
         </g>
         <g id="network-pump-3" data-state="states['muslum-9-boiler-room'].networkPumps[2].number;states['muslum-9-boiler-room'].networkPumps[2].isWorking">
-            <text x="383.5" y="287.95" text-anchor="middle" font-size="10">Н3</text>
+            <text x="383.5" y="287.95" text-anchor="middle" font-size="10">НС3</text>
             <rect id="network-pump-3-frame" x="370" y="292" width="27" height="27" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1" data-state="states['muslum-9-boiler-room'].networkPumps[2].number;states['muslum-9-boiler-room'].networkPumps[2].isWorking" data-state-eval="element.style.stroke = (states['muslum-9-boiler-room'].networkPumps[2].isWorking === true ? '#0000FF' : '#000000'); element.style.strokeWidth = '1';"/>
             <circle id="network-pump-3-state" cx="383.5" cy="305.5" r="10" fill="#808080" stroke="#000000" stroke-width="1" data-state="states['muslum-9-boiler-room'].networkPumps[2].number;states['muslum-9-boiler-room'].networkPumps[2].isWorking" data-state-eval="element.style.fill = (states['muslum-9-boiler-room'].networkPumps[2].isWorking === true ? '#FFFFFF' : '#808080'); element.style.stroke = states['muslum-9-boiler-room'].networkPumps[2].isWorking === true ? '#0000FF' : '#000000'; element.style.strokeWidth = '1';"/>
             <circle cx="383.5" cy="305.5" r="10" fill="none" stroke="#000000" stroke-width="0.25" pointer-events="none"/>
@@ -346,12 +346,12 @@
         <g id="boiler-1-alarm" transform="translate(25.5 312)" data-state="states['muslum-9-boiler-room'].boilers[0].isAlarm;states['muslum-9-boiler-room'].boilers[0].isStartError;states['muslum-9-boiler-room'].boilers[0].isAlarmInput">
             <rect id="boiler-1-alarm-frame" width="43" height="43" rx="10" fill="#FFFFFF" stroke="#000000" stroke-width="0.5" data-state="states['muslum-9-boiler-room'].boilers[0].isAlarm;states['muslum-9-boiler-room'].boilers[0].isStartError;states['muslum-9-boiler-room'].boilers[0].isAlarmInput" data-state-eval="element.style.fill = ((states['muslum-9-boiler-room'].boilers[0].isAlarm === true || states['muslum-9-boiler-room'].boilers[0].isStartError === true) ? 'red' : '#FFFFFF');"/>
             <use href="#muslum9-boiler-alarm" x="9.5" y="4" width="24" height="25" pointer-events="none"/>
-            <text x="21.5" y="37" text-anchor="middle" font-size="7">Котёл 1</text>
+            <text x="21.5" y="37" text-anchor="middle" font-size="7">Котёл K1</text>
         </g>
         <g id="boiler-2-alarm" transform="translate(25.5 360)" data-state="states['muslum-9-boiler-room'].boilers[1].isAlarm;states['muslum-9-boiler-room'].boilers[1].isStartError;states['muslum-9-boiler-room'].boilers[1].isAlarmInput">
             <rect id="boiler-2-alarm-frame" width="43" height="43" rx="10" fill="#FFFFFF" stroke="#000000" stroke-width="0.5" data-state="states['muslum-9-boiler-room'].boilers[1].isAlarm;states['muslum-9-boiler-room'].boilers[1].isStartError;states['muslum-9-boiler-room'].boilers[1].isAlarmInput" data-state-eval="element.style.fill = ((states['muslum-9-boiler-room'].boilers[1].isAlarm === true || states['muslum-9-boiler-room'].boilers[1].isStartError === true) ? 'red' : '#FFFFFF');"/>
             <use href="#muslum9-boiler-alarm" x="9.5" y="4" width="24" height="25" pointer-events="none"/>
-            <text x="21.5" y="37" text-anchor="middle" font-size="7">Котёл 2</text>
+            <text x="21.5" y="37" text-anchor="middle" font-size="7">Котёл K2</text>
         </g>
     </g>
 </svg>

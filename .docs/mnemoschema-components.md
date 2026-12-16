@@ -87,6 +87,45 @@ needs its own applicable namespace declaration.
 
 The component profile's `svg` section records these markup rules.
 
+## Equipment naming
+
+Use these equipment-label prefixes in every boiler-room mnemoschema:
+
+| Equipment | Prefix | Examples |
+|---|---|---|
+| Boiler pump / circulation on the boiler side | Cyrillic **НК** | НК1, НК4, НК1.1 |
+| Network / consumer-side circulation pump | Cyrillic **НС** | НС1, НС5.1 |
+| Makeup / supply-water pump | Cyrillic **НП** | НП1, НП3.1 |
+| Source-water pump | Cyrillic **НВ** | НВ1 |
+| Boiler | Latin **K** | K1, Котёл K1, K1.1 |
+
+The numeric profile records the prefixes under `equipmentPrefixes`. Pump prefixes
+use Cyrillic letters throughout; the boiler token uses Latin `K` (U+004B).
+Keep an existing descriptive «Котёл» caption around the token where present.
+Use the same names in matching alarm captions, accessible labels and descriptions.
+
+Select the role from the site's documentation, model and hydraulic circuit, rather
+than a generic old «Н» caption or a legacy SVG ID alone. Keep existing numeric and
+dotted suffixes, including physical numbers and grouped source numbering. A role's
+equipment labels must be unique within its site; document any reassignment needed
+to resolve duplicates. ART City uses НК1–НК4 at the boilers, НК5–НК6 on the primary
+heat-exchanger side, НС1–НС4 on the direct network, НС5–НС6 on the secondary side,
+and НП1–НП2 for makeup. Nurlat-5 preserves its 1.1/1.2/2.1/2.2 and 3.x/4.x/5.x suffixes.
+Spring-1/2's legacy `makeup-pump-*` IDs bind the `sourceWaterPumps` model; their
+existing drive captions use «ЧРП НВ» under this role-based convention.
+
+A naming-only update changes **visible and accessible labels**. Preserve SVG IDs,
+coordinates, transforms, fonts, pointer targets, variables, `data-state`,
+`data-section`, ordered bindings, expressions, schemas and collector code. Generic
+group headings need no new equipment numbers. Other pump types retain their own
+names unless explicitly included; the Amirkhana-99 HWS circulation pump is excluded
+from the 16 December update at the user's request. Do not treat chemical/gas-detector
+`CH4`/`СН4` text as a pump label or alter original protocol/source-map tags.
+
+For verification, compare parsed XML with the saved baseline: only text and
+`aria-label` may differ. Check the longer captions in Chromium at desktop and
+phone sizes, retaining the original positions, fonts and SVG line endings.
+
 ## Pipeline colours and end connectors
 
 **All non-gas pipelines and their junction dots are black `#000000`.** This includes
@@ -116,7 +155,7 @@ an elbow; neither gets a dot. Pipe endpoints and equipment ports also have no do
 a third pipe segment joins there. Crossings separated by a bridge or gap are not junctions.
 
 Check both ends of every pump branch against the actual header routing. In Tsarevo-2,
-the СН1 upper tee and СН4 lower tee carry dots; the СН1 lower elbow and СН4 upper elbow
+the НС1 upper tee and НС4 lower tee carry dots; the НС1 lower elbow and НС4 upper elbow
 do not. The bends above the fourth boiler and below ЗК4 also have no dots.
 The numeric profile records this rule as `pipe.junctionSegmentCount: 3`.
 

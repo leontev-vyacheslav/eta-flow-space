@@ -30,6 +30,33 @@ changes the shared standard, update both and their relevant documentation togeth
 Record local coordinates, canvas extents and site-specific exceptions in the device
 README; a local layout adjustment does not establish a new universal default.
 
+## Name equipment consistently
+
+Use the profile's `equipmentPrefixes` and the guide's
+[equipment naming](../../../.docs/mnemoschema-components.md#equipment-naming):
+
+| Equipment | Label prefix | Example |
+|---|---|---|
+| Boiler pump | Cyrillic `НК` | `НК1` |
+| Network pump | Cyrillic `НС` | `НС1` |
+| Makeup / supply-water pump | Cyrillic `НП` | `НП1` |
+| Source-water pump | Cyrillic `НВ` | `НВ1` |
+| Boiler | Latin `K` | `K1`, `Котёл K1` |
+
+Establish each pump's role from the site's documentation, model and circuit before
+renaming it. Generic legacy `Н1`, `СН1`, `ПН1`, `ЦН1` and mixed-alphabet `НK1`
+are not the standard. Preserve existing numeric/dotted suffixes and physical
+numbers; resolve same-role duplicates explicitly and document local decisions.
+Keep descriptive words already present around a boiler token. Other equipment
+types keep their established labels unless included in the requested change.
+
+For naming-only work, edit visible captions and matching accessible labels/descriptions,
+including alarm summaries and existing drive/pressure captions referring to pumps.
+Keep positions, fonts, SVG IDs, variables, `data-state`, `data-section`, expressions,
+schema fields, collectors and physical numbering unchanged. Gas detector/chemical
+labels such as `CH4`/`СН4` are not network-pump names. Parse before/after XML to
+prove that only text and `aria-label` changed, and preserve original line endings.
+
 ## Apply dimensions and layout
 
 - Draw **all non-gas pipelines and their junction dots in black `#000000`**,

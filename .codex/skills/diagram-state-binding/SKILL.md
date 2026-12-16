@@ -89,6 +89,14 @@ stroke or stroke width. Inspect `data-colorizer-hint` and use the intended style
 
 ## Arrange properties deliberately
 
+Equipment captions follow the shared
+[naming standard](../../../.docs/mnemoschema-components.md#equipment-naming):
+`НК` boiler pumps, `НС` network pumps, `НП` makeup/supply-water pumps, `НВ`
+source-water pumps and Latin `K` for boilers. A caption rename updates matching
+accessible/alarm labels but does not rename variables, SVG IDs, `data-section`,
+state paths or any schema/collector fields. Preserve ordered bindings and all
+expressions exactly; determine the pump role before choosing its label prefix.
+
 For new diagrams using this convention, keep contextual readings and modes on their corresponding
 equipment, instruments or cards. Preserve existing conventions outside the requested change.
 

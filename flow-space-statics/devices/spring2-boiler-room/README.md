@@ -217,3 +217,19 @@ measurements and header popover/connection checks.
 The TE5/PE1 header-card addition is recorded in
 `.reports/2026-11-17-spring2-supply-cards/`. It adds four bound elements and no new
 state properties, expressions, schema fields or collector mappings.
+
+## Equipment labels — 16 December 2026
+
+The diagram follows the shared [equipment naming standard](../../../.docs/mnemoschema-components.md#equipment-naming).
+Only visible captions and matching accessible/alarm labels change; variables,
+SVG IDs, bindings, expressions, schemas, collectors, positions and fonts remain unchanged.
+
+| Role | Current diagram labels |
+|---|---|
+| Boilers | K1–K4 |
+| Boiler pumps | НК1–НК4 |
+| Network pumps | НС1–НС3 |
+| Source-water drive caption | ЧРП НВ |
+
+The legacy `makeup-pump-*` SVG IDs and `sourceWaterPumps` state fields are
+preserved. The source-water role is reflected only in the existing drive caption.

@@ -314,3 +314,20 @@ not the current panel positions or deferred link bindings.
 Local previews use the existing API tunnel and override only this site's static files.
 Synthetic operating/stopped/fault cases are browser response fixtures; they do not write device state.
 These changes are prepared locally and are not deployed.
+
+## Equipment labels — 16 December 2026
+
+The diagram follows the shared [equipment naming standard](../../../.docs/mnemoschema-components.md#equipment-naming).
+Only visible captions and matching accessible/alarm labels change; variables,
+SVG IDs, bindings, expressions, schemas, collectors, positions and fonts remain unchanged.
+
+| Role | Current diagram labels |
+|---|---|
+| Boilers | K1–K4 |
+| Boiler pumps | НК1–НК4 |
+| Network pumps | НС1–НС4 |
+| Source-water pumps | НВ1–НВ2 |
+| Makeup pumps | НП1–НП2 |
+
+Existing numeric/dotted suffixes and physical pump numbers are preserved.
+Earlier protocol/workbook tag descriptions remain source references.

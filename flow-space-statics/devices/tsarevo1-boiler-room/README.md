@@ -35,3 +35,19 @@ and the **`0 46 902.5 594.6`** viewBox are preserved.
 
 See [before/after previews and verification](../../../.reports/2026-11-20-unified-valves/README.md).
 These are local static-asset changes; production deployment is not established.
+
+## Equipment labels — 16 December 2026
+
+The diagram follows the shared [equipment naming standard](../../../.docs/mnemoschema-components.md#equipment-naming).
+Only visible captions and matching accessible/alarm labels change; variables,
+SVG IDs, bindings, expressions, schemas, collectors, positions and fonts remain unchanged.
+
+| Role | Current diagram labels |
+|---|---|
+| Boilers | K1–K4 |
+| Boiler pumps | НК1–НК4 |
+| Network pumps | НС1–НС3 |
+| Makeup pumps | НП1–НП2 |
+
+Existing numeric/dotted suffixes and physical pump numbers are preserved.
+Earlier protocol/workbook tag descriptions remain source references.

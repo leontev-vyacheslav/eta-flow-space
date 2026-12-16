@@ -137,7 +137,7 @@ earlier reference dimensions and proportional boiler-border widths.
   Intrinsic alarm-symbol artwork retains its own geometry and strokes.
 
 Decorative text passes pointer events through to equipment targets, matching Nurlat-5.
-This prevents the СН1 caption from intercepting the pump frame's upper-edge hover.
+This prevents the НС1 caption from intercepting the pump frame's upper-edge hover.
 
 The Бак подпитки vessel and both valves also use the Nurlat-5 symbols, now recorded as
 shared `tank` / `valve` defaults. The canvas is now `0 4 724 427`. The vessel is **32 × 80**, top radius **10**, square lower corners, centered
@@ -245,3 +245,17 @@ body y = 290–370, and its Бак подпитки caption baseline is y = 284.
 label move together. The outlet connects tank x = 237.8 to valve x = 342; the
 right valve port x = 358 connects to the unchanged return junction (510, 270).
 See [current previews](../../../.reports/2026-11-22-makeup-align/README.md).
+
+## Equipment labels — 16 December 2026
+
+The diagram follows the shared [equipment naming standard](../../../.docs/mnemoschema-components.md#equipment-naming).
+Only visible captions and matching accessible/alarm labels change; variables,
+SVG IDs, bindings, expressions, schemas, collectors, positions and fonts remain unchanged.
+
+| Role | Current diagram labels |
+|---|---|
+| Boilers | K1–K2 |
+| Network pumps | НС1–НС2 |
+
+Existing numeric/dotted suffixes and physical pump numbers are preserved.
+Earlier protocol/workbook tag descriptions remain source references.

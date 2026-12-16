@@ -73,7 +73,7 @@ available in Parameters without adding a third physical boiler to the diagram.
 | PE1 / PE2 | Network supply/return pressure, corresponding sensor flags, pressure limits and all four HH/H/L/LL thresholds |
 | TE2 / TE3 | Network supply/return temperature, corresponding sensor flags and all four HH/H/L/LL thresholds |
 | Boiler bodies and burners | Identical ordered lists: `isWorking`, `isLocked`, `isNormal`, minimum/maximum burning, four command-feedback bits, `startOrder` |
-| СН1 / СН2 | Running state, start/stop command feedback and start error; both pump centre and frame open the full list |
+| НС1 / НС2 | Running state, start/stop command feedback and start error; both pump centre and frame open the full list |
 | Alarm tiles | Separate alarm and original input properties for security, fire, CO, CH4, door and battery; dedicated boiler and pump tiles |
 
 The supply-target display label follows the converter's network-supply meaning.
@@ -235,3 +235,17 @@ body y = 290–370, and its Бак подпитки caption baseline is y = 284.
 label move together. The outlet connects tank x = 237.8 to valve x = 342; the
 right valve port x = 358 connects to the unchanged return junction (510, 270).
 See [current previews](../../../.reports/2026-11-22-makeup-align/README.md).
+
+## Equipment labels — 16 December 2026
+
+The diagram follows the shared [equipment naming standard](../../../.docs/mnemoschema-components.md#equipment-naming).
+Only visible captions and matching accessible/alarm labels change; variables,
+SVG IDs, bindings, expressions, schemas, collectors, positions and fonts remain unchanged.
+
+| Role | Current diagram labels |
+|---|---|
+| Boilers | K1–K2 |
+| Network pumps | НС1–НС2 |
+
+Existing numeric/dotted suffixes and physical pump numbers are preserved.
+Earlier protocol/workbook tag descriptions remain source references.

@@ -116,7 +116,7 @@ valve symbol is substituted for it.
 
 The heat-meter inlet riser is at **x = 330** and the makeup inlet at **x = 250**,
 in separate sections of their original circuits, clear of the heat-meter readings.
-The **ЧРП ПН** caption sits above the upper makeup pump, clear of both
+The **ЧРП НВ** caption sits above the upper makeup pump, clear of both
 its frame and the heat-calculator panel border.
 
 The header uses **«Прочие параметры котельной»**, with **T12 → TE2 → PE2** cards
@@ -271,7 +271,7 @@ Before/after, measured reference insets and desktop/phone results are saved in
 
 Both existing emergency icons move clear of the pump outlet pipes. Their artwork
 remains unchanged; the upper icon sits above its branch and the lower icon between
-the B1 header and lower branch, clear of the shared outlet riser. The **ЧРП ПН**
+the B1 header and lower branch, clear of the shared outlet riser. The **ЧРП НВ**
 caption is centred above the upper pump to avoid the warning icon. The missing
 upper inlet T-junction dot is restored at **(250, 413.3)** with radius **1.5**.
 
@@ -333,3 +333,19 @@ at **370.8**. Card text is re-centred at local **x = 56**.
 Height, vertical positions, fonts, radius, all bindings and state expressions
 are unchanged. The remainder of the diagram stays fixed. Evidence is in
 `.reports/2026-11-18-spring1-card-width/`.
+
+## Equipment labels — 16 December 2026
+
+The diagram follows the shared [equipment naming standard](../../../.docs/mnemoschema-components.md#equipment-naming).
+Only visible captions and matching accessible/alarm labels change; variables,
+SVG IDs, bindings, expressions, schemas, collectors, positions and fonts remain unchanged.
+
+| Role | Current diagram labels |
+|---|---|
+| Boilers | K1–K4 |
+| Boiler pumps | НК1–НК4 |
+| Network pumps | НС1–НС3 |
+| Source-water drive caption | ЧРП НВ |
+
+The legacy `makeup-pump-*` SVG IDs and `sourceWaterPumps` state fields are
+preserved. The source-water role is reflected only in the existing drive caption.

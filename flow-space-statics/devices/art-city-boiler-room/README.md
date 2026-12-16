@@ -53,7 +53,7 @@ are local drawing labels, not confirmed PLC tags.
   by **10** from the original 35: the upper line moves up 5 and the lower down 5.
   Supply axes are `163/273/383/493`; return axes are `208/318/428/538`.
   Circulation-pump centers stay fixed and both connecting stubs are 9 units long.
-  The ЦН captions move up 5 with the upper lines; boiler bodies and burners stay fixed.
+  The НК captions move up 5 with the upper lines; boiler bodies and burners stay fixed.
 - Gas branches and their complete valve assemblies are centered on the boiler
   bodies at **y=185/295/405/515**, moved up **15 units**. The gas tee dots follow
   the branches, and the common header ends at the fourth branch at y=515.
@@ -76,7 +76,7 @@ are local drawing labels, not confirmed PLC tags.
   **(823,556)**, showing placeholder m³/h values. Horizontal 23-unit stems connect
   their left edges to the vertical makeup pipes at **(750,357)** / **(800,562)**,
   with normal radius-1.5 tee dots. The pipes continue through the former circular
-  symbol positions. The upper reading and secondary-pump heading leave Н3 clear.
+  symbol positions. The upper reading and secondary-pump heading leave НС5 clear.
 - Valves: unified 16 × 10 bodies; mixing bodies add a downward third port.
   Actuated valves retain 11-unit stems and 8 × 8 actuators above the pipe.
   All four gas valves now use Nurlat-5 HV5's body/stem/actuator geometry,
@@ -149,3 +149,19 @@ styling and controller behavior require the later registration/state contract.
 Previews and check output are in `.previews/art-city-boiler-room/`; the maintained
 [UI work report](../../../.reports/2026-11-ui-work-report/README.md) includes an
 image and relative links to the verification files. Changes are local and undeployed.
+
+## Equipment labels — 16 December 2026
+
+The diagram follows the shared [equipment naming standard](../../../.docs/mnemoschema-components.md#equipment-naming).
+Only visible captions and matching accessible/alarm labels change; variables,
+SVG IDs, bindings, expressions, schemas, collectors, positions and fonts remain unchanged.
+
+| Role | Current diagram labels |
+|---|---|
+| Boilers | K1–K4 |
+| Boiler-side pumps | НК1–НК6 |
+| Network/consumer-side pumps | НС1–НС6 |
+| Makeup pumps | НП1–НП2 |
+
+The primary heat-exchanger pair continues boiler-pump numbering as НК5/НК6;
+the secondary pair continues network numbering as НС5/НС6, avoiding duplicate names.

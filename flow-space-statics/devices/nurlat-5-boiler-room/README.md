@@ -292,8 +292,8 @@ No controller-specific JavaScript plugin is needed.
 | PE9 / PE10 | Pressure after network pumps / network-return pressure |
 | PE5 | Boiler-circuit pressure |
 | PE6 / PE7 | Boiler / network makeup-tank levels |
-| Н1.1, Н1.2, Н2.1, Н2.2 | `boilerPumps[0..3]` |
-| Н3.1, Н3.2; Н4.1, Н4.2; Н5.1, Н5.2 | Boiler makeup, network makeup, network pumps |
+| НК1.1, НК1.2, НК2.1, НК2.2 | `boilerPumps[0..3]` |
+| НП3.1, НП3.2; НП4.1, НП4.2; НС5.1, НС5.2 | Boiler makeup, network makeup, network pumps |
 | M1 / M2 | `boilerValves[0..1]` opening/closing command feedback |
 | HV1 / HV2; HV3 / HV4; HV5 | Tank-fill/makeup output feedback for each circuit; gas-valve output feedback |
 
@@ -468,3 +468,19 @@ events through to those targets.
 Before/after screenshots, synthetic state checks and desktop/phone evidence are
 recorded in `.reports/2026-11-17-standard-burner-glow/`. These files remain local;
 no deployment or controller change is implied.
+
+## Equipment labels — 16 December 2026
+
+The diagram follows the shared [equipment naming standard](../../../.docs/mnemoschema-components.md#equipment-naming).
+Only visible captions and matching accessible/alarm labels change; variables,
+SVG IDs, bindings, expressions, schemas, collectors, positions and fonts remain unchanged.
+
+| Role | Current diagram labels |
+|---|---|
+| Boilers | K1.1, K1.2 |
+| Boiler pumps | НК1.1, НК1.2, НК2.1, НК2.2 |
+| Network pumps | НС5.1, НС5.2 |
+| Boiler/network makeup pumps | НП3.1, НП3.2 / НП4.1, НП4.2 |
+
+Existing numeric/dotted suffixes and physical pump numbers are preserved.
+Earlier protocol/workbook tag descriptions remain source references.
