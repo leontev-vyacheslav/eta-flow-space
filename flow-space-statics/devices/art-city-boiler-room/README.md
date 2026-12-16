@@ -63,6 +63,26 @@ All 16 offline flow/helper checks and 11 disposable PostgreSQL migration cases p
 See the [flow deployment report](../../../.reports/2026-12-16-art-city-flow/README.md)
 for the formatted collector source, importable tab and live verification.
 
+## Header bindings — 16 December 2026
+
+The header now displays the collected `timestamp` as separate date/time lines and
+the optional cached `weather.temp` / `weather.description`. The weather group and
+station hitbox expose the standard seven properties in order: description,
+temperature, pressure, humidity, wind speed, direction and gusts. The provider icon
+does not replace the station artwork. Temperature keeps schema-provided units;
+the description wraps to two lines and its popup retains the complete text.
+
+Weather opacity is **1** when the weather object exists and **0.4** when absent;
+missing readings stay blank and open no empty popup. The information icon exposes
+`isConnected` followed by `timestamp`, describing collector availability rather
+than a PLC link. Bound text is clickable, with the established hover feedback and
+phone popup width constraints. Geometry, fonts, equipment labels and artwork are
+unchanged. No collector, variable name, state schema or database change is involved.
+
+The SVG/CSS and manifest hashes are published without a container restart. Live
+desktop/phone checks and browser-only missing/zero/long-text cases are recorded in
+the [header binding report](../../../.reports/2026-12-16-art-city-weather-binding/README.md).
+
 ## Equipment and routing
 
 | Assembly | Drawing |
@@ -157,7 +177,8 @@ are local drawing labels, not confirmed PLC tags.
   The translated group is at `(6,0)`: effective hitbox `(19,44)`, **27 × 27**;
   artwork `(21,45)`; temperature baseline `(51,54)`; description `(51,57)`,
   **65 × 19**, with 8 px text and two-line wrapping. The readout clip is **68 × 33**.
-  It stays dimmed to **0.4**, with blank readings until weather integration.
+  Opacity is **1** for available cached weather and **0.4** with blank readings
+  when weather is absent. The source remains this site's collector state.
 
 Essential styling is embedded in the SVG for standalone viewing. The scoped CSS
 adds whole-symbol valve hover, including both gas-valve lobes and all three
@@ -167,9 +188,9 @@ controller ownership is `art-city-boiler-room`.
 
 ## State contract to establish next
 
-The diagram still has **no `data-state` bindings**. The minimal state schema describes
-only collector time and optional weather; it assigns no PLC fields. Diagram date/time
-and readings remain placeholders; grey pumps/burners are neutral artwork,
+The header binds collector time, availability and optional weather. The minimal
+state schema assigns no PLC fields. Process readings remain placeholders;
+grey pumps/burners are neutral artwork,
 not evidence that equipment is stopped. No alarm severity is derived from the
 old screenshot's `BoilerState1/2/3` or «НОРМА» captions.
 
@@ -179,7 +200,7 @@ codes, valve feedback and available alarm flags. The removed frequency-drive
 artwork and readings do not establish a state-contract requirement.
 
 Database registration and timestamp/weather collection are complete as recorded
-above. The PLC reader, equipment state schema and live diagram bindings remain
+above. The PLC reader, equipment state schema and equipment bindings remain
 separate integration work.
 
 ## Verification
@@ -203,7 +224,8 @@ pretending to be controller data. XML/orthogonal-pipe inspection covers **102
 segments**, all 58 tees and 187 unique IDs: no missing/extra/duplicate dots or
 unseparated four-way crossings.
 
-This verifies the static layout. Property popovers, live state styling and controller
+This verifies the static layout. Header weather/metadata popovers are verified in
+the binding report above. Equipment popovers, live equipment styling and controller
 behavior require the remaining state contract and integration. Database/API checks
 are recorded separately above.
 Previews and check output are in `.previews/art-city-boiler-room/`; the maintained

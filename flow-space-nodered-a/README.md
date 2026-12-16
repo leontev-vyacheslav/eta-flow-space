@@ -31,14 +31,15 @@ the new UID after the ordinary five-minute metadata sync. The tab was added thro
 the running A Admin API with revision checking and deployment type `flows`, preserving
 all 202 existing nodes and the shared subflows. No container restart is required.
 The schema and its manifest hash accompany this deployment. The controller reader,
-equipment mappings, alarm monitoring and diagram bindings remain separate work.
+equipment mappings, alarm monitoring and equipment bindings remain separate work.
 
 Offline verification covers **16** collector/weather cases and **11** disposable
 PostgreSQL UID-migration cases. See the [flow report](../.reports/2026-12-16-art-city-flow/README.md)
 for the formatted collector source, importable tab, deployment and live verification.
 Live cache/API checks confirm weather and recurring timestamps; the ordinary state
 dispatcher has saved the first timestamp-only sample. The viewing session was signed
-out. Diagram weather/date bindings and controller alarms remain pending.
+out. Diagram weather/date bindings are now connected; controller alarms and
+equipment bindings remain pending.
 
 ## Spring boiler-room weather
 

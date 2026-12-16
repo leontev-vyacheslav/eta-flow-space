@@ -125,7 +125,7 @@ authenticated API list/detail checks for both watchers confirm the registration,
 location and diagram selection; both sessions were signed out. The deployed SVG/CSS
 already match the workspace. The registration itself enables no telemetry; the later
 A flow collects its execution timestamp and optional cached weather, with a matching
-minimal state schema. PLC values and diagram bindings remain pending. See the
+minimal state schema. PLC values and equipment bindings remain pending. See the
 [registration report](../.reports/2026-12-16-art-city-database/README.md) and
 [flow report](../.reports/2026-12-16-art-city-flow/README.md).
 

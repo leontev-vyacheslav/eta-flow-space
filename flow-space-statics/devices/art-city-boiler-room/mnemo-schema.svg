@@ -34,11 +34,11 @@
         <rect id="other-parameters-frame" x="10" y="8" width="1080" height="70" rx="10" fill="#FFFFFF" stroke="#666666" stroke-width="0.5"/>
         <text id="other-parameters-heading" x="550" y="23" text-anchor="middle">Прочие параметры котельной</text>
         <g id="timestamp" style="letter-spacing:1px">
-            <text id="timestamp-date" x="67" y="24" text-anchor="middle">—</text>
-            <text id="timestamp-time" x="67" y="37" text-anchor="middle">—</text>
+            <text id="timestamp-date" x="67" y="24" text-anchor="middle" data-state="states['art-city-boiler-room'].timestamp" data-state-format="date">—</text>
+            <text id="timestamp-time" x="67" y="37" text-anchor="middle" data-state="states['art-city-boiler-room'].timestamp" data-state-format="time">—</text>
         </g>
-        <g id="weather-info" aria-label="Погода" transform="translate(6 0)" opacity="0.4" data-device="art-city-boiler-room">
-            <rect id="weather-icon-hitbox" x="13" y="44" width="27" height="27" rx="3" fill="transparent" stroke-width="0.5" stroke="transparent" data-colorizer-hint="none"/>
+        <g id="weather-info" aria-label="Погода" transform="translate(6 0)" opacity="0.4" data-device="art-city-boiler-room" data-state="states['art-city-boiler-room'].weather.description;states['art-city-boiler-room'].weather.temp;states['art-city-boiler-room'].weather.pressure;states['art-city-boiler-room'].weather.humidity;states['art-city-boiler-room'].weather.wind.speed;states['art-city-boiler-room'].weather.wind.deg;states['art-city-boiler-room'].weather.wind.gust" data-state-eval="element.style.opacity = states['art-city-boiler-room'].weather ? '1' : '0.4';">
+            <rect id="weather-icon-hitbox" x="13" y="44" width="27" height="27" rx="3" fill="transparent" stroke-width="0.5" stroke="transparent" data-colorizer-hint="none" data-state="states['art-city-boiler-room'].weather.description;states['art-city-boiler-room'].weather.temp;states['art-city-boiler-room'].weather.pressure;states['art-city-boiler-room'].weather.humidity;states['art-city-boiler-room'].weather.wind.speed;states['art-city-boiler-room'].weather.wind.deg;states['art-city-boiler-room'].weather.wind.gust"/>
             <g transform="translate(15 45)" fill="none" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
                 <path d="M6.1 10.8H3.4C1.8 10.8.7 9.7.7 8.2C.7 7 1.5 6.1 2.7 5.9C2.7 3.2 4.8 1.2 7.3 1.2C8.6 1.2 9.8 1.7 10.6 2.6C11.4 1.5 12.5 1 13.8 1C15.3 1 16.6 1.9 17.2 3.1C17.7 2.8 18.2 2.7 18.7 2.7C20.5 2.7 21.7 4 21.7 5.8L21.6 6.5C22.7 6.6 23.3 7.5 23.3 8.6C23.3 9.9 22.4 10.8 21.2 10.8H13.4"/>
                 <path d="M7 15.6L4.9 21.2H11.2L9 15.6M6.1 18H10M5.5 19.6H10.7"/>
@@ -50,9 +50,9 @@
                 <path d="M14.3 5.1A2.5 2.5 0 0 1 16.8 7.6M14.3 3.8A3.8 3.8 0 0 1 18.1 7.6"/>
             </g>
             <g id="weather-readout" clip-path="url(#art-city-weather-readout-clip)">
-                <text id="weather-temperature" x="45" y="54" font-size="8px"/>
-                <foreignObject id="weather-description-box" pointer-events="all" x="45" y="57" width="65" height="19">
-                    <div xmlns="http://www.w3.org/1999/xhtml" id="weather-description" style="font-family:Roboto,Arial,sans-serif;font-size:8px;line-height:9px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;white-space:normal;pointer-events:none;"></div>
+                <text id="weather-temperature" x="45" y="54" font-size="8px" data-state="states['art-city-boiler-room'].weather.temp"/>
+                <foreignObject id="weather-description-box" pointer-events="all" x="45" y="57" width="65" height="19" data-state="states['art-city-boiler-room'].weather.description">
+                    <div xmlns="http://www.w3.org/1999/xhtml" id="weather-description" style="font-family:Roboto,Arial,sans-serif;font-size:8px;line-height:9px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;white-space:normal;pointer-events:none;" data-state="states['art-city-boiler-room'].weather.description" data-state-eval="element.textContent = value === null || value === undefined ? '' : value;"></div>
                 </foreignObject>
             </g>
         </g>
@@ -88,7 +88,7 @@
                 <text id="header-circuit-2-return-temperature-value" x="1024" y="65" text-anchor="middle" font-size="9px">— °C</text>
             </g>
         </g>
-        <use id="other-parameters-info" href="#art-city-info-icon" x="1072" y="14" width="12" height="12" fill="#0072C6" aria-label="Информация о котельной" data-device="art-city-boiler-room"/>
+        <use id="other-parameters-info" href="#art-city-info-icon" x="1072" y="14" width="12" height="12" fill="#0072C6" aria-label="Информация о котельной" data-device="art-city-boiler-room" data-state="states['art-city-boiler-room'].isConnected;states['art-city-boiler-room'].timestamp" data-state-eval="element.style.fill = states['art-city-boiler-room'].isConnected === false ? 'red' : '#0072C6';"/>
     </g>
     <g id="hydraulic-circuit">
         <!-- A gap at a crossing separates circuits. Dots mark only connected tees. -->
