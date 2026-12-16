@@ -111,6 +111,12 @@ ownership rather than applying connection styling to every instrument.
 
 ## Preserve weather readouts and popovers
 
+Every boiler-room layout includes the shared weather widget. For an unintegrated
+device, keep its standard position and dimmed blank artwork until a confirmed
+weather schema/source is available; preserve the full existing behavior on integrated
+devices. Pipeline styling follows mnemoschema-standard: all non-gas pipes and dots
+are black, while coloured end connectors and equipment retain their own styling.
+
 For weather blocks, follow the shared
 [weather station standard](../../../.docs/mnemoschema-components.md#weather-station)
 and Nurlat-5's current SVG/CSS. Preserve the station/hitbox's ordered properties:

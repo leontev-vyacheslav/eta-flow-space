@@ -87,6 +87,26 @@ needs its own applicable namespace declaration.
 
 The component profile's `svg` section records these markup rules.
 
+## Pipeline colours and end connectors
+
+**All non-gas pipelines and their junction dots are black `#000000`.** This includes
+supply, return, source-water and makeup lines. Gas pipelines and their dots remain
+orange `#FF9800`. Do not reuse the red/blue/cyan connector palette as pipeline strokes.
+Tank water fill and equipment status colours retain their separate meanings.
+
+Use the Spring-2/Nurlat-5 **10 × 10 triangular inlet/outlet connectors**, with no
+outline and a centered short caption below (baseline 19 units after the pipe axis).
+The triangle points with the actual flow. Supply uses red `#FF0000` / «Т1», return
+blue `#0000FF` / «Т2», source water cyan `#0083CD` / «В1», and gas orange / «Газ».
+Keep confirmed site-specific connection names; a label does not establish a PLC tag.
+Connect pipes directly to the triangle without a decorative tail or an elbow dot.
+Remove obsolete in-line circular direction arrows and verbose «к потребителю» /
+«от потребителя» captions when adopting this convention. Pump rotors, functional
+flow sensors and check valves remain equipment symbols, not decorative direction arrows.
+
+The numeric profile keeps pipeline colours under `pipe` and end-connector colours
+under `connector`, so red/blue ports do not make the hydraulic routing coloured.
+
 ## Pipe junctions
 
 Place a **radius-1.5 dot only where three connected pipe segments meet**, forming a tee.
@@ -270,6 +290,12 @@ The profile records tank and valve defaults under `tank` and `valve`.
 
 ## Typography
 
+Use **Spring-2's top-panel structure** for boiler rooms: a 70-unit rounded frame,
+date and time at the left, the weather widget below them, reading cards to their
+right and an information icon in the upper-right corner. Cards use 30-unit height,
+10-unit radii, 10 px captions and 9 px values. Their count and widths follow the
+target site's actual readings; do not copy Spring-2 sensor tags or state paths.
+
 Use the exact heading **«Прочие параметры котельной»** for the boiler-room panel of
 other parameters. Its canonical wording is `labels.otherParameters` in the JSON profile;
 use the general text role (`font.other`). Keep the boiler-room identity in the SVG
@@ -329,6 +355,13 @@ SVG; preserve unrelated or explicitly excluded site layouts.
 
 ## Weather station
 
+The shared weather widget is **required in every boiler-room mnemoschema**. A new
+layout without collector/weather integration still reserves its standard artwork
+and readout positions: the block is dimmed to 0.4 and readings remain blank until
+the optional weather schema and source are established. Do not invent weather values
+or bind the provider temperature to a PLC outdoor sensor. Existing integrated widgets
+retain their controller ownership, ordered properties and normal missing-data behavior.
+
 The shared weather presentation, established on **20 November 2026**, is implemented in
 [Nurlat-5's SVG](../flow-space-statics/devices/nurlat-5-boiler-room/mnemo-schema.svg)
 and [scoped CSS](../flow-space-statics/devices/nurlat-5-boiler-room/mnemo-schema.css).
@@ -372,6 +405,7 @@ in effective root coordinates:
 | Spring-1 | (-92, 12) | (-83, 48) | (-81, 49) | (-51, 58) | (-51, 61) | 65 |
 | Spring-2 | (-92, 12) | (-83, 48) | (-81, 49) | (-51, 58) | (-51, 61) | 65 |
 | Tsarevo-2, Statum | (10, 10) | (19, 46) | (21, 47) | (51, 56) | (51, 59) | 65 |
+| ART City (layout prepared) | (10, 8) | (19, 44) | (21, 45) | (51, 54) | (51, 57) | 65 |
 
 Spring-1's weather group uses `translate(-96 4)`. Spring-2 uses `translate(-26 4)`
 inside the header's `translate(-70 0)`. Preserve these ownership/layout arrangements

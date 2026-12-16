@@ -53,6 +53,8 @@ instructions refer to the repository root unless the link or instruction says ot
   [component guide](../.docs/mnemoschema-components.md) and
   [numeric profile](../.tools/diagram-renderer/component-standard.json). Preserve unrelated
   existing diagrams and site-specific state semantics.
+- Draw all non-gas pipelines and junction dots in black; gas remains orange.
+  Retain red/blue/cyan end connectors with short captions, following the profile.
 - In diagram SVGs, always use `<rect>` for rectangles wherever the exact geometry permits,
   including rounded rectangles via `rx`/`ry`. Declare the SVG namespace on the root and
   avoid repeating inherited namespace declarations on descendants; preserve necessary
@@ -61,7 +63,8 @@ instructions refer to the repository root unless the link or instruction says ot
   [unified valve bodies](../.docs/mnemoschema-components.md#unified-valve-bodies-and-three-way-valves):
   one path for all body lobes, Nurlat-5 geometry, grouped stem/actuator hover and the
   site's own state meanings. Static valves remain unbound.
-- For weather blocks, reuse the established station artwork and header-relative placement
+- Include the weather widget in every boiler-room mnemoschema. For weather blocks,
+  reuse the established station artwork and header-relative placement
   from the [weather standard](../.docs/mnemoschema-components.md#weather-station) and the
   profile's `weather` section. Preserve temperature above the wrapped description, 8 px
   text, controller ownership and existing popovers; keep local widths in the device README.

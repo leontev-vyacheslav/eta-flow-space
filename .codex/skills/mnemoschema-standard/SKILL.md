@@ -32,6 +32,20 @@ README; a local layout adjustment does not establish a new universal default.
 
 ## Apply dimensions and layout
 
+- Draw **all non-gas pipelines and their junction dots in black `#000000`**,
+  including supply, return, source-water and makeup routes. Gas alone stays orange
+  `#FF9800`. Red/blue/cyan belong to the end connectors and tank/equipment artwork;
+  do not apply connector colours to their attached pipelines. Follow the profile's
+  `pipe` / `connector` sections and the guide's pipeline-colour rule.
+- Use Spring-2-style **10 × 10 triangular end connectors**, without outlines,
+  pointing with the flow. Center the short caption below: `Т1`, `Т2`, `В1` or `Газ`.
+  Preserve the site's actual connection names when established. Omit verbose
+  «к потребителю» / «от потребителя» captions and obsolete in-line circular arrows.
+  Preserve functional flow-sensor symbols and their readings; they are equipment,
+  rather than decorative arrows or pump operating-state indicators.
+- Use Spring-2's top-panel structure: date/time and weather at left, the exact
+  «Прочие параметры котельной» heading, rounded reading cards and an information
+  icon at the upper right. Use the target site's own readings, units and bindings.
 - Always depict rectangles with SVG `<rect>` wherever their exact geometry permits,
   including rounded rectangles with `rx`/`ry`. Preserve geometry when converting existing
   paths; keep custom outlines that a rect cannot reproduce exactly. Follow the profile's
@@ -95,6 +109,12 @@ IDs, ordered `data-state` lists, units, signal polarity and full state expressio
 requested style edits change appearance without changing signal predicates.
 
 ## Reuse the weather station
+
+Include the shared weather widget in **every boiler-room mnemoschema**, including
+new layouts before collector integration. If weather has no established schema or
+source yet, reserve the standard artwork and readout positions, leave readings blank
+and dim the block to 0.4; add bindings when the optional weather contract is ready.
+Do not invent provider readings or substitute the PLC outdoor-temperature channel.
 
 For weather icons and header placement, read the guide's
 [weather station standard](../../../.docs/mnemoschema-components.md#weather-station)

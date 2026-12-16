@@ -1,0 +1,12 @@
+/* Static valves retain the shared whole-symbol hover before signal binding. */
+#art-city-mnemoschema .valve:hover > .valve-body,
+#art-city-mnemoschema .valve:hover > .valve-stem,
+#art-city-mnemoschema .valve:hover > .valve-actuator {
+    stroke: #ffeb3b !important;
+    stroke-width: 1px !important;
+    filter: drop-shadow(0 0 4px rgba(255, 235, 59, 0.5));
+}
+
+#art-city-mnemoschema #weather-description-box:hover #weather-description {
+    font-weight: bold;
+}
