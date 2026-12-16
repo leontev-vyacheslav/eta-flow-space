@@ -1,8 +1,44 @@
 # Node-RED instance A
 
 This directory is `/data` for `eta-flow-space-nodered-a` (editor port 1895).
-The exported tabs cover Tsarevo-1/2, Spring-1/2, Statum and Amirkhana-99. Shared settings,
+The exported tabs cover Tsarevo-1/2, Spring-1/2, Statum, Amirkhana-99 and ART City. Shared settings,
 readers and helpers in this directory are also mounted by instances B and C.
+
+## ART City weather and timestamp collector — 16 December 2026
+
+Tab `art-city-boiler-room` has ID **`1a5b55e16eff1d30`**, matching database flow 14
+and device 36. It uses the registered building-420 location (location 16).
+
+- `collector timer (60 s)` (`842225d28b23a2b2`) starts after 5 seconds and repeats
+  every **60 seconds**. It triggers `collect-device-state` (`00862dcc80bef58c`).
+- The collector stores **`timestamp: Date.now()`** plus optional cached weather,
+  explicitly mapped using the same weather contract as the other boiler rooms.
+  Missing/failed weather reads still permit timestamp storage. The awaited storage
+  call uses `DEVICE_CODE='art-city-boiler-room'` and the owning tab UID; unknown
+  devices or the wrong tab fail instead of writing to another device.
+- `art-city-weather` (`5c813e779e46c7e2`) reuses the unchanged shared `Weather`
+  subflow, with **INTERVAL=600** and **DEVICE_CODE=art-city-boiler-room**. Its timer
+  starts after 30 seconds; location-cache TTL is **1800 seconds**. A successful cache
+  write also triggers the collector so new weather enters the state immediately.
+- The state cache is `deviceState:36`, with the registered **600-second TTL**.
+  `msg.deviceState` feeds an initially inactive debug node (`a5e274f5bff6859a`).
+- The minimal `data-schema.json` describes only timestamp, optional cached weather
+  and API-supplied `isConnected`. No PLC fields are fabricated. The timestamp and
+  connection indicator describe collector availability, not a PLC link test.
+
+The database UID migration must precede deployment; wait for `device:36` to contain
+the new UID after the ordinary five-minute metadata sync. The tab was added through
+the running A Admin API with revision checking and deployment type `flows`, preserving
+all 202 existing nodes and the shared subflows. No container restart is required.
+The schema and its manifest hash accompany this deployment. The controller reader,
+equipment mappings, alarm monitoring and diagram bindings remain separate work.
+
+Offline verification covers **16** collector/weather cases and **11** disposable
+PostgreSQL UID-migration cases. See the [flow report](../.reports/2026-12-16-art-city-flow/README.md)
+for the formatted collector source, importable tab, deployment and live verification.
+Live cache/API checks confirm weather and recurring timestamps; the ordinary state
+dispatcher has saved the first timestamp-only sample. The viewing session was signed
+out. Diagram weather/date bindings and controller alarms remain pending.
 
 ## Spring boiler-room weather
 

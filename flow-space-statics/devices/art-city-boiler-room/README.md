@@ -1,10 +1,67 @@
 # Котельная ЖК ART City — initial mnemoschema
 
 Device code: `art-city-boiler-room`. Intended collector owner: **Node-RED A**.
-The device is not yet present in the checked-in A export. This first step prepares
-the SVG/CSS layout from the user-supplied old-dispatcher screenshot, dated
+The A tab collects its execution timestamp and optional cached weather; the PLC
+reader and equipment bindings remain pending. The SVG/CSS layout follows the
+user-supplied old-dispatcher screenshot, dated
 **22 November 2026, 10:24:58**. Its displayed readings and boiler states are historical
 reference material, not current telemetry.
+
+## Database registration — 16 December 2026
+
+Registered and verified in production by
+[`2026-12-16-add-art-city-boiler-room.sql`](../../../database/migrations/2026-12-16-add-art-city-boiler-room.sql):
+
+| Record | Registration |
+| --- | --- |
+| Device | **36**, `art-city-boiler-room`, `Котельная ЖК "ART CITY"` |
+| Flow | **14**, same code; A tab UID `1a5b55e16eff1d30` |
+| Location | **16**, `г. Казань`, **55.79492003, 49.18254059** |
+| Address | `Котельная ЖК "ART CITY", Казань, Респ. Татарстан, Россия, 420061` |
+| Diagram | Self-referencing mnemoschema selector |
+| Access | `admin-boiler-watcher` and `boiler-watcher` |
+| Defaults | State TTL/history interval 10 minutes; list order 11 |
+
+Location source: `D:\Projects\Eta\ETA24 (2026-12-04#08-55-03).zip.zip`,
+`Business.Building.json`, **Id 420**. The address is the original `FullAddress`;
+no street address was inferred. The source `Location` is
+`POINT (55.794920031610594 49.182540591565839)`. The old address editor stores
+latitude first; PostgreSQL retains eight decimal places. Controller type remains
+unset. No equipment readings or emergency registration are invented; the timestamp
+collector is not a PLC link test, so controller alarm monitoring remains deferred.
+
+A restore-verified private backup preceded application. All **23** disposable
+PostgreSQL checks passed, including idempotence, link repair and conflict rollback.
+Both watchers' authenticated API list/detail confirm this device, location and
+diagram selection; both sessions were signed out. Production SVG/CSS match the
+workspace. The subsequent timestamp/weather integration is recorded below. Initial
+registration evidence is in the
+[database registration report](../../../.reports/2026-12-16-art-city-database/README.md).
+
+## Timestamp and weather collection — 16 December 2026
+
+Node-RED A tab **`1a5b55e16eff1d30`** contains a **60-second** timer, the
+`collect-device-state` function, an inactive state debug node and `art-city-weather`.
+The shared Weather subflow uses **INTERVAL=600** and this controller's device code;
+its timer starts after 30 seconds. It caches current metric weather for location 16
+under `weather:location:16`, with a **1800-second TTL**. Successful weather caching
+also triggers a state collection.
+
+The independent collector starts after 5 seconds and stores its execution timestamp
+plus any available cached weather under `deviceState:36` (registered TTL **600 s**).
+It uses an explicit device code and validates the owning tab through the shared
+helpers. Missing/failed weather reads still permit timestamp storage; zero and
+negative temperatures remain valid. No PLC values, equipment states or alarm flags
+are generated. API `isConnected` reflects collector availability at this stage.
+
+The minimal [data schema](data-schema.json) requires only `timestamp`, with optional
+weather using the existing shared display contract. The database link is applied by
+[`2026-12-16-link-art-city-nodered-a-flow.sql`](../../../database/migrations/2026-12-16-link-art-city-nodered-a-flow.sql).
+The UID is linked before deployment and the ordinary device-cache refresh must
+complete before the tab runs. The schema and its manifest hash accompany the flow.
+All 16 offline flow/helper checks and 11 disposable PostgreSQL migration cases pass.
+See the [flow deployment report](../../../.reports/2026-12-16-art-city-flow/README.md)
+for the formatted collector source, importable tab and live verification.
 
 ## Equipment and routing
 
@@ -110,8 +167,9 @@ controller ownership is `art-city-boiler-room`.
 
 ## State contract to establish next
 
-The current assets have **no `data-state` bindings** and no invented schema.
-Date/time and readings are placeholders; grey pumps/burners are neutral artwork,
+The diagram still has **no `data-state` bindings**. The minimal state schema describes
+only collector time and optional weather; it assigns no PLC fields. Diagram date/time
+and readings remain placeholders; grey pumps/burners are neutral artwork,
 not evidence that equipment is stopped. No alarm severity is derived from the
 old screenshot's `BoilerState1/2/3` or «НОРМА» captions.
 
@@ -120,8 +178,9 @@ mapping and establish the exact readings, units, pump identities, boiler-status
 codes, valve feedback and available alarm flags. The removed frequency-drive
 artwork and readings do not establish a state-contract requirement.
 
-Add the collector/schema and device registration as separate integration work.
-No Node-RED flow, database row or production deployment is part of this layout.
+Database registration and timestamp/weather collection are complete as recorded
+above. The PLC reader, equipment state schema and live diagram bindings remain
+separate integration work.
 
 ## Verification
 
@@ -144,11 +203,13 @@ pretending to be controller data. XML/orthogonal-pipe inspection covers **102
 segments**, all 58 tees and 187 unique IDs: no missing/extra/duplicate dots or
 unseparated four-way crossings.
 
-This verifies the static layout. Dashboard loading, property popovers, live state
-styling and controller behavior require the later registration/state contract.
+This verifies the static layout. Property popovers, live state styling and controller
+behavior require the remaining state contract and integration. Database/API checks
+are recorded separately above.
 Previews and check output are in `.previews/art-city-boiler-room/`; the maintained
 [UI work report](../../../.reports/2026-11-ui-work-report/README.md) includes an
-image and relative links to the verification files. Changes are local and undeployed.
+image and relative links to the verification files. Production now serves the same
+SVG/CSS; these standalone checks do not establish live telemetry behavior.
 
 ## Equipment labels — 16 December 2026
 

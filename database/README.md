@@ -97,6 +97,37 @@ stop/start commands, and limitations.
 | `2026-11-28-constrain-object-location-coordinates.sql` | yes (applied and verified 2026-11-28; both range checks validated, all 13 locations unchanged; 33 disposable PostgreSQL checks passed) |
 | `2026-12-04-fix-spring1-sensor-alarm-paths.sql` | yes (applied and verified 2026-12-04; reasons 20–38 now use `state.sensors`; 178 API evaluator and 23 disposable PostgreSQL checks passed) |
 | `2026-12-05-add-spring2-vkt7-accounting-report.sql` | not yet; registers the heat accounting sheet for `spring2-vkt7-289452`; 35 report/migration integration checks passed; deploy the reporting endpoint before applying |
+| `2026-12-16-add-art-city-boiler-room.sql` | yes (applied and verified 2026-12-16; device 36, flow 14, location 16 from old-system building 420, own diagram and both shared watcher links; 23 isolated PostgreSQL checks and both watchers' API list/detail passed) |
+| `2026-12-16-link-art-city-nodered-a-flow.sql` | yes (applied and verified 2026-12-16; flow 14 linked to A tab `1a5b55e16eff1d30`; 11 isolated PostgreSQL checks passed; other registration metadata preserved) |
+
+The ART City migration registers `art-city-boiler-room` as `Котельная ЖК "ART CITY"`.
+Its source is `Business.Building.json`, record **420**, in
+`D:\Projects\Eta\ETA24 (2026-12-04#08-55-03).zip.zip`. The old `FullAddress` is retained
+verbatim: `Котельная ЖК "ART CITY", Казань, Респ. Татарстан, Россия, 420061`.
+The canonical locality is `г. Казань`; coordinates are **55.79492003, 49.18254059**,
+rounded from `POINT (55.794920031610594 49.182540591565839)`. The old address editor
+writes latitude first, so this source string must not be interpreted as standard
+longitude-first WKT.
+
+The device has its own mnemoschema selector, 10-minute state TTL/history interval,
+list order 11, and access for `admin-boiler-watcher` and `boiler-watcher`. The initial
+registration left the flow UID and controller type NULL. The subsequent UID-link
+migration assigns A tab `1a5b55e16eff1d30`, validating the target device/flow and
+rejecting an occupied or conflicting tab UID. Identical reruns preserve timestamps.
+Controller type remains NULL and emergency monitoring is deferred until controller
+telemetry is integrated; timestamp-only collection does not test the PLC link. The
+registration transaction preserves metadata on reruns, repairs missing diagram/access links, reuses an exact
+matching location and rejects conflicting registrations or locations. It creates no
+synthetic states and changes no schema or ORM model.
+
+A private restore-verified backup preceded application. Production readback and
+authenticated API list/detail checks for both watchers confirm the registration,
+location and diagram selection; both sessions were signed out. The deployed SVG/CSS
+already match the workspace. The registration itself enables no telemetry; the later
+A flow collects its execution timestamp and optional cached weather, with a matching
+minimal state schema. PLC values and diagram bindings remain pending. See the
+[registration report](../.reports/2026-12-16-art-city-database/README.md) and
+[flow report](../.reports/2026-12-16-art-city-flow/README.md).
 
 The Spring-2 VKT-7 report migration adds «Ведомость учета» for that meter only, using
 its device code to resolve the registration and default parameters. It offers the
