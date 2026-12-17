@@ -116,75 +116,124 @@ are local drawing labels, not confirmed PLC tags.
 
 ## Native layout
 
-- Canvas: **1100 × 780**; no equipment-group scaling. Header: `(10, 8)`,
-  **1080 × 70**, with a 10-unit radius. Its Spring-2-style structure has the
-  «Прочие параметры котельной» heading, date/time at left, weather below,
-  six right-aligned **112 × 30** cards with 8-unit gaps, and an upper-right info icon.
-  Cards repeat the two pressures and four consumer-leg temperatures; their meaning
-  and units come from this site's drawing. The ПЧ cabinet and all its frequency
-  readings, including the two header cards, are intentionally removed.
-- Boiler bodies: **65 × 70**, at `x=185`, `y=150/260/370/480`.
-  Burner bodies: **40 × 30**, radius 5. Captions and accessible labels use
-  «Котёл K1» through «Котёл K4», with Latin `K`. Flames await confirmed operating signals.
-- Each boiler's horizontal supply/return outlets are **45 units apart**, increased
-  by **10** from the original 35: the upper line moves up 5 and the lower down 5.
-  Supply axes are `163/273/383/493`; return axes are `208/318/428/538`.
-  Circulation-pump centers stay fixed and both connecting stubs are 9 units long.
-  The НК captions move up 5 with the upper lines; boiler bodies and burners stay fixed.
-- Gas branches and their complete valve assemblies are centered on the boiler
-  bodies at **y=185/295/405/515**, moved up **15 units**. The gas tee dots follow
-  the branches, and the common header ends at the fourth branch at y=515.
-- Boiler supply/return headers: **x=300 / x=350**, with **50 units** of horizontal
-  separation (increased from 30). Return branches and the primary-supply crossing
-  gap follow the moved header. Connections run straight from the first supply
-  outlet at **y=163**, the first return outlet at **y=208**, and the final return
-  outlet at **y=538**. The earlier 5-unit steps are removed.
-- Pump frames: **27 × 27**, radius 3; rotor radius 10.
-  Network-pump centers: `(510, 163/205/247/289)`. The complete bank, its mixing
-  valve and supply instruments move up 5 with the straightened upper supply.
-- Heat exchangers: local **50 × 70** bodies at `(650,381)` and `(650,476)`.
-  Primary and secondary manifolds remain separate on both exchangers.
-- Tank: shared **32 × 80** body at `(185,638)`. Solid blue fill is symbolic;
-  the screenshot supplies a volume, not a measured level. Its caption is
-  «Бак подпитки», with the original 10 m³ volume below it.
-- Instruments: **55 × 12**; the two pressure frames are **65 × 12** to fit
-  `кгс/см²`. Readings use 9 px text; other text uses 10 px.
-- Makeup flow instruments: standard **55 × 12** frames at **(773,351)** /
-  **(823,556)**, showing placeholder m³/h values. Horizontal 23-unit stems connect
-  their left edges to the vertical makeup pipes at **(750,357)** / **(800,562)**,
-  with normal radius-1.5 tee dots. The pipes continue through the former circular
-  symbol positions. The upper reading and secondary-pump heading leave НС5 clear.
-- Valves: unified 16 × 10 bodies; mixing bodies add a downward third port.
-  Actuated valves retain 11-unit stems and 8 × 8 actuators above the pipe.
-  All four gas valves now use Nurlat-5 HV5's body/stem/actuator geometry,
-  oriented for their horizontal branches. Their neutral grey fill does not
-  assert a measured closed position or copy Nurlat's feedback polarity.
-  The primary-bypass valve at `(575,360)` uses a complete assembly rotated 90°,
-  with its actuator on the right. One complete valve at `(280,610)` replaces
-  the two earlier emergency-line symbols; its caption moves above the actuator.
-- Own-needs radiator: body at **(668,224.5)**, vertically centered at **y=245.5**
-  between the headers at **y=163 / y=328**. Both pipe stubs have equal lengths
-  (71.5-unit vertical runs plus 18-unit horizontal runs). The complete radiator
-  and caption move together to retain centering after the supply alignment.
-- All non-gas pipelines and their dots are **black**; gas remains orange.
-  End connectors alone retain red «Т1», blue «Т2», cyan «В1» and orange «Газ»:
-  **10 × 10** triangles without outlines, with centered captions below.
-  Verbose consumer-direction captions are removed.
-- All **58** dots mark actual three-direction tees, including the eight consumer
-  instrument stems and two new makeup-flow stems. Deliberate 12-unit gaps separate
-  pipe crossings.
-- Weather uses the existing Spring-2/Nurlat-5 station artwork without scaling.
-  The translated group is at `(6,0)`: effective hitbox `(19,44)`, **27 × 27**;
-  artwork `(21,45)`; temperature baseline `(51,54)`; description `(51,57)`,
-  **65 × 19**, with 8 px text and two-line wrapping. The readout clip is **68 × 33**.
-  Opacity is **1** for available cached weather and **0.4** with blank readings
-  when weather is absent. The source remains this site's collector state.
+Coordinates below are effective SVG user coordinates after all ancestor transforms;
+subtract 90 from x for the position relative to the canvas's left edge. Equipment
+is translated/rotated, without scaling. Readings use 9 px text, ordinary captions
+10 px and weather 8 px.
+
+- Canvas: **785 × 610**, `viewBox="90 0 785 610"`. The latest boiler-height pass
+  saves **80 units** from 690; cumulative width is 315 units below the original
+  1100. The process starts at y=83, **5 units below** the top panel.
+- Header: **(100,8), 765 × 70**, radius 10, right edge x=865 aligned with all
+  four outlet tips. Four right-aligned **107 × 30** temperature cards keep 8-unit
+  gaps and a 10-unit right inset. The two pressure cards are removed; the pipe
+  pressure instruments remain. Date/weather anchors, bindings and fonts are unchanged.
+- Boilers: **65 × 70** bodies at **x=185, y=130/220/310/400**. Their pitch is
+  **90**, with **20-unit gaps**, reduced from 110/40. Captions are «Котёл K1»–
+  «Котёл K4», Latin K, at y=122/212/302/392; each clears the preceding body.
+  Burners remain **40 × 30**, radius 5; flames await confirmed operating signals.
+- Boiler supply axes: **143/233/323/413**; return axes:
+  **188/278/368/458**. Each pair remains **45 units apart**, with equal 9-unit
+  circulation-pump stubs. Circulation-pump centers are
+  **(270,165.5/255.5/345.5/435.5)**. Complete rows move up 20/40/60/80 units.
+- Gas: orange header **x=150, y=100–435**, with branches at
+  **165/255/345/435**, centered on the boiler bodies. Valve centers stay x=168;
+  the 35-unit branches retain 10/9 units of clear pipe beside their 16-unit bodies.
+  The inlet run is 35 units. Gas tee dots follow the first three branches; the
+  final elbow has no dot. Valve bodies remain neutral grey with white actuators,
+  without asserting measured position or copying another site's feedback polarity.
+- Boiler supply/return headers stay **x=295/310**, 15 units apart. The supply
+  header ends at y=413. The return header continues to **y=478**, with the last
+  boiler branch joining at **(310,458)**; the bottom turn is an unmarked elbow.
+  First supply/return outlets and all boiler branches stay straight.
+- РК1: **(325,143)**. РК2: **(335,338)**, with its vertical return joining at
+  **(335,478)**. The 12-unit crossing gap around x=310 ends at x=316, leaving
+  **11 units** before РК2's left body port at x=327. Its caption at **(352,320)**
+  sits beside the actuator to clear the network-return pipe.
+- Pump frames: **27 × 27**, radius 3; rotors radius 10. Network pumps are at
+  **(405,143/185/227/269)**. The heading **«Сетевые насосы»** is centered below
+  the complete bank at **(405,298)**, clear of the return line at **y=308**.
+  Primary pumps are at **(405,338/380)**; secondary pumps at **(670,338/380)**.
+  Their individual НК/НС labels remain above the frames.
+- The **«Первичный контур»** heading is at **(535,295)** over the exchangers,
+  clearing the relocated network heading. **«Насосы контура 2»** is at (670,283).
+- Heat exchangers: **50 × 70** bodies at **(510,321)** and **(510,416)**.
+  ТО1's caption baseline is **318**, between the return line and body; ТО2's
+  remains 406. The primary return is at **y=478**, secondary return at **y=473**;
+  both exchangers retain separate primary/secondary manifolds.
+- Own-needs radiator: **(513,204.5), 60 × 42**, centered at **y=225.5** between
+  the supply/return lines at 143/308. Both connections retain equal 71.5-unit
+  vertical runs and 18-unit horizontal runs. Body and caption move together.
+- Primary bypass: complete 16×10 valve assembly at **(470,325)**, rotated 90°
+  with actuator on the right. Its body ports are y=317/333; the unconnected
+  crossing at y=308 retains a 12-unit gap (302–314).
+- Instruments: ordinary **55 × 12** frames; pressures **65 × 12** for кгс/см².
+  Pressure centers stay x=345/495, frames at y=97 and captions at y=92.
+  Consumer temperature/flow centers stay **x=750/815** with a **10-unit frame gap**.
+  The final 10×10 triangles span x=855–865, 12.5 units after the flow frames.
+  The compacted primary-supply instruments have **13-unit stems** so their frames
+  sit below the network return, without crossing it:
+
+  | Consumer leg | Pipe y | Frame top | Stem length |
+  | --- | ---: | ---: | ---: |
+  | Circuit 1 supply | 143 | 97 | 34 |
+  | Circuit 1 return | 308 | 262 | 34 |
+  | Circuit 2 supply | 338 | 313 | 13 |
+  | Circuit 2 return | 473 | 427 | 34 |
+
+- Makeup tank: shared **32 × 80** body at **(185,503)**, caption «Бак подпитки»
+  and original 10 m³ volume. Solid blue fill is symbolic, not a measured level.
+  Water main **y=543**; НП1/НП2 centers **(310,543/585)** retain 42-unit spacing.
+  The water inlet runs continuously from x=115 to 185 (70 units); «Блок ХВО» is removed.
+- Emergency makeup: one complete valve at **(280,485)** replaces the two earlier
+  fittings. Drops to the water main remain **58 units**, with **18** above the
+  tank. Its actuator begins at y=466, **8 units below** the last boiler return.
+  The bypass pipe at y=485 clears the primary return at y=478 by **7 units**.
+  The redundant «Аварийная линия подпитки» / «Насосы подпитки» captions are removed;
+  equipment captions, volume and accessible valve name remain.
+- Makeup-flow frames: **(532,506)** and **(683,496)**, both **55 × 12**. The first
+  faces left from its tee **(610,512)** to frame edge **(587,512)**; its 9 px text
+  is counter-rotated upright. The second faces right from **(660,502)** to
+  **(683,502)**. Both stems stay 23 units. The first frame clears the water main
+  by **25**, the second by **35**. The lowest pump frame ends at y=598.5, leaving
+  **11.5 units** of bottom padding.
+- All non-gas pipelines/dots are black. Only end connectors use red Т1, blue Т2,
+  cyan В1 and orange Газ: 10×10 triangles with short centered captions below.
+  Verbose consumer-direction captions, obsolete circle arrows and ПЧ/frequency
+  artwork/readings remain removed.
+- **56 dots** comprise **54 tees** and the two explicitly requested connected
+  four-way junctions at **(495,143)** and **(470,338)**, one dot each. Those two
+  are the documented local exception to the usual tee-only convention. Elbows
+  have no dots; deliberate **12-unit gaps** separate unconnected crossings.
+- Weather retains the Spring-2/Nurlat-5 station artwork without scaling. Its
+  translated group is (96,0): native hitbox **(109,44), 27×27**, artwork (111,45),
+  temperature baseline (141,54), description (141,57), **65×19** with two-line
+  wrapping and 8 px text; clip **68×33**. Canvas positions subtract 90 from x.
+  Available weather has opacity 1; absent weather is 0.4 with blank readings.
+  The source remains this site's collector state.
 
 Essential styling is embedded in the SVG for standalone viewing. The scoped CSS
 adds whole-symbol valve hover, including both gas-valve lobes and all three
 mixing-valve lobes, stems and actuators. Accessible labels use ARIA without native
 title tooltips. The weather widget reserves the shared display contract; its
 controller ownership is `art-city-boiler-room`.
+
+## Native size comparison — 17 December 2026
+
+Sizes are SVG user units after ancestor transforms, independent of dashboard zoom.
+The named reference files were measured read-only and remain unchanged.
+
+| Diagram | Canvas | Top panel |
+| --- | --- | --- |
+| Spring-2 | 736 × 485 | 719.1 × 70 |
+| Nurlat-5 | 880 × 486 | 872 × 70 |
+| ART City | 785 × 610 | 765 × 70 |
+
+ART City is 49 units wider than Spring-2 and 95 narrower than Nurlat-5. The
+[top-panel change](../../../.reports/2026-12-17-art-city-top-panel/README.md) saves
+50 units of width; the makeup and boiler-height adjustments save 90 + 80 of height. Current
+measurements and previews are in the
+[boiler-height report](../../../.reports/2026-12-17-art-city-boiler-height/README.md).
 
 ## State contract to establish next
 
@@ -205,12 +254,12 @@ separate integration work.
 
 ## Verification
 
-Standalone Chromium checks cover desktop and phone fit, all reading placeholders
+The initial standalone Chromium checks covered desktop and phone fit, all reading placeholders
 and header cards, text clipping/overlap, black pipes/dots, short coloured connectors,
 removed artwork, equipment inventory, mixing/gas valve hover and restoration,
 and phone actuator/weather tapping: **94 checks passed**, with no browser errors.
-Focused checks cover the two flow sensors, their zero-flow typography fixture,
-50-unit header spacing, single emergency valve, complete bypass valve and centered
+Those checks covered the two flow sensors, their zero-flow typography fixture,
+the then-50-unit header spacing, single emergency valve, complete bypass valve and centered
 radiator with equal-length connections. Every boiler outlet pair measures 45 units,
 with a centered circulation pump, equal 9-unit stubs and connected boiler ports.
 Gas branches and valve centers align with all four boiler-body centers, and the
@@ -230,8 +279,16 @@ behavior require the remaining state contract and integration. Database/API chec
 are recorded separately above.
 Previews and check output are in `.previews/art-city-boiler-room/`; the maintained
 [UI work report](../../../.reports/2026-11-ui-work-report/README.md) includes an
-image and relative links to the verification files. Production now serves the same
-SVG/CSS; these standalone checks do not establish live telemetry behavior.
+image and relative links to the verification files. The latest local layout is
+recorded in the [boiler-height report](../../../.reports/2026-12-17-art-city-boiler-height/README.md):
+boiler gaps measure 20, the network heading sits below its bank, and the process
+clears the panel by 5 units. Equipment sizes, IDs, bindings, fonts and the complete
+header remain. New readout stems and adjusted captions clear the close return
+pipe. The pipe audit confirms 102 segments, 54 tees and two intentional shared
+junctions, with 56 valid dots and no unintended joins. Desktop/phone fit, moved
+valve hover/restoration, phone actuator touch and weather popup checks pass.
+No browser errors or unauthorized writes occurred; the viewing session was signed
+out. These pending layout changes are local and have not been deployed.
 
 ## Equipment labels — 16 December 2026
 

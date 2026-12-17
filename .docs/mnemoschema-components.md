@@ -444,12 +444,14 @@ in effective root coordinates:
 | Spring-1 | (-92, 12) | (-83, 48) | (-81, 49) | (-51, 58) | (-51, 61) | 65 |
 | Spring-2 | (-92, 12) | (-83, 48) | (-81, 49) | (-51, 58) | (-51, 61) | 65 |
 | Tsarevo-2, Statum | (10, 10) | (19, 46) | (21, 47) | (51, 56) | (51, 59) | 65 |
-| ART City | (10, 8) | (19, 44) | (21, 45) | (51, 54) | (51, 57) | 65 |
+| ART City | (100, 8) | (109, 44) | (111, 45) | (141, 54) | (141, 57) | 65 |
 
 Spring-1's weather group uses `translate(-96 4)`. Spring-2 uses `translate(-26 4)`
 inside the header's `translate(-70 0)`. Preserve these ownership/layout arrangements
 and existing cards, equipment, pipes and canvas bounds when reusing the weather block.
 Record future local coordinates and width choices in the device README.
+ART City's inlet compaction uses viewBox origin x=90; subtract 90 from the table's
+x coordinates for its visible canvas positions. Header-relative offsets stay the same.
 
 ### Bindings and interaction
 
