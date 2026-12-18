@@ -94,6 +94,7 @@ the [header binding report](../../../.reports/2026-12-16-art-city-weather-bindin
 | Supply bypass | Connection from the network-pump discharge to the heat-exchanger primary inlet; the valve is drawn on the lower exchanger feed |
 | Makeup | One 10 m³ tank, two parallel tank-outlet pumps and a flow sensor on each consumer-return makeup branch |
 | Emergency makeup | One standard valve bypassing the tank and tank-outlet pumps |
+| Emergency panel | One «Связь» card bound to API collector availability (`isConnected`) |
 | Instruments | Two pressures, temperature/flow on all four consumer legs and two makeup-flow readings |
 
 The diagram depicts **14 pumps**: four boiler circulation, four network, two
@@ -116,18 +117,36 @@ are local drawing labels, not confirmed PLC tags.
 
 ## Native layout
 
-Coordinates below are effective SVG user coordinates after all ancestor transforms;
-subtract 90 from x for the position relative to the canvas's left edge. Equipment
-is translated/rotated, without scaling. Readings use 9 px text, ordinary captions
-10 px and weather 8 px.
+Coordinates below use native SVG units. Header/emergency-panel coordinates match
+the canvas directly. Process coordinates are local to `hydraulic-circuit`, which
+is translated **(-55.5,0)**: subtract 55.5 from process x coordinates for their
+canvas positions. Equipment is translated/rotated without scaling. Readings use
+9 px text, ordinary captions 10 px and weather 8 px.
 
-- Canvas: **785 × 610**, `viewBox="90 0 785 610"`. The latest boiler-height pass
-  saves **80 units** from 690; cumulative width is 315 units below the original
-  1100. The process starts at y=83, **5 units below** the top panel.
-- Header: **(100,8), 765 × 70**, radius 10, right edge x=865 aligned with all
+- Canvas: **819.5 × 610**, `viewBox="0 0 819.5 610"`. The emergency column
+  initially added 90 units to the previous 785-unit canvas; closing its excess
+  gap saves **55.5**, for a net addition of **34.5**. The boiler-height pass saves
+  80 from 690; cumulative width is **280.5 below** the original 1100. Process
+  contents and equipment dimensions remain unchanged within their translated group.
+- Header: **(10,8), 799.5 × 70**, radius 10, right edge x=809.5 aligned with all
   four outlet tips. Four right-aligned **107 × 30** temperature cards keep 8-unit
   gaps and a 10-unit right inset. The two pressure cards are removed; the pipe
-  pressure instruments remain. Date/weather anchors, bindings and fonts are unchanged.
+  pressure instruments remain. Date/weather move 90 units left with the new
+  left edge, retaining their header-relative offsets, bindings and fonts. The
+  heading is centered at x=409.75. The cards and information icon move 55.5 units
+  left with the new right edge; the icon is at x=791.5.
+- Emergency panel: **(10,86), 68 × 325**, radius 10, 0.5-unit outline, matching
+  Muslum-7/9's single-column geometry. The two centered **10 px** heading lines
+  «Аварийные» / «события» use baselines 100/112. Its sole **43 × 43** card
+  starts at **(22.5,120)**, with 7 px «Связь» caption, radius 10 and 0.5-unit
+  outline, including hover. The frame reserves **six card positions** at
+  y=120/168/216/264/312/360, retaining 5-unit card gaps and 8-unit bottom padding.
+  Only «Связь» is drawn; the five remaining positions have no placeholder cards.
+  The gas-header centerline is **16.5 units** from the panel's right edge,
+  reduced from 72 using Muslum-7/9's panel-to-main-equipment spacing.
+  The card binds only API `isConnected`: white when true,
+  red when false. Its single-property popover uses the existing schema, describing
+  collector availability. No PLC connection or equipment-alarm signal is inferred.
 - Boilers: **65 × 70** bodies at **x=185, y=130/220/310/400**. Their pitch is
   **90**, with **20-unit gaps**, reduced from 110/40. Captions are «Котёл K1»–
   «Котёл K4», Latin K, at y=122/212/302/392; each clears the preceding body.
@@ -136,11 +155,13 @@ is translated/rotated, without scaling. Readings use 9 px text, ordinary caption
   **188/278/368/458**. Each pair remains **45 units apart**, with equal 9-unit
   circulation-pump stubs. Circulation-pump centers are
   **(270,165.5/255.5/345.5/435.5)**. Complete rows move up 20/40/60/80 units.
-- Gas: orange header **x=150, y=100–435**, with branches at
+- Gas: orange header **local x=150 (canvas x=94.5), y=165–483**, with branches at
   **165/255/345/435**, centered on the boiler bodies. Valve centers stay x=168;
   the 35-unit branches retain 10/9 units of clear pipe beside their 16-unit bodies.
-  The inlet run is 35 units. Gas tee dots follow the first three branches; the
-  final elbow has no dot. Valve bodies remain neutral grey with white actuators,
+  The 35-unit inlet run is at **y=483**, below the last boiler and **60 units above**
+  the water inlet. Its connector/caption stay aligned with В1 at x=120. Gas tee
+  dots mark the lower three branches (255/345/435); the first branch and inlet
+  elbow have no dot. Valve bodies remain neutral grey with white actuators,
   without asserting measured position or copying another site's feedback polarity.
 - Boiler supply/return headers stay **x=295/310**, 15 units apart. The supply
   header ends at y=413. The return header continues to **y=478**, with the last
@@ -214,9 +235,9 @@ is translated/rotated, without scaling. Readings use 9 px text, ordinary caption
   These are local exceptions to the usual tee-only convention. Elbows have
   no dots; deliberate **12-unit gaps** separate unconnected crossings.
 - Weather retains the Spring-2/Nurlat-5 station artwork without scaling. Its
-  translated group is (96,0): native hitbox **(109,44), 27×27**, artwork (111,45),
-  temperature baseline (141,54), description (141,57), **65×19** with two-line
-  wrapping and 8 px text; clip **68×33**. Canvas positions subtract 90 from x.
+  translated group is (6,0): native hitbox **(19,44), 27×27**, artwork (21,45),
+  temperature baseline (51,54), description (51,57), **65×19** with two-line
+  wrapping and 8 px text; clip **68×33**.
   Available weather has opacity 1; absent weather is 0.4 with blank readings.
   The source remains this site's collector state.
 
@@ -246,7 +267,7 @@ remain paths. Endpoints, dimensions, transforms, text, bindings and all IDs are
 preserved. The shared SVG guide/profile/skill record this markup preference; other
 diagrams remain unchanged.
 
-## Native size comparison — 17 December 2026
+## Native size comparison — 18 December 2026
 
 Sizes are SVG user units after ancestor transforms, independent of dashboard zoom.
 The named reference files were measured read-only and remain unchanged.
@@ -255,17 +276,42 @@ The named reference files were measured read-only and remain unchanged.
 | --- | --- | --- |
 | Spring-2 | 736 × 485 | 719.1 × 70 |
 | Nurlat-5 | 880 × 486 | 872 × 70 |
-| ART City | 785 × 610 | 765 × 70 |
+| ART City | 819.5 × 610 | 799.5 × 70 |
 
-ART City is 49 units wider than Spring-2 and 95 narrower than Nurlat-5. The
+ART City is 83.5 units wider than Spring-2 and 60.5 narrower than Nurlat-5. The
 [top-panel change](../../../.reports/2026-12-17-art-city-top-panel/README.md) saves
-50 units of width; the makeup and boiler-height adjustments save 90 + 80 of height. Current
-measurements and previews are in the
-[boiler-height report](../../../.reports/2026-12-17-art-city-boiler-height/README.md).
+50 units of width; the emergency column then adds 90, followed by a 55.5-unit gap
+reduction. The makeup and boiler-height
+adjustments save 90 + 80 of height. The
+[panel-spacing report](../../../.reports/2026-12-18-art-city-panel-spacing/README.md)
+records the current measurements and previews.
+
+## Emergency panel — 18 December 2026
+
+The single-column panel follows Muslum-7/9's heading, padding and tile dimensions.
+Its 325-unit height reserves six positions while only the existing «Связь» card
+is drawn. The standard connection icon follows Nurlat-5.
+Its group/frame bind only `states['art-city-boiler-room'].isConnected`, preserving
+the existing metadata properties on the information icon. This property reports
+collector-state availability; the PLC reader remains pending. The existing schema
+provides the one-row popover, without adding collector fields or database rules.
+
+The [spacing follow-up](../../../.reports/2026-12-18-art-city-panel-spacing/README.md)
+reduces the panel-to-gas-header gap to 16.5 and translates the complete process 55.5 left,
+including the pending lower gas inlet. XML checks preserve its contents and all
+bindings, labels and symbol sizes. Desktop/phone fit, card body/icon/caption
+hover and clicks, white/red connected/disconnected styling, one-row property
+details and phone caption touch pass. The translated phone weather widget still
+opens all seven properties. Connected/disconnected scenarios use browser-only
+response overrides alongside a read-only live API check. No browser errors or
+unauthorized writes occurred; the viewing session is signed out and temporary
+preview stopped. SVG/CSS manifest entries are regenerated. Changes remain local
+and uncommitted.
 
 ## State contract to establish next
 
-The header binds collector time, availability and optional weather. The minimal
+The header binds collector time, availability and optional weather; the emergency
+panel adds the same API availability field as its sole «Связь» card. The minimal
 state schema assigns no PLC fields. Process readings remain placeholders;
 grey pumps/burners are neutral artwork,
 not evidence that equipment is stopped. No alarm severity is derived from the
@@ -335,6 +381,14 @@ including whole-symbol hover/restoration and phone actuator touch. Canvas size,
 all 180 IDs, bindings, labels and symbol dimensions remain unchanged. No browser
 errors or unauthorized writes occurred; the viewing session was signed out and
 the temporary preview stopped. These changes remain local and uncommitted.
+
+The [18 December gas-inlet move](../../../.reports/2026-12-18-art-city-gas-inlet/README.md)
+places «Газ» below the last boiler at y=483, aligned with В1 and 60 units above
+it. The header now feeds from below; its first branch is an unmarked elbow,
+and the last branch gains the tee dot. All labels from `7e217e8`, bindings and
+unrelated geometry are preserved. Native/pipe checks and desktop/phone previews
+pass without browser errors or unauthorized writes; the viewing session is signed
+out and temporary preview stopped. This follow-up remains local and uncommitted.
 
 ## Equipment labels — 16 December 2026
 

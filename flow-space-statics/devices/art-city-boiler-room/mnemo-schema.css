@@ -31,6 +31,14 @@
     filter: drop-shadow(0 0 4px rgba(255, 235, 59, 0.5));
 }
 
+#art-city-mnemoschema #alarm-panel rect[data-state]:hover,
+#art-city-mnemoschema #alarm-panel g[data-state]:hover > rect[data-state] {
+    stroke: #ffeb3b !important;
+    stroke-width: 0.5px !important;
+    filter: drop-shadow(0 0 4px rgba(255, 235, 59, 0.5));
+    opacity: 0.9 !important;
+}
+
 @media (max-width: 599px) {
     body:has(#art-city-mnemoschema) .mnemoschema-popover .dx-overlay-content {
         max-width: calc(100vw - 20px);
