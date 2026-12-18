@@ -62,22 +62,22 @@
         <g id="parameter-cards" transform="translate(-250.5 0)">
             <g id="header-circuit-1-supply-temperature" class="parameter-card">
                 <rect id="header-circuit-1-supply-temperature-frame" x="598" y="40" width="107" height="30" rx="10" fill="#FFFFFF" stroke="#666666" stroke-width="0.25"/>
-                <text x="651.5" y="51" text-anchor="middle">Т1 · контур 1</text>
+                <text x="651.5" y="51" text-anchor="middle">Т1.1</text>
                 <text id="header-circuit-1-supply-temperature-value" x="651.5" y="65" text-anchor="middle" font-size="9px">— °C</text>
             </g>
             <g id="header-circuit-1-return-temperature" class="parameter-card">
                 <rect id="header-circuit-1-return-temperature-frame" x="713" y="40" width="107" height="30" rx="10" fill="#FFFFFF" stroke="#666666" stroke-width="0.25"/>
-                <text x="766.5" y="51" text-anchor="middle">Т2 · контур 1</text>
+                <text x="766.5" y="51" text-anchor="middle">Т2.1</text>
                 <text id="header-circuit-1-return-temperature-value" x="766.5" y="65" text-anchor="middle" font-size="9px">— °C</text>
             </g>
             <g id="header-circuit-2-supply-temperature" class="parameter-card">
                 <rect id="header-circuit-2-supply-temperature-frame" x="828" y="40" width="107" height="30" rx="10" fill="#FFFFFF" stroke="#666666" stroke-width="0.25"/>
-                <text x="881.5" y="51" text-anchor="middle">Т1 · контур 2</text>
+                <text x="881.5" y="51" text-anchor="middle">Т1.2</text>
                 <text id="header-circuit-2-supply-temperature-value" x="881.5" y="65" text-anchor="middle" font-size="9px">— °C</text>
             </g>
             <g id="header-circuit-2-return-temperature" class="parameter-card">
                 <rect id="header-circuit-2-return-temperature-frame" x="943" y="40" width="107" height="30" rx="10" fill="#FFFFFF" stroke="#666666" stroke-width="0.25"/>
-                <text x="996.5" y="51" text-anchor="middle">Т2 · контур 2</text>
+                <text x="996.5" y="51" text-anchor="middle">Т2.2</text>
                 <text id="header-circuit-2-return-temperature-value" x="996.5" y="65" text-anchor="middle" font-size="9px">— °C</text>
             </g>
         </g>
@@ -122,7 +122,7 @@
         <g id="network-pump-manifold" class="pipe supply-pipe">
             <line x1="365" y1="143" x2="365" y2="269"/>
             <line x1="365" y1="143" x2="391.5" y2="143"/>
-            <line x1="418.5" y1="143" x2="865" y2="143"/>
+            <line x1="418.5" y1="143" x2="855" y2="143"/>
             <line x1="365" y1="185" x2="391.5" y2="185"/>
             <line x1="418.5" y1="185" x2="445" y2="185"/>
             <line x1="365" y1="227" x2="391.5" y2="227"/>
@@ -132,7 +132,7 @@
             <line x1="445" y1="269" x2="445" y2="143"/>
         </g>
         <g id="network-return" class="pipe return-pipe">
-            <line x1="865" y1="308" x2="325" y2="308"/>
+            <line x1="855" y1="308" x2="325" y2="308"/>
             <line x1="325" y1="308" x2="325" y2="152"/>
         </g>
         <line id="primary-mixing-return" x1="335" y1="347" x2="335" y2="478" class="pipe return-pipe"/>
@@ -172,10 +172,10 @@
             <line x1="630" y1="380" x2="656.5" y2="380"/>
             <line x1="683.5" y1="380" x2="710" y2="380"/>
             <line x1="710" y1="380" x2="710" y2="338"/>
-            <line x1="683.5" y1="338" x2="865" y2="338"/>
+            <line x1="683.5" y1="338" x2="855" y2="338"/>
         </g>
         <g id="secondary-return" class="pipe return-pipe">
-            <line x1="865" y1="473" x2="560" y2="473"/>
+            <line x1="855" y1="473" x2="560" y2="473"/>
             <line x1="600" y1="473" x2="600" y2="378"/>
             <line x1="600" y1="378" x2="586" y2="378"/>
             <line x1="574" y1="378" x2="560" y2="378"/>
@@ -446,9 +446,9 @@
             <rect id="circuit-1-supply-flow-frame" x="907.5" y="117" width="55" height="12" class="instrument-frame"/>
             <text x="935" y="126" id="circuit-1-supply-flow-value" text-anchor="middle" font-size="9px">— м³/ч</text>
         </g>
-        <g id="circuit-1-supply-connector" class="connector" aria-label="Контур 1, подача Т1" transform="translate(-120 -20)">
+        <g id="circuit-1-supply-connector" class="connector" aria-label="Контур 1, подача Т1.1" transform="translate(-120 -20)">
             <path id="circuit-1-supply-arrow" d="M975 158L985 163L975 168Z" fill="#FF0000"/>
-            <text x="980" y="182" text-anchor="middle" id="circuit-1-supply-label">Т1</text>
+            <text x="980" y="182" text-anchor="middle" id="circuit-1-supply-label">Т1.1</text>
         </g>
         <g id="circuit-1-return-temperature" class="instrument" aria-label="Температура" transform="translate(-105 -20)">
             <line x1="855" y1="294" x2="855" y2="328" class="instrument-stem"/>
@@ -460,9 +460,9 @@
             <rect id="circuit-1-return-flow-frame" x="907.5" y="282" width="55" height="12" class="instrument-frame"/>
             <text x="935" y="291" id="circuit-1-return-flow-value" text-anchor="middle" font-size="9px">— м³/ч</text>
         </g>
-        <g id="circuit-1-return-connector" class="connector" aria-label="Контур 1, обратка Т2" transform="translate(-120 -20)">
+        <g id="circuit-1-return-connector" class="connector" aria-label="Контур 1, обратка Т2.1" transform="translate(-120 -20)">
             <path id="circuit-1-return-arrow" d="M985 323L975 328L985 333Z" fill="#0000FF"/>
-            <text x="980" y="347" text-anchor="middle" id="circuit-1-return-label">Т2</text>
+            <text x="980" y="347" text-anchor="middle" id="circuit-1-return-label">Т2.1</text>
         </g>
         <g id="circuit-2-supply-temperature" class="instrument" aria-label="Температура" transform="translate(-105 -60)">
             <line x1="855" y1="385" x2="855" y2="398" class="instrument-stem"/>
@@ -474,9 +474,9 @@
             <rect id="circuit-2-supply-flow-frame" x="907.5" y="373" width="55" height="12" class="instrument-frame"/>
             <text x="935" y="382" id="circuit-2-supply-flow-value" text-anchor="middle" font-size="9px">— м³/ч</text>
         </g>
-        <g id="circuit-2-supply-connector" class="connector" aria-label="Контур 2, подача Т1" transform="translate(-120 -60)">
+        <g id="circuit-2-supply-connector" class="connector" aria-label="Контур 2, подача Т1.2" transform="translate(-120 -60)">
             <path id="circuit-2-supply-arrow" d="M975 393L985 398L975 403Z" fill="#FF0000"/>
-            <text x="980" y="417" text-anchor="middle" id="circuit-2-supply-label">Т1</text>
+            <text x="980" y="417" text-anchor="middle" id="circuit-2-supply-label">Т1.2</text>
         </g>
         <g id="circuit-2-return-temperature" class="instrument" aria-label="Температура" transform="translate(-105 -60)">
             <line x1="855" y1="499" x2="855" y2="533" class="instrument-stem"/>
@@ -488,9 +488,9 @@
             <rect id="circuit-2-return-flow-frame" x="907.5" y="487" width="55" height="12" class="instrument-frame"/>
             <text x="935" y="496" id="circuit-2-return-flow-value" text-anchor="middle" font-size="9px">— м³/ч</text>
         </g>
-        <g id="circuit-2-return-connector" class="connector" aria-label="Контур 2, обратка Т2" transform="translate(-120 -60)">
+        <g id="circuit-2-return-connector" class="connector" aria-label="Контур 2, обратка Т2.2" transform="translate(-120 -60)">
             <path id="circuit-2-return-arrow" d="M985 528L975 533L985 538Z" fill="#0000FF"/>
-            <text x="980" y="552" text-anchor="middle" id="circuit-2-return-label">Т2</text>
+            <text x="980" y="552" text-anchor="middle" id="circuit-2-return-label">Т2.2</text>
         </g>
         <g id="makeup-tank" aria-label="Бак подпитки 10 м³" transform="translate(185 503)">
             <use href="#art-city-water-tank"/>

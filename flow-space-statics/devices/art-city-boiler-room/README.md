@@ -14,13 +14,24 @@ Registered and verified in production by
 
 | Record | Registration |
 | --- | --- |
-| Device | **36**, `art-city-boiler-room`, `Котельная ЖК "ART CITY"` |
+| Device | **36**, `art-city-boiler-room`, `Котельная ЖК ART CITY` |
 | Flow | **14**, same code; A tab UID `1a5b55e16eff1d30` |
 | Location | **16**, `г. Казань`, **55.79492003, 49.18254059** |
 | Address | `Котельная ЖК "ART CITY", Казань, Респ. Татарстан, Россия, 420061` |
 | Diagram | Self-referencing mnemoschema selector |
 | Access | `admin-boiler-watcher` and `boiler-watcher` |
 | Defaults | State TTL/history interval 10 minutes; list order 11 |
+
+The [18 December display-text migration](../../../database/migrations/2026-12-18-art-city-display-text-without-quotes.sql)
+removes the quotation marks from both device/flow names and descriptions. The
+device description is `Котельная ЖК ART CITY, г. Казань`; the flow description is
+`Система мониторинга котельной ЖК ART CITY`. It is applied and verified in production,
+with private recovery copies and isolated PostgreSQL preservation, idempotence and
+rollback checks. IDs, collector bindings and the original source address remain.
+Device-list/detail and flow-list APIs, including ordinary cached requests after
+a scoped metadata-cache refresh, confirm all four fields. The viewing session is
+signed out; no service restart was required. Verification is in the
+[display-text report](../../../.reports/2026-12-18-art-city-display-text/README.md).
 
 Location source: `D:\Projects\Eta\ETA24 (2026-12-04#08-55-03).zip.zip`,
 `Business.Building.json`, **Id 420**. The address is the original `FullAddress`;
@@ -108,12 +119,21 @@ old in-line circle/arrow symbols are removed from the gas/water inlets and four
 consumer legs. Flow-reading stems now join the pipelines directly; no separate
 meter model or registered device is assumed.
 
-The two consumer circuits retain their «Контур 1» / «Контур 2» descriptions in
-the header and accessible connector labels; each pair uses short «Т1» / «Т2»
-captions beside the process. The screenshot
+The two consumer circuits use **«Т1.1» / «Т2.1»** and **«Т1.2» / «Т2.2»** on
+both header cards and process connectors. The suffix identifies the circuit,
+so header cards omit the separate «контур 1» / «контур 2» wording. Accessible
+connector labels retain the circuit context and use the matching dotted tag.
+Only captions/accessibility text change; SVG IDs and state variables remain.
+The screenshot
 does not identify the second circuit's service, so this layout does not assign
 it to domestic hot water or another named load. Equipment abbreviations/numbering
 are local drawing labels, not confirmed PLC tags.
+
+The [18 December circuit-label check](../../../.reports/2026-12-18-art-city-circuit-labels/README.md)
+confirms all eight captions and four trimmed pipe endpoints in native, desktop
+and phone previews. Fonts, anchors, connector positions and bindings remain;
+the longer captions fit the existing canvas. These SVG changes are local and
+uncommitted, with the manifest regenerated.
 
 ## Native layout
 
@@ -198,7 +218,10 @@ canvas positions. Equipment is translated/rotated without scaling. Readings use
 - Instruments: ordinary **55 × 12** frames; pressures **65 × 12** for кгс/см².
   Pressure centers stay x=345/495, frames at y=97 and captions at y=92.
   Consumer temperature/flow centers stay **x=750/815** with a **10-unit frame gap**.
-  The final 10×10 triangles span x=855–865, 12.5 units after the flow frames.
+  The final 10×10 triangles span local x=855–865 (canvas 799.5–809.5), 12.5 units
+  after the flow frames. All four pipes stop at the triangle's left connection
+  point **x=855 (canvas 799.5)**, avoiding black linework beneath the symbol tip.
+  The longer dotted captions retain their original anchors/fonts and fit the canvas.
   The compacted primary-supply instruments have **13-unit stems** so their frames
   sit below the network return, without crossing it:
 
@@ -225,7 +248,7 @@ canvas positions. Equipment is translated/rotated without scaling. Readings use
   **(683,502)**. Both stems stay 23 units. The first frame clears the water main
   by **25**, the second by **35**. The lowest pump frame ends at y=598.5, leaving
   **11.5 units** of bottom padding.
-- All non-gas pipelines/dots are black. Only end connectors use red Т1, blue Т2,
+- All non-gas pipelines/dots are black. Only end connectors use red Т1.1/Т1.2, blue Т2.1/Т2.2,
   cyan В1 and orange Газ: 10×10 triangles with short centered captions below.
   Verbose consumer-direction captions, obsolete circle arrows and ПЧ/frequency
   artwork/readings remain removed.

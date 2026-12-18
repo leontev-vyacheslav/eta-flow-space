@@ -99,9 +99,21 @@ stop/start commands, and limitations.
 | `2026-12-05-add-spring2-vkt7-accounting-report.sql` | not yet; registers the heat accounting sheet for `spring2-vkt7-289452`; 35 report/migration integration checks passed; deploy the reporting endpoint before applying |
 | `2026-12-16-add-art-city-boiler-room.sql` | yes (applied and verified 2026-12-16; device 36, flow 14, location 16 from old-system building 420, own diagram and both shared watcher links; 23 isolated PostgreSQL checks and both watchers' API list/detail passed) |
 | `2026-12-16-link-art-city-nodered-a-flow.sql` | yes (applied and verified 2026-12-16; flow 14 linked to A tab `1a5b55e16eff1d30`; 11 isolated PostgreSQL checks passed; other registration metadata preserved) |
+| `2026-12-18-art-city-display-text-without-quotes.sql` | yes (applied and verified 2026-12-18; quotation marks removed from device 36 and flow 14 names/descriptions; isolated PostgreSQL checks cover preservation, idempotence and conflict rollback) |
 
-The ART City migration registers `art-city-boiler-room` as `Котельная ЖК "ART CITY"`.
-Its source is `Business.Building.json`, record **420**, in
+The original ART City migration registered `art-city-boiler-room` as `Котельная ЖК "ART CITY"`.
+The 18 December display-text migration changes both device/flow names to
+`Котельная ЖК ART CITY`, the device description to `Котельная ЖК ART CITY, г. Казань`
+and the flow description to `Система мониторинга котельной ЖК ART CITY`.
+It preserves identifiers, the Node-RED tab UID, location/address and other metadata;
+identical reruns preserve timestamps and unexpected display text aborts the transaction.
+Private recovery copies preceded application, and production readback confirms all four
+fields. This data-only change requires no service restart or schema/model update.
+Device-list/detail and flow-list API responses confirm the text, including ordinary
+cached requests after refreshing eight metadata-cache entries containing ART City.
+The dedicated viewing session was signed out. See the
+[display-text report](../.reports/2026-12-18-art-city-display-text/README.md).
+The registration's source is `Business.Building.json`, record **420**, in
 `D:\Projects\Eta\ETA24 (2026-12-04#08-55-03).zip.zip`. The old `FullAddress` is retained
 verbatim: `Котельная ЖК "ART CITY", Казань, Респ. Татарстан, Россия, 420061`.
 The canonical locality is `г. Казань`; coordinates are **55.79492003, 49.18254059**,
