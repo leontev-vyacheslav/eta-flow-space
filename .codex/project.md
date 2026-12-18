@@ -59,6 +59,9 @@ instructions refer to the repository root unless the link or instruction says ot
   (makeup/supply-water pump), `НВ` (source-water pump), and Latin `K` (boiler).
   Follow the shared naming guide; naming-only changes preserve variable names,
   SVG IDs, state bindings, expressions, geometry and existing numeric suffixes.
+- In diagram SVGs, use `<line>` with explicit endpoints for straight linework. Group
+  multi-segment routes under their existing IDs/classes; retain paths for curves,
+  filled symbols, unified valve bodies and established icon artwork.
 - In diagram SVGs, always use `<rect>` for rectangles wherever the exact geometry permits,
   including rounded rectangles via `rx`/`ry`. Declare the SVG namespace on the root and
   avoid repeating inherited namespace declarations on descendants; preserve necessary

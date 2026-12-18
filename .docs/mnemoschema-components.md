@@ -71,6 +71,15 @@ follow the accepted defaults, as do Muslum-7/9 and Spring-2.
 
 ## SVG markup
 
+**Use SVG `<line>` for straight diagram linework.** Pipelines, instrument/valve
+stems, exchanger diagonals and radiator grilles use explicit `x1`, `y1`, `x2`,
+`y2` coordinates. Put multi-segment routes in a `<g>` that retains the route's
+ID, classes and presentation attributes; give each segment its own `<line>`.
+Preserve endpoints, crossing gaps, transforms, bindings and hover ownership.
+Keep `<path>` for curves, filled/closed equipment symbols, unified valve bodies
+and the established weather/icon artwork. This convention does not require
+unrelated existing diagrams to be rewritten during a local task.
+
 **Always depict rectangles with SVG `<rect>` wherever their exact geometry permits.**
 This applies throughout the diagrams, including frames, panels, burners, actuator
 squares and hit targets. Use `x`, `y`, `width`, `height` and optional `rx`/`ry` for

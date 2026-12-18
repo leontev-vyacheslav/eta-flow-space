@@ -81,28 +81,123 @@
         <use id="other-parameters-info" href="#art-city-info-icon" x="847" y="14" width="12" height="12" fill="#0072C6" aria-label="Информация о котельной" data-device="art-city-boiler-room" data-state="states['art-city-boiler-room'].isConnected;states['art-city-boiler-room'].timestamp" data-state-eval="element.style.fill = states['art-city-boiler-room'].isConnected === false ? 'red' : '#0072C6';"/>
     </g>
     <g id="hydraulic-circuit">
-        <!-- Crossing gaps separate circuits. The requested shared junctions at (495,143) and (470,338) each have one dot; other dots mark tees. -->
-        <path id="gas-inlet" d="M115 100H150V435 M150 165H185 M150 255H185 M150 345H185 M150 435H185" class="pipe gas-pipe"/>
+        <!-- Crossing gaps separate circuits. The shared junction at (495,143) has one dot; (470,338) is intentionally unmarked. Other dots mark tees. -->
+        <g id="gas-inlet" class="pipe gas-pipe">
+            <line x1="115" y1="100" x2="150" y2="100"/>
+            <line x1="150" y1="100" x2="150" y2="435"/>
+            <line x1="150" y1="165" x2="185" y2="165"/>
+            <line x1="150" y1="255" x2="185" y2="255"/>
+            <line x1="150" y1="345" x2="185" y2="345"/>
+            <line x1="150" y1="435" x2="185" y2="435"/>
+        </g>
         <g id="gas-inlet-connector" class="connector" transform="translate(90 -20)">
             <path id="gas-inlet-arrow" d="M25 115L35 120L25 125Z" fill="#FF9800"/>
             <text x="30" y="139" text-anchor="middle" id="gas-inlet-label">Газ</text>
         </g>
-        <path id="boiler-supply-header" d="M250 143H317 M333 143H365 M295 143V413 M250 233H295 M250 323H295 M250 413H295 M295 338H304 M316 338H327 M343 338H365" class="pipe supply-pipe"/>
-        <path id="boiler-return-header" d="M250 188H289 M301 188H325 M310 188V478H510 M250 278H289 M301 278H310 M250 368H289 M301 368H310 M250 458H310" class="pipe return-pipe"/>
-        <path id="network-pump-manifold" d="M365 143V269 M365 143H391.5 M418.5 143H865 M365 185H391.5 M418.5 185H445 M365 227H391.5 M418.5 227H445 M365 269H391.5 M418.5 269H445V143" class="pipe supply-pipe"/>
-        <path id="network-return" d="M865 308H325V152" class="pipe return-pipe"/>
-        <path id="primary-mixing-return" d="M335 347V478" class="pipe return-pipe"/>
-        <path id="network-to-primary-bypass" d="M470 143V302 M470 314V317 M470 333V338" class="pipe supply-pipe"/>
-        <path id="own-needs-supply" d="M495 143V214.5H513" class="pipe supply-pipe"/>
-        <path id="own-needs-return" d="M513 236.5H495V308" class="pipe return-pipe"/>
-        <path id="primary-pump-manifold" d="M365 338V380H391.5 M365 338H391.5 M418.5 338H510 M418.5 380H445V338 M470 338V433H484 M496 433H510" class="pipe supply-pipe"/>
-        <path id="primary-exchanger-return" d="M510 378H490V478" class="pipe return-pipe"/>
-        <path id="secondary-supply" d="M560 338H656.5 M580 338V433H560 M630 338V380H656.5 M683.5 380H710V338 M683.5 338H865" class="pipe supply-pipe"/>
-        <path id="secondary-return" d="M865 473H560 M600 473V378H586 M574 378H560" class="pipe return-pipe"/>
-        <path id="makeup-inlet" d="M115 543H185" class="pipe water-pipe"/>
-        <path id="tank-outlet" d="M217 543H296.5 M280 543V585H296.5 M323.5 585H355V543 M323.5 543H660V473" class="pipe water-pipe"/>
-        <path id="network-makeup" d="M610 543V479 M610 467V344 M610 332V308" class="pipe water-pipe"/>
-        <path id="emergency-makeup" d="M160 543V485H272 M288 485H375V543" class="pipe water-pipe"/>
+        <g id="boiler-supply-header" class="pipe supply-pipe">
+            <line x1="250" y1="143" x2="317" y2="143"/>
+            <line x1="333" y1="143" x2="365" y2="143"/>
+            <line x1="295" y1="143" x2="295" y2="413"/>
+            <line x1="250" y1="233" x2="295" y2="233"/>
+            <line x1="250" y1="323" x2="295" y2="323"/>
+            <line x1="250" y1="413" x2="295" y2="413"/>
+            <line x1="295" y1="338" x2="304" y2="338"/>
+            <line x1="316" y1="338" x2="327" y2="338"/>
+            <line x1="343" y1="338" x2="365" y2="338"/>
+        </g>
+        <g id="boiler-return-header" class="pipe return-pipe">
+            <line x1="250" y1="188" x2="289" y2="188"/>
+            <line x1="301" y1="188" x2="325" y2="188"/>
+            <line x1="310" y1="188" x2="310" y2="478"/>
+            <line x1="310" y1="478" x2="510" y2="478"/>
+            <line x1="250" y1="278" x2="289" y2="278"/>
+            <line x1="301" y1="278" x2="310" y2="278"/>
+            <line x1="250" y1="368" x2="289" y2="368"/>
+            <line x1="301" y1="368" x2="310" y2="368"/>
+            <line x1="250" y1="458" x2="310" y2="458"/>
+        </g>
+        <g id="network-pump-manifold" class="pipe supply-pipe">
+            <line x1="365" y1="143" x2="365" y2="269"/>
+            <line x1="365" y1="143" x2="391.5" y2="143"/>
+            <line x1="418.5" y1="143" x2="865" y2="143"/>
+            <line x1="365" y1="185" x2="391.5" y2="185"/>
+            <line x1="418.5" y1="185" x2="445" y2="185"/>
+            <line x1="365" y1="227" x2="391.5" y2="227"/>
+            <line x1="418.5" y1="227" x2="445" y2="227"/>
+            <line x1="365" y1="269" x2="391.5" y2="269"/>
+            <line x1="418.5" y1="269" x2="445" y2="269"/>
+            <line x1="445" y1="269" x2="445" y2="143"/>
+        </g>
+        <g id="network-return" class="pipe return-pipe">
+            <line x1="865" y1="308" x2="325" y2="308"/>
+            <line x1="325" y1="308" x2="325" y2="152"/>
+        </g>
+        <line id="primary-mixing-return" x1="335" y1="347" x2="335" y2="478" class="pipe return-pipe"/>
+        <g id="network-to-primary-bypass" class="pipe supply-pipe">
+            <line x1="470" y1="143" x2="470" y2="302"/>
+            <line x1="470" y1="314" x2="470" y2="338"/>
+        </g>
+        <g id="own-needs-supply" class="pipe supply-pipe">
+            <line x1="495" y1="143" x2="495" y2="214.5"/>
+            <line x1="495" y1="214.5" x2="513" y2="214.5"/>
+        </g>
+        <g id="own-needs-return" class="pipe return-pipe">
+            <line x1="513" y1="236.5" x2="495" y2="236.5"/>
+            <line x1="495" y1="236.5" x2="495" y2="308"/>
+        </g>
+        <g id="primary-pump-manifold" class="pipe supply-pipe">
+            <line x1="365" y1="338" x2="365" y2="380"/>
+            <line x1="365" y1="380" x2="391.5" y2="380"/>
+            <line x1="365" y1="338" x2="391.5" y2="338"/>
+            <line x1="418.5" y1="338" x2="510" y2="338"/>
+            <line x1="418.5" y1="380" x2="445" y2="380"/>
+            <line x1="445" y1="380" x2="445" y2="338"/>
+            <line x1="470" y1="338" x2="470" y2="395.5"/>
+            <line x1="470" y1="411.5" x2="470" y2="433"/>
+            <line x1="470" y1="433" x2="489" y2="433"/>
+            <line x1="501" y1="433" x2="510" y2="433"/>
+        </g>
+        <g id="primary-exchanger-return" class="pipe return-pipe">
+            <line x1="510" y1="378" x2="495" y2="378"/>
+            <line x1="495" y1="378" x2="495" y2="478"/>
+        </g>
+        <g id="secondary-supply" class="pipe supply-pipe">
+            <line x1="560" y1="338" x2="656.5" y2="338"/>
+            <line x1="580" y1="338" x2="580" y2="433"/>
+            <line x1="580" y1="433" x2="560" y2="433"/>
+            <line x1="630" y1="338" x2="630" y2="380"/>
+            <line x1="630" y1="380" x2="656.5" y2="380"/>
+            <line x1="683.5" y1="380" x2="710" y2="380"/>
+            <line x1="710" y1="380" x2="710" y2="338"/>
+            <line x1="683.5" y1="338" x2="865" y2="338"/>
+        </g>
+        <g id="secondary-return" class="pipe return-pipe">
+            <line x1="865" y1="473" x2="560" y2="473"/>
+            <line x1="600" y1="473" x2="600" y2="378"/>
+            <line x1="600" y1="378" x2="586" y2="378"/>
+            <line x1="574" y1="378" x2="560" y2="378"/>
+        </g>
+        <line id="makeup-inlet" x1="115" y1="543" x2="185" y2="543" class="pipe water-pipe"/>
+        <g id="tank-outlet" class="pipe water-pipe">
+            <line x1="217" y1="543" x2="296.5" y2="543"/>
+            <line x1="280" y1="543" x2="280" y2="585"/>
+            <line x1="280" y1="585" x2="296.5" y2="585"/>
+            <line x1="323.5" y1="585" x2="355" y2="585"/>
+            <line x1="355" y1="585" x2="355" y2="543"/>
+            <line x1="323.5" y1="543" x2="660" y2="543"/>
+            <line x1="660" y1="543" x2="660" y2="473"/>
+        </g>
+        <g id="network-makeup" class="pipe water-pipe">
+            <line x1="610" y1="543" x2="610" y2="479"/>
+            <line x1="610" y1="467" x2="610" y2="344"/>
+            <line x1="610" y1="332" x2="610" y2="308"/>
+        </g>
+        <g id="emergency-makeup" class="pipe water-pipe">
+            <line x1="160" y1="543" x2="160" y2="485"/>
+            <line x1="160" y1="485" x2="272" y2="485"/>
+            <line x1="288" y1="485" x2="375" y2="485"/>
+            <line x1="375" y1="485" x2="375" y2="543"/>
+        </g>
         <circle cx="150" cy="165" r="1.5" class="junction gas-junction"/>
         <circle cx="150" cy="255" r="1.5" class="junction gas-junction"/>
         <circle cx="150" cy="345" r="1.5" class="junction gas-junction"/>
@@ -122,7 +217,6 @@
         <circle cx="750" cy="143" r="1.5" class="junction supply-junction"/>
         <circle cx="365" cy="338" r="1.5" class="junction supply-junction"/>
         <circle cx="445" cy="338" r="1.5" class="junction supply-junction"/>
-        <circle cx="470" cy="338" r="1.5" class="junction supply-junction"/>
         <circle cx="580" cy="338" r="1.5" class="junction supply-junction"/>
         <circle cx="630" cy="338" r="1.5" class="junction supply-junction"/>
         <circle cx="710" cy="338" r="1.5" class="junction supply-junction"/>
@@ -133,7 +227,7 @@
         <circle cx="310" cy="368" r="1.5" class="junction return-junction"/>
         <circle cx="310" cy="458" r="1.5" class="junction return-junction"/>
         <circle cx="335" cy="478" r="1.5" class="junction return-junction"/>
-        <circle cx="490" cy="478" r="1.5" class="junction return-junction"/>
+        <circle cx="495" cy="478" r="1.5" class="junction return-junction"/>
         <circle cx="495" cy="308" r="1.5" class="junction return-junction"/>
         <circle cx="610" cy="308" r="1.5" class="junction return-junction"/>
         <circle cx="750" cy="308" r="1.5" class="junction return-junction"/>
@@ -152,11 +246,11 @@
         </g>
         <g id="boiler-1-gas-valve" class="valve" transform="translate(168 165) rotate(0)" aria-label="Газовый клапан котла K1">
             <path class="valve-body" d="M-8 -5L8 5V-5L-8 5Z" fill="#808080" stroke="#000000" stroke-width="0.5"/>
-            <path class="valve-stem" d="M0 0V-11" fill="none" stroke="#000000" stroke-width="1" pointer-events="stroke"/>
+            <line class="valve-stem" x1="0" y1="0" x2="0" y2="-11" fill="none" stroke="#000000" stroke-width="1" pointer-events="stroke"/>
             <rect class="valve-actuator" x="-4" y="-19" width="8" height="8" fill="#FFFFFF" stroke="#000000" stroke-width="0.5"/>
         </g>
-        <path id="boiler-1-circulation-inlet" d="M270 143V152" class="pipe supply-pipe"/>
-        <path id="boiler-1-circulation-outlet" d="M270 179V188" class="pipe return-pipe"/>
+        <line id="boiler-1-circulation-inlet" x1="270" y1="143" x2="270" y2="152" class="pipe supply-pipe"/>
+        <line id="boiler-1-circulation-outlet" x1="270" y1="179" x2="270" y2="188" class="pipe return-pipe"/>
         <circle cx="270" cy="143" r="1.5" class="junction supply-junction"/>
         <circle cx="270" cy="188" r="1.5" class="junction return-junction"/>
         <g id="boiler-1-circulation-pump" class="pump" transform="translate(270 165.5)" aria-label="НК1">
@@ -173,11 +267,11 @@
         </g>
         <g id="boiler-2-gas-valve" class="valve" transform="translate(168 255) rotate(0)" aria-label="Газовый клапан котла K2">
             <path class="valve-body" d="M-8 -5L8 5V-5L-8 5Z" fill="#808080" stroke="#000000" stroke-width="0.5"/>
-            <path class="valve-stem" d="M0 0V-11" fill="none" stroke="#000000" stroke-width="1" pointer-events="stroke"/>
+            <line class="valve-stem" x1="0" y1="0" x2="0" y2="-11" fill="none" stroke="#000000" stroke-width="1" pointer-events="stroke"/>
             <rect class="valve-actuator" x="-4" y="-19" width="8" height="8" fill="#FFFFFF" stroke="#000000" stroke-width="0.5"/>
         </g>
-        <path id="boiler-2-circulation-inlet" d="M270 233V242" class="pipe supply-pipe"/>
-        <path id="boiler-2-circulation-outlet" d="M270 269V278" class="pipe return-pipe"/>
+        <line id="boiler-2-circulation-inlet" x1="270" y1="233" x2="270" y2="242" class="pipe supply-pipe"/>
+        <line id="boiler-2-circulation-outlet" x1="270" y1="269" x2="270" y2="278" class="pipe return-pipe"/>
         <circle cx="270" cy="233" r="1.5" class="junction supply-junction"/>
         <circle cx="270" cy="278" r="1.5" class="junction return-junction"/>
         <g id="boiler-2-circulation-pump" class="pump" transform="translate(270 255.5)" aria-label="НК2">
@@ -194,11 +288,11 @@
         </g>
         <g id="boiler-3-gas-valve" class="valve" transform="translate(168 345) rotate(0)" aria-label="Газовый клапан котла K3">
             <path class="valve-body" d="M-8 -5L8 5V-5L-8 5Z" fill="#808080" stroke="#000000" stroke-width="0.5"/>
-            <path class="valve-stem" d="M0 0V-11" fill="none" stroke="#000000" stroke-width="1" pointer-events="stroke"/>
+            <line class="valve-stem" x1="0" y1="0" x2="0" y2="-11" fill="none" stroke="#000000" stroke-width="1" pointer-events="stroke"/>
             <rect class="valve-actuator" x="-4" y="-19" width="8" height="8" fill="#FFFFFF" stroke="#000000" stroke-width="0.5"/>
         </g>
-        <path id="boiler-3-circulation-inlet" d="M270 323V332" class="pipe supply-pipe"/>
-        <path id="boiler-3-circulation-outlet" d="M270 359V368" class="pipe return-pipe"/>
+        <line id="boiler-3-circulation-inlet" x1="270" y1="323" x2="270" y2="332" class="pipe supply-pipe"/>
+        <line id="boiler-3-circulation-outlet" x1="270" y1="359" x2="270" y2="368" class="pipe return-pipe"/>
         <circle cx="270" cy="323" r="1.5" class="junction supply-junction"/>
         <circle cx="270" cy="368" r="1.5" class="junction return-junction"/>
         <g id="boiler-3-circulation-pump" class="pump" transform="translate(270 345.5)" aria-label="НК3">
@@ -215,11 +309,11 @@
         </g>
         <g id="boiler-4-gas-valve" class="valve" transform="translate(168 435) rotate(0)" aria-label="Газовый клапан котла K4">
             <path class="valve-body" d="M-8 -5L8 5V-5L-8 5Z" fill="#808080" stroke="#000000" stroke-width="0.5"/>
-            <path class="valve-stem" d="M0 0V-11" fill="none" stroke="#000000" stroke-width="1" pointer-events="stroke"/>
+            <line class="valve-stem" x1="0" y1="0" x2="0" y2="-11" fill="none" stroke="#000000" stroke-width="1" pointer-events="stroke"/>
             <rect class="valve-actuator" x="-4" y="-19" width="8" height="8" fill="#FFFFFF" stroke="#000000" stroke-width="0.5"/>
         </g>
-        <path id="boiler-4-circulation-inlet" d="M270 413V422" class="pipe supply-pipe"/>
-        <path id="boiler-4-circulation-outlet" d="M270 449V458" class="pipe return-pipe"/>
+        <line id="boiler-4-circulation-inlet" x1="270" y1="413" x2="270" y2="422" class="pipe supply-pipe"/>
+        <line id="boiler-4-circulation-outlet" x1="270" y1="449" x2="270" y2="458" class="pipe return-pipe"/>
         <circle cx="270" cy="413" r="1.5" class="junction supply-junction"/>
         <circle cx="270" cy="458" r="1.5" class="junction return-junction"/>
         <g id="boiler-4-circulation-pump" class="pump" transform="translate(270 435.5)" aria-label="НК4">
@@ -231,19 +325,19 @@
         <text x="270" y="404" text-anchor="middle">НК4</text>
         <g id="network-mixing-valve" class="valve" transform="translate(325 143) rotate(0)" aria-label="РК1">
             <path class="valve-body" d="M-8 -5L8 5V-5L-8 5Z M-5 9L0 0L5 9Z" fill="#808080" stroke="#000000" stroke-width="0.5"/>
-            <path class="valve-stem" d="M0 0V-11" fill="none" stroke="#000000" stroke-width="1" pointer-events="stroke"/>
+            <line class="valve-stem" x1="0" y1="0" x2="0" y2="-11" fill="none" stroke="#000000" stroke-width="1" pointer-events="stroke"/>
             <rect class="valve-actuator" x="-4" y="-19" width="8" height="8" fill="#FFFFFF" stroke="#000000" stroke-width="0.5"/>
         </g>
         <text x="325" y="118" text-anchor="middle">РК1</text>
         <g id="primary-mixing-valve" class="valve" transform="translate(335 338) rotate(0)" aria-label="РК2">
             <path class="valve-body" d="M-8 -5L8 5V-5L-8 5Z M-5 9L0 0L5 9Z" fill="#808080" stroke="#000000" stroke-width="0.5"/>
-            <path class="valve-stem" d="M0 0V-11" fill="none" stroke="#000000" stroke-width="1" pointer-events="stroke"/>
+            <line class="valve-stem" x1="0" y1="0" x2="0" y2="-11" fill="none" stroke="#000000" stroke-width="1" pointer-events="stroke"/>
             <rect class="valve-actuator" x="-4" y="-19" width="8" height="8" fill="#FFFFFF" stroke="#000000" stroke-width="0.5"/>
         </g>
         <text x="352" y="320" text-anchor="middle">РК2</text>
-        <g id="primary-bypass-valve" class="valve" transform="translate(470 325) rotate(90)" aria-label="Клапан байпаса первичного контура">
+        <g id="primary-bypass-valve" class="valve" transform="translate(470 403.5) rotate(90)" aria-label="Клапан байпаса первичного контура">
             <path class="valve-body" d="M-8 -5L8 5V-5L-8 5Z" fill="#808080" stroke="#000000" stroke-width="0.5"/>
-            <path class="valve-stem" d="M0 0V-11" fill="none" stroke="#000000" stroke-width="1" pointer-events="stroke"/>
+            <line class="valve-stem" x1="0" y1="0" x2="0" y2="-11" fill="none" stroke="#000000" stroke-width="1" pointer-events="stroke"/>
             <rect class="valve-actuator" x="-4" y="-19" width="8" height="8" fill="#FFFFFF" stroke="#000000" stroke-width="0.5"/>
         </g>
         <text x="405" y="298" text-anchor="middle">Сетевые насосы</text>
@@ -276,24 +370,31 @@
         </g>
         <text x="405" y="251" text-anchor="middle">НС4</text>
         <g id="network-pressure-before" class="instrument" aria-label="До сетевых насосов" transform="translate(0 -20)">
-            <path d="M345 129V163" class="instrument-stem"/>
+            <line x1="345" y1="129" x2="345" y2="163" class="instrument-stem"/>
             <rect id="network-pressure-before-frame" x="312.5" y="117" width="65" height="12" class="instrument-frame"/>
-            <text x="345" y="112" text-anchor="middle">До сетевых насосов</text>
             <text x="345" y="126" id="network-pressure-before-value" text-anchor="middle" font-size="9px">— кгс/см²</text>
         </g>
         <g id="network-pressure-after" class="instrument" aria-label="После сетевых насосов" transform="translate(0 -20)">
-            <path d="M495 129V163" class="instrument-stem"/>
+            <line x1="495" y1="129" x2="495" y2="163" class="instrument-stem"/>
             <rect id="network-pressure-after-frame" x="462.5" y="117" width="65" height="12" class="instrument-frame"/>
-            <text x="495" y="112" text-anchor="middle">После сетевых насосов</text>
             <text x="495" y="126" id="network-pressure-after-value" text-anchor="middle" font-size="9px">— кгс/см²</text>
         </g>
         <g id="own-needs" aria-label="Собственные нужды котельной" transform="translate(-155 -5.5)">
             <rect x="668" y="210" width="60" height="42" fill="#FFFFFF" stroke="#000000" stroke-width="0.5"/>
-            <path d="M674 215V247 M680 215V247 M686 215V247 M692 215V247 M698 215V247 M704 215V247 M710 215V247 M716 215V247 M722 215V247" stroke="#000000" stroke-width="0.25"/>
-            <text x="738" y="226">Собственные нужды</text>
-            <text x="738" y="238">котельной</text>
+            <g stroke="#000000" stroke-width="0.25">
+                <line x1="674" y1="215" x2="674" y2="247"/>
+                <line x1="680" y1="215" x2="680" y2="247"/>
+                <line x1="686" y1="215" x2="686" y2="247"/>
+                <line x1="692" y1="215" x2="692" y2="247"/>
+                <line x1="698" y1="215" x2="698" y2="247"/>
+                <line x1="704" y1="215" x2="704" y2="247"/>
+                <line x1="710" y1="215" x2="710" y2="247"/>
+                <line x1="716" y1="215" x2="716" y2="247"/>
+                <line x1="722" y1="215" x2="722" y2="247"/>
+            </g>
+            <text x="655" y="186">Собственные нужды</text>
+            <text x="675" y="200">котельной</text>
         </g>
-        <text x="535" y="295" text-anchor="middle">Первичный контур</text>
         <g id="primary-pump-1" class="pump" transform="translate(405 338)" aria-label="НК5">
             <rect id="primary-pump-1-frame" x="-13.5" y="-13.5" width="27" height="27" rx="3" class="pump-frame"/>
             <circle id="primary-pump-1-state" r="10" class="pump-state"/>
@@ -308,7 +409,6 @@
             <path d="M8 0L-2 -4.6V4.6Z" transform="rotate(0)" fill="#000000" pointer-events="none"/>
         </g>
         <text x="405" y="362" text-anchor="middle">НК6</text>
-        <text x="670" y="283" text-anchor="middle">Насосы контура 2</text>
         <g id="secondary-pump-1" class="pump" transform="translate(670 338)" aria-label="НС5">
             <rect id="secondary-pump-1-frame" x="-13.5" y="-13.5" width="27" height="27" rx="3" class="pump-frame"/>
             <circle id="secondary-pump-1-state" r="10" class="pump-state"/>
@@ -326,20 +426,20 @@
         <g id="heat-exchanger-1" aria-label="Теплообменник №1" transform="translate(0 -60)">
             <text x="535" y="378" text-anchor="middle">ТО1</text>
             <rect x="510" y="381" width="50" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
-            <path d="M510 451L560 381" stroke="#000000" stroke-width="1"/>
+            <line x1="510" y1="451" x2="560" y2="381" stroke="#000000" stroke-width="1"/>
         </g>
         <g id="heat-exchanger-2" aria-label="Теплообменник №2" transform="translate(0 -60)">
             <text x="535" y="466" text-anchor="middle">ТО2</text>
             <rect x="510" y="476" width="50" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
-            <path d="M510 546L560 476" stroke="#000000" stroke-width="1"/>
+            <line x1="510" y1="546" x2="560" y2="476" stroke="#000000" stroke-width="1"/>
         </g>
         <g id="circuit-1-supply-temperature" class="instrument" aria-label="Температура" transform="translate(-105 -20)">
-            <path d="M855 129V163" class="instrument-stem"/>
+            <line x1="855" y1="129" x2="855" y2="163" class="instrument-stem"/>
             <rect id="circuit-1-supply-temperature-frame" x="827.5" y="117" width="55" height="12" class="instrument-frame"/>
             <text x="855" y="126" id="circuit-1-supply-temperature-value" text-anchor="middle" font-size="9px">— °C</text>
         </g>
         <g id="circuit-1-supply-flow" class="instrument" aria-label="Расход" transform="translate(-120 -20)">
-            <path d="M935 129V163" class="instrument-stem"/>
+            <line x1="935" y1="129" x2="935" y2="163" class="instrument-stem"/>
             <rect id="circuit-1-supply-flow-frame" x="907.5" y="117" width="55" height="12" class="instrument-frame"/>
             <text x="935" y="126" id="circuit-1-supply-flow-value" text-anchor="middle" font-size="9px">— м³/ч</text>
         </g>
@@ -348,12 +448,12 @@
             <text x="980" y="182" text-anchor="middle" id="circuit-1-supply-label">Т1</text>
         </g>
         <g id="circuit-1-return-temperature" class="instrument" aria-label="Температура" transform="translate(-105 -20)">
-            <path d="M855 294V328" class="instrument-stem"/>
+            <line x1="855" y1="294" x2="855" y2="328" class="instrument-stem"/>
             <rect id="circuit-1-return-temperature-frame" x="827.5" y="282" width="55" height="12" class="instrument-frame"/>
             <text x="855" y="291" id="circuit-1-return-temperature-value" text-anchor="middle" font-size="9px">— °C</text>
         </g>
         <g id="circuit-1-return-flow" class="instrument" aria-label="Расход" transform="translate(-120 -20)">
-            <path d="M935 294V328" class="instrument-stem"/>
+            <line x1="935" y1="294" x2="935" y2="328" class="instrument-stem"/>
             <rect id="circuit-1-return-flow-frame" x="907.5" y="282" width="55" height="12" class="instrument-frame"/>
             <text x="935" y="291" id="circuit-1-return-flow-value" text-anchor="middle" font-size="9px">— м³/ч</text>
         </g>
@@ -362,12 +462,12 @@
             <text x="980" y="347" text-anchor="middle" id="circuit-1-return-label">Т2</text>
         </g>
         <g id="circuit-2-supply-temperature" class="instrument" aria-label="Температура" transform="translate(-105 -60)">
-            <path d="M855 385V398" class="instrument-stem"/>
+            <line x1="855" y1="385" x2="855" y2="398" class="instrument-stem"/>
             <rect id="circuit-2-supply-temperature-frame" x="827.5" y="373" width="55" height="12" class="instrument-frame"/>
             <text x="855" y="382" id="circuit-2-supply-temperature-value" text-anchor="middle" font-size="9px">— °C</text>
         </g>
         <g id="circuit-2-supply-flow" class="instrument" aria-label="Расход" transform="translate(-120 -60)">
-            <path d="M935 385V398" class="instrument-stem"/>
+            <line x1="935" y1="385" x2="935" y2="398" class="instrument-stem"/>
             <rect id="circuit-2-supply-flow-frame" x="907.5" y="373" width="55" height="12" class="instrument-frame"/>
             <text x="935" y="382" id="circuit-2-supply-flow-value" text-anchor="middle" font-size="9px">— м³/ч</text>
         </g>
@@ -376,12 +476,12 @@
             <text x="980" y="417" text-anchor="middle" id="circuit-2-supply-label">Т1</text>
         </g>
         <g id="circuit-2-return-temperature" class="instrument" aria-label="Температура" transform="translate(-105 -60)">
-            <path d="M855 499V533" class="instrument-stem"/>
+            <line x1="855" y1="499" x2="855" y2="533" class="instrument-stem"/>
             <rect id="circuit-2-return-temperature-frame" x="827.5" y="487" width="55" height="12" class="instrument-frame"/>
             <text x="855" y="496" id="circuit-2-return-temperature-value" text-anchor="middle" font-size="9px">— °C</text>
         </g>
         <g id="circuit-2-return-flow" class="instrument" aria-label="Расход" transform="translate(-120 -60)">
-            <path d="M935 499V533" class="instrument-stem"/>
+            <line x1="935" y1="499" x2="935" y2="533" class="instrument-stem"/>
             <rect id="circuit-2-return-flow-frame" x="907.5" y="487" width="55" height="12" class="instrument-frame"/>
             <text x="935" y="496" id="circuit-2-return-flow-value" text-anchor="middle" font-size="9px">— м³/ч</text>
         </g>
@@ -414,19 +514,19 @@
         <text x="310" y="567" text-anchor="middle">НП2</text>
         <g id="emergency-makeup-valve" class="valve" transform="translate(280 485) rotate(0)" aria-label="Клапан аварийной подпитки">
             <path class="valve-body" d="M-8 -5L8 5V-5L-8 5Z" fill="#808080" stroke="#000000" stroke-width="0.5"/>
-            <path class="valve-stem" d="M0 0V-11" fill="none" stroke="#000000" stroke-width="1" pointer-events="stroke"/>
+            <line class="valve-stem" x1="0" y1="0" x2="0" y2="-11" fill="none" stroke="#000000" stroke-width="1" pointer-events="stroke"/>
             <rect class="valve-actuator" x="-4" y="-19" width="8" height="8" fill="#FFFFFF" stroke="#000000" stroke-width="0.5"/>
         </g>
         <g id="network-makeup-flow-sensor" class="flow-sensor" aria-label="Датчик расхода подпитки контура 1" transform="translate(-140 155) rotate(180 750 357)">
             <g id="network-makeup-flow" class="instrument" aria-label="Расход подпитки контура 1">
-                <path d="M750 357H773" class="instrument-stem"/>
+                <line x1="750" y1="357" x2="773" y2="357" class="instrument-stem"/>
                 <rect id="network-makeup-flow-frame" x="773" y="351" width="55" height="12" class="instrument-frame"/>
                 <text id="network-makeup-flow-value" x="800.5" y="360" text-anchor="middle" font-size="9px" transform="rotate(180 800.5 357)">— м³/ч</text>
             </g>
         </g>
         <g id="secondary-makeup-flow-sensor" class="flow-sensor" aria-label="Датчик расхода подпитки контура 2" transform="translate(0 -60)">
             <g id="secondary-makeup-flow" class="instrument" aria-label="Расход подпитки контура 2">
-                <path d="M660 562H683" class="instrument-stem"/>
+                <line x1="660" y1="562" x2="683" y2="562" class="instrument-stem"/>
                 <rect id="secondary-makeup-flow-frame" x="683" y="556" width="55" height="12" class="instrument-frame"/>
                 <text id="secondary-makeup-flow-value" x="710.5" y="565" text-anchor="middle" font-size="9px">— м³/ч</text>
             </g>

@@ -77,6 +77,13 @@ prove that only text and `aria-label` changed, and preserve original line ending
   including rounded rectangles with `rx`/`ry`. Preserve geometry when converting existing
   paths; keep custom outlines that a rect cannot reproduce exactly. Follow the profile's
   `svg` markup rules and the guide's [SVG markup](../../../.docs/mnemoschema-components.md#svg-markup).
+- Draw straight pipelines, instrument/valve stems, exchanger diagonals and radiator
+  grilles with `<line x1="..." y1="..." x2="..." y2="...">`. Keep each multi-segment
+  route's ID/classes/presentation on a `<g>` of lines. Preserve endpoints, crossing
+  gaps, transforms, bindings and hover ownership. Retain paths for curves, filled
+  equipment symbols, unified valve bodies and established weather/icon artwork.
+  Apply this preference within the requested diagram scope; do not rewrite other
+  existing sites merely to match the markup.
 - Declare the default SVG namespace on the root and omit redundant descendant declarations
   that repeat the inherited binding. Preserve necessary namespace changes, such as XHTML
   inside `foreignObject`, and declarations needed by independently parsed fragments.

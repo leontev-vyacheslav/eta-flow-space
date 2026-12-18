@@ -91,7 +91,7 @@ the [header binding report](../../../.reports/2026-12-16-art-city-weather-bindin
 | Direct consumer circuit | Four parallel network pumps, РК1 mixing valve and supply/return legs |
 | Own needs | Heating branch after the network pumps, returning to the direct circuit's return |
 | Heat-exchanger circuit | РК2 mixing valve, two primary pumps, two parallel heat exchangers and two secondary pumps |
-| Supply bypass | Valved connection from the network-pump discharge to the heat-exchanger primary inlet |
+| Supply bypass | Connection from the network-pump discharge to the heat-exchanger primary inlet; the valve is drawn on the lower exchanger feed |
 | Makeup | One 10 m³ tank, two parallel tank-outlet pumps and a flow sensor on each consumer-return makeup branch |
 | Emergency makeup | One standard valve bypassing the tank and tank-outlet pumps |
 | Instruments | Two pressures, temperature/flow on all four consumer legs and two makeup-flow readings |
@@ -164,9 +164,16 @@ is translated/rotated, without scaling. Readings use 9 px text, ordinary caption
 - Own-needs radiator: **(513,204.5), 60 × 42**, centered at **y=225.5** between
   the supply/return lines at 143/308. Both connections retain equal 71.5-unit
   vertical runs and 18-unit horizontal runs. Body and caption move together.
-- Primary bypass: complete 16×10 valve assembly at **(470,325)**, rotated 90°
-  with actuator on the right. Its body ports are y=317/333; the unconnected
-  crossing at y=308 retains a 12-unit gap (302–314).
+- The valve identified by `primary-bypass-valve` is at **(470,403.5)**, rotated
+  90° with actuator on the right. Its center aligns with the gap between the
+  exchanger bodies (y=391–416), **78.5 units below** its previous position.
+  The complete 16×10 body now occupies the lower primary-exchanger feed below
+  the y=338 junction, with ports at y=395.5/411.5; its old pipe opening is closed.
+  The adjacent primary-return pipe moves from x=490 to **495**, leaving **6 units**
+  between its centerline and the actuator edge. Its lower tee is (495,478),
+  and the crossing gap at y=433 spans x=489–501. The unconnected crossing at
+  y=308 retains its 12-unit gap (302–314). The legacy ID/accessibility name
+  and pending PLC mapping are unchanged.
 - Instruments: ordinary **55 × 12** frames; pressures **65 × 12** for кгс/см².
   Pressure centers stay x=345/495, frames at y=97 and captions at y=92.
   Consumer temperature/flow centers stay **x=750/815** with a **10-unit frame gap**.
@@ -201,10 +208,11 @@ is translated/rotated, without scaling. Readings use 9 px text, ordinary caption
   cyan В1 and orange Газ: 10×10 triangles with short centered captions below.
   Verbose consumer-direction captions, obsolete circle arrows and ПЧ/frequency
   artwork/readings remain removed.
-- **56 dots** comprise **54 tees** and the two explicitly requested connected
-  four-way junctions at **(495,143)** and **(470,338)**, one dot each. Those two
-  are the documented local exception to the usual tee-only convention. Elbows
-  have no dots; deliberate **12-unit gaps** separate unconnected crossings.
+- **55 dots** comprise **54 tees** and the explicitly requested connected
+  four-way junction at **(495,143)**. The four-way meeting at **(470,338)**
+  above the relocated valve is intentionally unmarked at the user's request.
+  These are local exceptions to the usual tee-only convention. Elbows have
+  no dots; deliberate **12-unit gaps** separate unconnected crossings.
 - Weather retains the Spring-2/Nurlat-5 station artwork without scaling. Its
   translated group is (96,0): native hitbox **(109,44), 27×27**, artwork (111,45),
   temperature baseline (141,54), description (141,57), **65×19** with two-line
@@ -217,6 +225,26 @@ adds whole-symbol valve hover, including both gas-valve lobes and all three
 mixing-valve lobes, stems and actuators. Accessible labels use ARIA without native
 title tooltips. The weather widget reserves the shared display contract; its
 controller ownership is `art-city-boiler-room`.
+
+## Straight linework
+
+Pipelines, instrument/valve stems, exchanger diagonals and radiator grilles use
+explicit SVG `<line x1="..." y1="..." x2="..." y2="...">` elements. The conversion
+replaces **48 open paths with 121 lines**. Multi-segment routes keep their existing
+IDs, classes and presentation attributes on a `<g>`; single segments keep them
+on the line itself. For example, the network return is now:
+
+```xml
+<g id="network-return" class="pipe return-pipe">
+    <line x1="865" y1="308" x2="325" y2="308"/>
+    <line x1="325" y1="308" x2="325" y2="152"/>
+</g>
+```
+
+Curved/filled symbol shapes, unified valve bodies and standard weather/icon artwork
+remain paths. Endpoints, dimensions, transforms, text, bindings and all IDs are
+preserved. The shared SVG guide/profile/skill record this markup preference; other
+diagrams remain unchanged.
 
 ## Native size comparison — 17 December 2026
 
@@ -289,6 +317,24 @@ junctions, with 56 valid dots and no unintended joins. Desktop/phone fit, moved
 valve hover/restoration, phone actuator touch and weather popup checks pass.
 No browser errors or unauthorized writes occurred; the viewing session was signed
 out. These pending layout changes are local and have not been deployed.
+
+The subsequent [line-element refactor](../../../.reports/2026-12-17-art-city-line-elements/README.md)
+preserves every named element's bounds and all 121 stroke endpoints/styles. The
+line-based pipe audit retains 102 pipe/instrument segments and 56 valid dots.
+All eight converted valve stems retain whole-symbol hover/restoration; desktop,
+phone actuator touch and weather popup checks pass. The raster comparison differs
+only at 19 corner pixels out of 1,915,400 in the 2× preview, where separate line
+caps replace path joins. Geometry and layout are unchanged.
+
+The [18 December valve alignment](../../../.reports/2026-12-18-art-city-valve-alignment/README.md)
+moves the complete valve down 78.5 units to the exchanger-gap center (403.5),
+onto the lower exchanger feed. The adjacent return pipe shifts right 5 units
+for actuator clearance, and the redundant dot above the valve is removed.
+Native measurements, the 102-segment/55-dot audit and desktop/phone checks pass,
+including whole-symbol hover/restoration and phone actuator touch. Canvas size,
+all 180 IDs, bindings, labels and symbol dimensions remain unchanged. No browser
+errors or unauthorized writes occurred; the viewing session was signed out and
+the temporary preview stopped. These changes remain local and uncommitted.
 
 ## Equipment labels — 16 December 2026
 
