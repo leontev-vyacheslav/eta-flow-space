@@ -62,6 +62,10 @@ instructions refer to the repository root unless the link or instruction says ot
 - In diagram SVGs, use `<line>` with explicit endpoints for straight linework. Group
   multi-segment routes under their existing IDs/classes; retain paths for curves,
   filled symbols, unified valve bodies and established icon artwork.
+- For new or revised unconnected pipe crossings, use the
+  [Nurlat-5-style curved bridge](../.docs/mnemoschema-components.md#pipe-crossings),
+  using `pipe.crossingBridge` in the component profile. Preserve confirmed connections
+  and the established junction-dot rule.
 - In diagram SVGs, always use `<rect>` for rectangles wherever the exact geometry permits,
   including rounded rectangles via `rx`/`ry`. Declare the SVG namespace on the root and
   avoid repeating inherited namespace declarations on descendants; preserve necessary

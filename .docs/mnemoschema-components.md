@@ -76,8 +76,9 @@ stems, exchanger diagonals and radiator grilles use explicit `x1`, `y1`, `x2`,
 `y2` coordinates. Put multi-segment routes in a `<g>` that retains the route's
 ID, classes and presentation attributes; give each segment its own `<line>`.
 Preserve endpoints, crossing gaps, transforms, bindings and hover ownership.
-Keep `<path>` for curves, filled/closed equipment symbols, unified valve bodies
-and the established weather/icon artwork. This convention does not require
+Keep `<path>` for curves, including [pipe-crossing bridges](#pipe-crossings),
+filled/closed equipment symbols, unified valve bodies and the established
+weather/icon artwork. This convention does not require
 unrelated existing diagrams to be rewritten during a local task.
 
 **Always depict rectangles with SVG `<rect>` wherever their exact geometry permits.**
@@ -154,6 +155,43 @@ flow sensors and check valves remain equipment symbols, not decorative direction
 
 The numeric profile keeps pipeline colours under `pipe` and end-connector colours
 under `connector`, so red/blue ports do not make the hydraulic routing coloured.
+
+## Pipe crossings
+
+Use a **curved bridge** where pipes cross without connecting, following Nurlat-5's
+`boiler-1-return` / `network-supply` and the accepted ART City implementation.
+Keep the straight portions as `<line>` elements and place the short curve in a
+`<path>` within the owning pipe group. Preserve that route's ID, bindings and
+stroke/color ownership. A bridge inherits the pipe stroke, has `fill="none"`
+and `pointer-events="none"`, and carries no junction dot.
+
+The numeric defaults are in **`pipe.crossingBridge`**:
+
+- **10-unit span**, **6-unit quadratic control offset**, **3-unit actual rise**.
+  The control offset is twice the visible rise for this symmetric quadratic curve.
+- Horizontal bridge, bulging upward: `M-5 0Q0 -6 5 0`.
+- Vertical bridge, bulging right: `M0 -5Q6 0 0 5`.
+
+For example, with the crossing centered at the group's origin:
+
+```xml
+<g class="pipe supply-pipe">
+    <line x1="-20" y1="0" x2="-5" y2="0"/>
+    <path class="pipe-bridge" d="M-5 0Q0 -6 5 0" fill="none" pointer-events="none"/>
+    <line x1="5" y1="0" x2="20" y2="0"/>
+</g>
+```
+
+Center the bridge on the crossed pipe and join its endpoints exactly to the
+adjacent straight runs. When replacing an existing gap, adjust those nearby
+line ends to the bridge footprint; keep equipment, other route endpoints and
+state bindings in place. Check native dimensions after ancestor transforms,
+valve/instrument clearance and pointer targets in desktop/phone previews.
+
+Establish whether the pipes connect before changing the artwork. Connected tees
+keep the [junction-dot rule](#pipe-junctions); preserve documented site-specific
+shared connections. Record local crossing centers and exceptions in the device
+README. Apply the convention within the requested diagram work.
 
 ## Pipe junctions
 

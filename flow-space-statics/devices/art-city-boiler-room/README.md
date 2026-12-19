@@ -188,8 +188,8 @@ canvas positions. Equipment is translated/rotated without scaling. Readings use
   boiler branch joining at **(310,458)**; the bottom turn is an unmarked elbow.
   First supply/return outlets and all boiler branches stay straight.
 - РК1: **(325,143)**. РК2: **(335,338)**, with its vertical return joining at
-  **(335,478)**. The 12-unit crossing gap around x=310 ends at x=316, leaving
-  **11 units** before РК2's left body port at x=327. Its caption at **(352,320)**
+  **(335,478)**. The curved crossing bridge around x=310 ends at x=315, leaving
+  **12 units** before РК2's left body port at x=327. Its caption at **(352,320)**
   sits beside the actuator to clear the network-return pipe.
 - Pump frames: **27 × 27**, radius 3; rotors radius 10. Network pumps are at
   **(405,143/185/227/269)**. The heading **«Сетевые насосы»** is centered below
@@ -212,8 +212,8 @@ canvas positions. Equipment is translated/rotated without scaling. Readings use
   the y=338 junction, with ports at y=395.5/411.5; its old pipe opening is closed.
   The adjacent primary-return pipe moves from x=490 to **495**, leaving **6 units**
   between its centerline and the actuator edge. Its lower tee is (495,478),
-  and the crossing gap at y=433 spans x=489–501. The unconnected crossing at
-  y=308 retains its 12-unit gap (302–314). The legacy ID/accessibility name
+  and the crossing bridge at y=433 spans x=490–500. The unconnected crossing at
+  y=308 uses a rotated bridge spanning y=303–313. The legacy ID/accessibility name
   and pending PLC mapping are unchanged.
 - Instruments: ordinary **55 × 12** frames; pressures **65 × 12** for кгс/см².
   Pressure centers stay x=345/495, frames at y=97 and captions at y=92.
@@ -256,7 +256,7 @@ canvas positions. Equipment is translated/rotated without scaling. Readings use
   four-way junction at **(495,143)**. The four-way meeting at **(470,338)**
   above the relocated valve is intentionally unmarked at the user's request.
   These are local exceptions to the usual tee-only convention. Elbows have
-  no dots; deliberate **12-unit gaps** separate unconnected crossings.
+  no dots; **nine curved bridges** identify the other unconnected crossings.
 - Weather retains the Spring-2/Nurlat-5 station artwork without scaling. Its
   translated group is (6,0): native hitbox **(19,44), 27×27**, artwork (21,45),
   temperature baseline (51,54), description (51,57), **65×19** with two-line
@@ -289,6 +289,34 @@ Curved/filled symbol shapes, unified valve bodies and standard weather/icon artw
 remain paths. Endpoints, dimensions, transforms, text, bindings and all IDs are
 preserved. The shared SVG guide/profile/skill record this markup preference; other
 diagrams remain unchanged.
+
+## Crossing bridges — 19 December 2026
+
+Nine plain crossing gaps now use the shared
+[Nurlat-5 crossing standard](../../../.docs/mnemoschema-components.md#pipe-crossings)
+and profile `pipe.crossingBridge`. Horizontal
+bridges have local shape `M-5 0Q0 -6 5 0`: **10-unit span**, 6-unit control offset
+and **3-unit actual rise**. Vertical bridges rotate this shape to bulge right.
+The reference is Nurlat-5's `boiler-1-return` / `network-supply` pipework.
+All curves inherit the existing black 1-unit pipe stroke, have no fill and use
+`pointer-events="none"`. They identify unconnected crossings, without junction dots.
+
+| Bridge orientation | Centers in local process coordinates |
+| --- | --- |
+| Horizontal | (295,188), (295,278), (295,368), (310,338), (495,433), (580,378) |
+| Vertical | (470,308), (610,338), (610,473) |
+
+The existing 12-unit gaps close to a 10-unit bridge footprint by moving their
+18 neighboring line endpoints inward by one unit. All **121 straight line elements**
+remain; only these nine curves use new paths. Route IDs, all 55 junction dots,
+labels, bindings, equipment positions, fonts and canvas dimensions are preserved.
+The accessible diagram description now describes bridge crossings.
+
+The [before/after report](../../../.reports/2026-12-19-art-city-crossing-bridges/README.md)
+records XML/native geometry checks, desktop/phone previews, nearby РК2 hover
+restoration and phone actuator touch. These checks pass without browser errors
+or unauthorized writes; the viewing session is signed out and temporary preview
+stopped. The SVG manifest hash is regenerated. Changes remain local and uncommitted.
 
 ## Native size comparison — 18 December 2026
 

@@ -102,6 +102,14 @@ prove that only text and `aria-label` changed, and preserve original line ending
   `pipe.junctionSegmentCount`. Check both ends of each pump branch: a tee needs a dot;
   a two-segment elbow, straight run or endpoint does not. Count actual pipe directions
   after transforms, rather than SVG path elements; a bridge/gap is not a connection.
+- When creating or editing unconnected crossings, use the guide's
+  [Nurlat-5-style curved bridges](../../../.docs/mnemoschema-components.md#pipe-crossings)
+  and profile `pipe.crossingBridge`. Keep straight runs as `<line>` and only the
+  curve as `<path>` within its owning route, inheriting its stroke/color with
+  no fill, no pointer events and no junction dot. Center the curve on the crossed
+  pipe and join its ends exactly. Preserve confirmed connections, site-specific
+  junction exceptions, IDs and bindings; record local crossing centers in the
+  device README.
 - Keep each sensor frame, label, value anchor and stem aligned. Match the corresponding
   upper/lower sensor layout when requested. Maintain value/unit clearance at the agreed
   font size; use wider frames where real values need them, as allowed by the guide.
@@ -213,6 +221,8 @@ and can be asymmetric. Wait for fonts and loading/animations to settle before ca
 Compare against the current saved baseline, including pending user edits. Parse XML and
 inspect changed attributes, bindings and relevant geometry. Check actual values with
 units, nearby captions/equipment, connected endpoints, viewBox fit and margins.
+For crossing changes, check the profile's span/rise, exact line-to-curve joins,
+preserved junctions and nearby valve/instrument clearance and pointer targets.
 
 Use [testing-with-playwright](../testing-with-playwright/SKILL.md) for affected UI behaviour:
 representative state styling, hover/restoration, moved or resized hit targets, popovers

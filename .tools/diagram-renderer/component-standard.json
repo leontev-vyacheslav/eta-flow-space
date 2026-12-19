@@ -9,7 +9,16 @@
   "strokeWidths": [1, 0.5, 0.25],
   "radius": 10,
   "hover": { "strokeWidth": 1, "emergencyStrokeWidth": 0.5 },
-  "pipe": { "strokeWidth": 1, "junctionRadius": 1.5, "junctionSegmentCount": 3, "color": "#000000", "gasColor": "#FF9800", "supplyColor": "#000000", "returnColor": "#000000", "waterColor": "#000000" },
+  "pipe": {
+    "strokeWidth": 1, "junctionRadius": 1.5, "junctionSegmentCount": 3, "color": "#000000", "gasColor": "#FF9800", "supplyColor": "#000000", "returnColor": "#000000", "waterColor": "#000000",
+    "crossingBridge": {
+      "reference": "nurlat-5-boiler-room",
+      "span": 10, "controlOffset": 6, "rise": 3,
+      "horizontalPath": "M-5 0Q0 -6 5 0",
+      "verticalPath": "M0 -5Q6 0 0 5",
+      "fill": "none", "pointerEvents": "none"
+    }
+  },
   "connector": { "width": 10, "height": 10, "stroke": "none", "labelOffsetY": 19, "gasColor": "#FF9800", "supplyColor": "#FF0000", "returnColor": "#0000FF", "waterColor": "#0083CD", "supplyLabel": "Т1", "returnLabel": "Т2", "waterLabel": "В1" },
   "boiler": { "width": 65, "height": 70, "strokeWidth": 1, "activeStrokeWidth": 1, "burnerWidth": 40, "burnerHeight": 30, "burnerRadius": 5, "flameWidth": 18, "flameHeight": 27 },
   "flameGlow": { "reference": "spring2-boiler-room", "filter": "drop-shadow(0 0 4px rgba(255, 100, 0, 0.8))", "opacityMin": 0.6, "opacityMax": 1, "durationSeconds": 3, "easing": "ease-in-out", "iterations": "infinite" },

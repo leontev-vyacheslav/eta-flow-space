@@ -75,6 +75,13 @@ Stroke widths use the nearest of **1 / 0.5 / 0.25**; emergency-tile borders alwa
 **1.5** and pump-frame corners **3**. Existing reference SVGs retain their current
 values until an update is requested.
 
+Unconnected pipe crossings use **Nurlat-5-style curved bridges**, with defaults
+under `pipe.crossingBridge`: **10-unit span**, **6-unit control offset** and
+**3-unit visible rise**. Straight runs remain `<line>` elements; the short curve
+uses `<path>` with no fill or pointer events. Follow the
+[crossing guide](../../.docs/mnemoschema-components.md#pipe-crossings) for both
+orientations, exact endpoint joins and the distinction from connected junctions.
+
 Weather uses the existing Nurlat-5 station artwork with black **0.5-unit** strokes,
 a **27 × 27** transparent hitbox and **8 px** text: temperature above a description
 wrapped to two lines. The profile's `weather` section records header-relative offsets,
