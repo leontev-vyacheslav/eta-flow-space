@@ -255,7 +255,12 @@
 <rect class="valve-actuator" id="boilerValves-0-actuator" x="-4" y="-19" width="8" height="8" fill="#FFFFFF" stroke="#000000" stroke-width="0.5" data-state="states['statum-boiler-room'].boilerValves[0].status" data-colorizer-hint="none" data-state-eval="element.style.stroke = value === 2 ? '#0000FF' : '#000000';"/>
 </g>
 <text x="75" y="338" text-anchor="end" font-size="10px">ЗК1</text>
-<path class="pipe" stroke="#FF9800" d="M52 130V150Q60 155 52 160V235H80"/>
+<g class="pipe" stroke="#FF9800">
+<line x1="52" y1="130" x2="52" y2="150"/>
+<path class="pipe-bridge" d="M0 -5Q6 0 0 5" transform="translate(52 155)" fill="none" pointer-events="none"/>
+<line x1="52" y1="160" x2="52" y2="235"/>
+<line x1="52" y1="235" x2="80" y2="235"/>
+</g>
 <circle cx="52" cy="130" r="1.5" fill="#FF9800" pointer-events="none"/>
 <text x="75" y="178" text-anchor="middle" font-size="10px">K1</text>
 <rect x="67.5" y="185" width="65" height="70" rx="0" class="pump-frame" id="boiler-1-frame" data-state="states['statum-boiler-room'].boilers[0].status;states['statum-boiler-room'].boilers[0].mode;states['statum-boiler-room'].boilers[0].powerBurner" data-colorizer-hint="none" data-state-eval="element.style.stroke = (states['statum-boiler-room'].boilers[0].status === 6 || states['statum-boiler-room'].boilers[0].alarm !== 0) ? 'red' : ([2,3,4].includes(states['statum-boiler-room'].boilers[0].status) ? '#0000FF' : '#000000');" />
@@ -279,7 +284,12 @@
 <rect class="valve-actuator" id="boilerValves-1-actuator" x="-4" y="-19" width="8" height="8" fill="#FFFFFF" stroke="#000000" stroke-width="0.5" data-state="states['statum-boiler-room'].boilerValves[1].status" data-colorizer-hint="none" data-state-eval="element.style.stroke = value === 2 ? '#0000FF' : '#000000';"/>
 </g>
 <text x="245" y="338" text-anchor="end" font-size="10px">ЗК2</text>
-<path class="pipe" stroke="#FF9800" d="M222 130V150Q230 155 222 160V235H250"/>
+<g class="pipe" stroke="#FF9800">
+<line x1="222" y1="130" x2="222" y2="150"/>
+<path class="pipe-bridge" d="M0 -5Q6 0 0 5" transform="translate(222 155)" fill="none" pointer-events="none"/>
+<line x1="222" y1="160" x2="222" y2="235"/>
+<line x1="222" y1="235" x2="250" y2="235"/>
+</g>
 <circle cx="222" cy="130" r="1.5" fill="#FF9800" pointer-events="none"/>
 <text x="245" y="178" text-anchor="middle" font-size="10px">K2</text>
 <rect x="237.5" y="185" width="65" height="70" rx="0" class="pump-frame" id="boiler-2-frame" data-state="states['statum-boiler-room'].boilers[1].status;states['statum-boiler-room'].boilers[1].mode;states['statum-boiler-room'].boilers[1].powerBurner" data-colorizer-hint="none" data-state-eval="element.style.stroke = (states['statum-boiler-room'].boilers[1].status === 6 || states['statum-boiler-room'].boilers[1].alarm !== 0) ? 'red' : ([2,3,4].includes(states['statum-boiler-room'].boilers[1].status) ? '#0000FF' : '#000000');" />
@@ -301,7 +311,12 @@
 <rect class="valve-actuator" id="boilerValves-2-actuator" x="-4" y="-19" width="8" height="8" fill="#FFFFFF" stroke="#000000" stroke-width="0.5" data-state="states['statum-boiler-room'].boilerValves[2].status" data-colorizer-hint="none" data-state-eval="element.style.stroke = value === 2 ? '#0000FF' : '#000000';"/>
 </g>
 <text x="415" y="338" text-anchor="end" font-size="10px">ЗК3</text>
-<path class="pipe" stroke="#FF9800" d="M392 130V150Q400 155 392 160V235H420"/>
+<g class="pipe" stroke="#FF9800">
+<line x1="392" y1="130" x2="392" y2="150"/>
+<path class="pipe-bridge" d="M0 -5Q6 0 0 5" transform="translate(392 155)" fill="none" pointer-events="none"/>
+<line x1="392" y1="160" x2="392" y2="235"/>
+<line x1="392" y1="235" x2="420" y2="235"/>
+</g>
 <text x="415" y="178" text-anchor="middle" font-size="10px">K3</text>
 <rect x="407.5" y="185" width="65" height="70" rx="0" class="pump-frame" id="boiler-3-frame" data-state="states['statum-boiler-room'].boilers[2].status;states['statum-boiler-room'].boilers[2].mode;states['statum-boiler-room'].boilers[2].powerBurner" data-colorizer-hint="none" data-state-eval="element.style.stroke = (states['statum-boiler-room'].boilers[2].status === 6 || states['statum-boiler-room'].boilers[2].alarm !== 0) ? 'red' : ([2,3,4].includes(states['statum-boiler-room'].boilers[2].status) ? '#0000FF' : '#000000');" />
 <text x="440" y="201" text-anchor="middle" font-size="10px" data-state="states['statum-boiler-room'].boilers[2].mode" data-colorizer-hint="none">—</text>
@@ -309,7 +324,17 @@
 <rect x="420" y="220" width="40" height="30" rx="5" class="burner" id="boiler-3-burner" data-state="states['statum-boiler-room'].boilers[2].status;states['statum-boiler-room'].boilers[2].mode;states['statum-boiler-room'].boilers[2].powerBurner" data-colorizer-hint="none" data-state-eval="element.style.fill = '#808080';" />
 <use id="boiler-3-flame" class="boiler-flame-animation" href="#boilerFlame" x="431" y="221" width="18" height="27" data-state="states['statum-boiler-room'].boilers[2].status" data-colorizer-hint="none" data-state-eval="element.style.display = [2,3,4].includes(value) ? 'initial' : 'none';" pointer-events="none"/>
 <use id="boiler-3-emergency" href="#emergencyIcon" transform="translate(475 187)" style="display:none" data-state="states['statum-boiler-room'].boilers[2].status;states['statum-boiler-room'].boilers[2].alarm" data-colorizer-hint="none" data-state-eval="element.style.display = (states['statum-boiler-room'].boilers[2].status === 6 || states['statum-boiler-room'].boilers[2].alarm !== 0) ? 'initial' : 'none';"/>
-<path class="pipe" stroke="#000000" id="supply-outlet" d="M25 455H97.4 M102.6 455H143.4 M148.6 455H189.4 M194.6 455H235.4 M240.6 455H644"/>
+<g class="pipe" stroke="#000000" id="supply-outlet">
+<line x1="25" y1="455" x2="95" y2="455"/>
+<path class="pipe-bridge" d="M-5 0Q0 -6 5 0" transform="translate(100 455)" fill="none" pointer-events="none"/>
+<line x1="105" y1="455" x2="141" y2="455"/>
+<path class="pipe-bridge" d="M-5 0Q0 -6 5 0" transform="translate(146 455)" fill="none" pointer-events="none"/>
+<line x1="151" y1="455" x2="187" y2="455"/>
+<path class="pipe-bridge" d="M-5 0Q0 -6 5 0" transform="translate(192 455)" fill="none" pointer-events="none"/>
+<line x1="197" y1="455" x2="233" y2="455"/>
+<path class="pipe-bridge" d="M-5 0Q0 -6 5 0" transform="translate(238 455)" fill="none" pointer-events="none"/>
+<line x1="243" y1="455" x2="644" y2="455"/>
+</g>
 <path class="pipe" stroke="#000000" id="return-outlet" d="M100 490H644"/>
 <g id="networkPumps-bank" class="pump-bank">
 <path class="pipe" stroke="#000000" d="M100 395V490" />

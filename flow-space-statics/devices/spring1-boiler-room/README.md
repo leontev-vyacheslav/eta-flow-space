@@ -349,3 +349,27 @@ SVG IDs, bindings, expressions, schemas, collectors, positions and fonts remain 
 
 The legacy `makeup-pump-*` SVG IDs and `sourceWaterPumps` state fields are
 preserved. The source-water role is reflected only in the existing drive caption.
+
+## Pipe-crossing bridges — 19 December 2026
+
+Six gas-route crossings now use the shared [Nurlat-5 bridge
+geometry](../../../.docs/mnemoschema-components.md#pipe-crossings): 10-unit span, 6-unit quadratic
+control offset and 3-unit visible rise. Horizontal bridges bulge upward and vertical bridges to the
+right.
+
+| Route / orientation | Native SVG crossing centers |
+|---|---|
+| Burner branches / horizontal | (210.843,190.7), (499.843,190.7) |
+| Central gas riser / vertical | (220,254.8), (220,367.8) |
+| Gas branch drops / vertical | (188.005,228.2), (480.148,228) |
+
+The last two locations were previously unmarked crossings between separate gas and water routes. The
+existing pump/boiler junctions remain connected. Straight portions remain `<line>` elements; the
+short unbound curves do not intercept pointer events. Black hydraulic pipes, orange gas, all
+equipment positions, labels, IDs and state bindings are preserved. The viewBox remains **`-98 8 837
+485`**, with the original CRLF line endings and final-newline convention.
+
+Native geometry and XML checks preserve every original ID, ordered binding, label and
+equipment/junction element outside the planned pipe edits. See the [before/after previews and
+desktop/phone verification](../../../.reports/2026-12-19-boiler-room-crossing-bridges/README.md).
+These changes are local and are not deployed.

@@ -1,5 +1,39 @@
 # Котельная ЖК Весна-2 — mnemoschema
 
+## Crossing bridges — 19 December 2026
+
+Nine unconnected crossings now follow the shared
+[Nurlat-5 bridge standard](../../../.docs/mnemoschema-components.md#pipe-crossings)
+and profile `pipe.crossingBridge`. Four water bridges retain black strokes and
+five gas bridges retain orange strokes. Each has a 10-unit span, 6-unit quadratic
+control offset and 3-unit actual rise, with no fill or pointer events. Straight
+pipe sections remain the original `<line>` elements.
+
+Centers below are native SVG coordinates after ancestor transforms. The three
+slightly sloped network-pump branches determine their bridge centers to 0.001 units.
+
+| Route / orientation | Crossing centers |
+| --- | --- |
+| Water supply, horizontal | (73.099,374.3), (118.699,374.3), (164.399,374.3), (220,374.3) |
+| Gas branches, horizontal | (210.8,190.7), (500.3,190.7) |
+| Gas risers, vertical | (173.5,289.2), (460.4,289), (220,413.5) |
+
+At (220,374.3), both pipes previously had gaps. The gas riser is now continuous,
+and the water line has the bridge. The existing `gas-main-rise-2` / `-3` IDs
+remain; no junction dot is added. Other connected junctions and marker geometry
+are preserved. The change adds nine unbound curves and adjusts 20 endpoint
+coordinates, keeping all 97 original line elements, labels, bindings, expressions,
+styles, equipment positions, canvas dimensions and CRLF line endings.
+
+The [before/after report](../../../.reports/2026-12-19-spring2-crossing-bridges/README.md)
+records native geometry/contact checks and the focused desktop/phone verification.
+All 37 measured original endpoint contacts are preserved. Nearby НС2 hover
+restoration and desktop/phone property popups pass, including the existing
+linked-device heading. No browser errors or unauthorized writes occurred; the
+viewing session is signed out and temporary preview stopped. The SVG manifest
+entry accompanies these local, uncommitted changes; production deployment remains
+separate.
+
 ## Unified ЗК1–ЗК4 — 20 November 2026
 
 The four `boiler-output-valve-*` groups now follow the
@@ -113,7 +147,7 @@ symbol instances retain their original internal artwork.
 All pipe endpoints affected by resizing follow the new body, pump, relay or valve
 ports. Boiler gas inlets retain their original lower-body height, around y = 190.7,
 so gas branches stay clear of the circulation pumps. This is a local routing
-exception to centring an inlet vertically on the boiler. Crossing gaps, junctions,
+exception to centring an inlet vertically on the boiler. Crossing markers, junctions,
 manifolds and flow directions remain part of the existing circuit.
 
 After the later left shifts, the network-pump group and gas meter are 10 units
@@ -121,7 +155,8 @@ right of the initial standardized layout. The heat meter, right-side instrument
 block and makeup assembly are 55 units right: they move **30 units left**, then
 another **15 units left** with the full process (**45 units total** from the
 preceding layout). Shared manifolds and the makeup inlet connect these
-assemblies. Gas branches retain their crossing gaps around the following boiler pumps and water manifolds.
+assemblies. Gas branches retain separate crossings around the following boiler
+pumps and water manifolds, now depicted with the curved bridges described above.
 The header grows by 100 units, its heading moves 50 units and its information icon
 100 units; card labels move 1 unit upward for label/value clearance on phones.
 
@@ -144,8 +179,8 @@ corner segments follow it. ЗК1–ЗК4 captions are upright to the left of the
 the caption end anchor to the actuator. The central gas rise and makeup-water
 riser first move equally ten units right, then follow the 15-unit process shift.
 Their final positions are **x = 220 / 234.8** respectively. The gas
-outlet, makeup inlet, junction dots and supply crossing gap follow these moves;
-their existing vertical crossing gaps and 14.8-unit separation remain unchanged.
+outlet, makeup inlet, junction dots and crossing centers follow these moves;
+the gas/water risers retain their 14.8-unit separation.
 
 The final compaction keeps the other-parameters header, emergency panel and
 **T1/T2/B1 outlet triangles and captions fixed**. The pictured VKT-7/instrument/
@@ -153,7 +188,7 @@ makeup block moves 45 units left in total, while all other process assemblies
 move 15 units left. Pipe endpoints stretch or shorten to preserve connections at
 the differently translated assemblies and fixed outlets. No component is resized;
 the canvas remains 736 × 485. Earlier junction merges, sensor stems, valve-label
-clearances and crossing gaps move coherently with their owning assemblies.
+clearances and crossing locations move coherently with their owning assemblies.
 
 The seven-card header row is right-aligned inside `parameter-cards`, whose
 common translation is **267.9 units right**. Its visible order is **T12 / TE5 /

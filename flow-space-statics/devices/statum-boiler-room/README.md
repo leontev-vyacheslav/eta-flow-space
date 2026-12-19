@@ -102,3 +102,27 @@ SVG IDs, bindings, expressions, schemas, collectors, positions and fonts remain 
 
 Existing numeric/dotted suffixes and physical pump numbers are preserved.
 Earlier protocol/workbook tag descriptions remain source references.
+
+## Pipe-crossing bridges — 19 December 2026
+
+Seven crossings follow the shared [Nurlat-5 bridge
+geometry](../../../.docs/mnemoschema-components.md#pipe-crossings): 10-unit span, 6-unit quadratic
+control offset and 3-unit visible rise.
+
+| Route / orientation | Process-local crossing centers | Canvas centers |
+|---|---|---|
+| Gas branches / vertical | (52,155), (222,155), (392,155) | (182,115), (352,115), (522,115) |
+| Supply outlet / horizontal | (100,455), (146,455), (192,455), (238,455) | (230,415), (276,415), (322,415), (368,415) |
+
+The three orange gas bridges now have the standard **3-unit rise** instead of the former 4-unit
+rise. The four water-pipe gaps gain upward bridges. Only these four crossing-bearing routes become
+groups of straight `<line>` elements and short curve paths; `supply-outlet` retains its ID and
+presentation ownership. Statum still has **three boilers/ЩУК panels and four network pumps**. Its
+own pump alarm indexing, all ordered bindings, equipment positions and junction dots remain
+unchanged. The process translation **(130,−40)**, **805 × 610** canvas and CRLF/final-newline
+conventions are preserved. Curves have no fill, pointer events or new bindings.
+
+Native geometry and XML checks preserve every original ID, ordered binding, label and
+equipment/junction element outside the planned pipe edits. See the [before/after previews and
+desktop/phone verification](../../../.reports/2026-12-19-boiler-room-crossing-bridges/README.md).
+These changes are local and are not deployed.

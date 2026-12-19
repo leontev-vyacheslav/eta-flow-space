@@ -51,3 +51,28 @@ SVG IDs, bindings, expressions, schemas, collectors, positions and fonts remain 
 
 Existing numeric/dotted suffixes and physical pump numbers are preserved.
 Earlier protocol/workbook tag descriptions remain source references.
+
+## Pipe-crossing bridges — 19 December 2026
+
+Nine existing pipe gaps now use the shared [Nurlat-5 bridge
+geometry](../../../.docs/mnemoschema-components.md#pipe-crossings): 10-unit span, 6-unit quadratic
+control offset and 3-unit visible rise. Horizontal bridges bulge upward and vertical bridges to the
+right.
+
+| Route / orientation | Native SVG crossing centers |
+|---|---|
+| Gas burner branches / horizontal | (340.7,190), (652.7,190) |
+| Left gas riser / vertical | (298,300), (298,370), (298,405) |
+| Right gas riser / vertical | (610,300), (610,370), (610,405) |
+| Makeup-water riser / vertical | (625,405) |
+
+Connected tees and the return connection at **(625,370)** are preserved. Straight portions remain
+`<line>` elements, and the short curves have no state bindings or pointer events. Existing black
+hydraulic and orange gas strokes (including this legacy diagram's **#F7931E** gas colour),
+linked-meter ownership and static grey ЗК1–ЗК4 are unchanged. No new controller signals are
+inferred. The viewBox remains **`0 46 902.5 594.6`** and LF line endings are preserved.
+
+Native geometry and XML checks preserve every original ID, ordered binding, label and
+equipment/junction element outside the planned pipe edits. See the [before/after previews and
+desktop/phone verification](../../../.reports/2026-12-19-boiler-room-crossing-bridges/README.md).
+These changes are local and are not deployed.
