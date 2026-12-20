@@ -7,15 +7,28 @@ readers and helpers in this directory are also mounted by instances B and C.
 ## Chatter (ЖК Беседа)
 
 Tab `chatter-boiler-room` (`4b2fb9f98ef84f13`) serves device 37 on database flow 15.
-The timer first runs after 5 seconds and then every 60 seconds. Following ART City,
-`collect-device-state` stores its execution timestamp and the available weather in
-`deviceState:37`. The shared Weather subflow first runs after 30 seconds, then every
-600 seconds using the coordinates of location 17. A successful weather update also
-triggers the collector. The state TTL is 600 seconds and the weather TTL is 1800 seconds.
+A stock `modbus-read` starts after 5 seconds and polls every **30 seconds** on the
+private `chatter-boiler-room-modbus` client. The connection is Modbus TCP at
+`46.191.227.116:502`, unit 1, FC03. Each cycle reads **1–12**, then **13–36**, then
+**37–50**. These blocks correspond to float starting-byte offsets 0–20, 24–68 and
+72–96 in the original response.
 
-The API connection indicator reflects collector availability. PLC polling, equipment
-alarms and the site diagram are pending. The 20 December 2026 production deployment
-was verified through both watcher accounts and the normal PostgreSQL history dispatcher.
+Each `data-convert` checks its complete block before triggering the next getter.
+The downstream getters preserve message properties. `join-data` groups all 25 PNU
+fields by the polling message ID. Incomplete groups expire after 20 seconds and are
+discarded by the collector. A complete cycle stores the PLC state and cached weather
+in `deviceState:37`.
+
+The shared Weather instance runs independently every 600 seconds with its output
+disconnected, following Spring-2. The collector reads available weather after each
+complete PLC cycle. The state TTL is 600 seconds, weather TTL 1800 seconds and
+PostgreSQL history interval 10 minutes.
+
+The 20 December 2026 production deployment and the schema were verified through both
+watcher accounts. The previous timestamp/weather-only history remains valid. Runtime
+hours and minutes are collected as separate channels. The old polling service on
+machine 249 is disabled. See the [site mapping](../flow-space-statics/devices/chatter-boiler-room/README.md)
+for the field/register table. Site diagram and emergency-rule registration remain pending.
 
 ## ART City weather and timestamp collector — 16 December 2026
 

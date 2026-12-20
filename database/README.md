@@ -110,7 +110,10 @@ latitude/longitude **55.85606480, 49.20795523**, rounded from the legacy latitud
 Flow 15 links to Node-RED A tab `4b2fb9f98ef84f13`. The device has list order 12,
 a self-referencing diagram selector, a 10-minute state TTL and a 10-minute history interval.
 The existing `admin-boiler-watcher` and `boiler-watcher` accounts have access.
-The timestamp and weather collector is live. Controller type and emergency rules await PLC integration.
+Node-RED A polls the Siemens controller every 30 seconds and stores its PLC state with
+optional weather. The expanded state schema accepts earlier timestamp/weather-only history.
+The history dispatcher retains the 10-minute registration interval. Controller type metadata
+and emergency-rule registration remain pending.
 
 The original ART City migration registered `art-city-boiler-room` as `Котельная ЖК "ART CITY"`.
 The 18 December display-text migration changes both device/flow names to

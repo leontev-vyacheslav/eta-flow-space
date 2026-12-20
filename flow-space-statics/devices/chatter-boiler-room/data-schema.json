@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "chatter-boiler-room",
-  "description": "Котельная ЖК Беседа, г. Казань. Время работы коллектора и погода при наличии данных.",
-  "$comment": "timestamp is the collector execution time, not a PLC measurement or connection test. isConnected is supplied by the API from collector state availability. No equipment readings or alarm states are collected yet. All editors are read-only.",
+  "description": "Котельная ЖК Беседа, г. Казань. Параметры ПЛК Siemens и погода.",
+  "$comment": "PLC values are stored after a complete FC03 cycle over registers 1–12, 13–36 and 37–50. Temperatures are °C and pressures are bar. Runtime hours and minutes remain separate channels. Historical timestamp/weather-only samples remain valid. All editors are read-only.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -20,17 +20,326 @@
           }
         }
       },
-      "description": "Доступность состояния коллектора; не подтверждает связь с ПЛК."
+      "description": "Наличие актуального состояния ПЛК в кэше; срок хранения состояния — 10 минут."
+    },
+    "tempOutNet": {
+      "type": "number",
+      "nullable": true,
+      "description": "Температура подачи",
+      "unit": "°C",
+      "ui": {
+        "group": 1,
+        "editor": {
+          "editorType": "dxNumberBox",
+          "label": {
+            "text": "Температура подачи"
+          },
+          "editorOptions": {
+            "readOnly": true
+          }
+        },
+        "chart": {}
+      }
+    },
+    "tempInNet": {
+      "type": "number",
+      "nullable": true,
+      "description": "Температура обратки",
+      "unit": "°C",
+      "ui": {
+        "group": 1,
+        "editor": {
+          "editorType": "dxNumberBox",
+          "label": {
+            "text": "Температура обратки"
+          },
+          "editorOptions": {
+            "readOnly": true
+          }
+        },
+        "chart": {}
+      }
+    },
+    "tempOutAir": {
+      "type": "number",
+      "nullable": true,
+      "description": "Температура от датчика ПЛК",
+      "unit": "°C",
+      "ui": {
+        "group": 1,
+        "editor": {
+          "editorType": "dxNumberBox",
+          "label": {
+            "text": "Температура наружного воздуха"
+          },
+          "editorOptions": {
+            "readOnly": true
+          }
+        },
+        "chart": {}
+      }
+    },
+    "pressOutNet": {
+      "type": "number",
+      "nullable": true,
+      "description": "Давление подачи",
+      "unit": "бар",
+      "ui": {
+        "group": 1,
+        "editor": {
+          "editorType": "dxNumberBox",
+          "label": {
+            "text": "Давление подачи"
+          },
+          "editorOptions": {
+            "readOnly": true
+          }
+        },
+        "chart": {}
+      }
+    },
+    "pressInNet": {
+      "type": "number",
+      "nullable": true,
+      "description": "Давление обратки",
+      "unit": "бар",
+      "ui": {
+        "group": 1,
+        "editor": {
+          "editorType": "dxNumberBox",
+          "label": {
+            "text": "Давление обратки"
+          },
+          "editorOptions": {
+            "readOnly": true
+          }
+        },
+        "chart": {}
+      }
+    },
+    "pressOutSrcW": {
+      "type": "number",
+      "nullable": true,
+      "description": "Давление исходной воды",
+      "unit": "бар",
+      "ui": {
+        "group": 1,
+        "editor": {
+          "editorType": "dxNumberBox",
+          "label": {
+            "text": "Давление исходной воды"
+          },
+          "editorOptions": {
+            "readOnly": true
+          }
+        },
+        "chart": {}
+      }
+    },
+    "levelDt1": {
+      "type": "number",
+      "nullable": true,
+      "description": "Уровень подземного резервуара ДТ",
+      "unit": "%",
+      "ui": {
+        "group": 1,
+        "editor": {
+          "editorType": "dxNumberBox",
+          "label": {
+            "text": "Уровень подземного резервуара ДТ"
+          },
+          "editorOptions": {
+            "readOnly": true
+          }
+        },
+        "chart": {}
+      }
+    },
+    "networkPumps": {
+      "type": "array",
+      "description": "Три сетевых насоса",
+      "items": {
+        "$ref": "#/$defs/NetworkPumpModel"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "networkPumpsMode": {
+      "type": "integer",
+      "nullable": true,
+      "enum": [
+        0,
+        1,
+        null
+      ],
+      "enumDescriptions": {
+        "0": "MANUAL - Ручной",
+        "1": "AUTO - Автоматический",
+        "null": "Нет данных"
+      },
+      "description": "Общий режим сетевых насосов",
+      "ui": {
+        "group": 2,
+        "editor": {
+          "editorType": "dxSelectBox",
+          "label": {
+            "text": "Режим сетевых насосов"
+          },
+          "editorOptions": {
+            "readOnly": true,
+            "valueExpr": "id",
+            "displayExpr": "description"
+          }
+        }
+      }
+    },
+    "pumpStopButtonPressedFlag": {
+      "type": "boolean",
+      "nullable": true,
+      "description": "Кнопка останова сетевых насосов нажата",
+      "ui": {
+        "group": 2,
+        "editor": {
+          "editorType": "dxCheckBox",
+          "label": {
+            "text": "Кнопка останова сетевых насосов нажата"
+          },
+          "editorOptions": {
+            "readOnly": true
+          }
+        },
+        "colorizer": {
+          "styleProps": [
+            {
+              "fill": {
+                "red": true,
+                "white": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "methaneAlarmFlag": {
+      "type": "boolean",
+      "nullable": true,
+      "description": "Метан",
+      "ui": {
+        "group": 3,
+        "editor": {
+          "editorType": "dxCheckBox",
+          "label": {
+            "text": "Метан"
+          },
+          "editorOptions": {
+            "readOnly": true
+          }
+        },
+        "colorizer": {
+          "styleProps": [
+            {
+              "fill": {
+                "red": true,
+                "white": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "carbonMonoxideAlarmFlag": {
+      "type": "boolean",
+      "nullable": true,
+      "description": "Угарный газ",
+      "ui": {
+        "group": 3,
+        "editor": {
+          "editorType": "dxCheckBox",
+          "label": {
+            "text": "Угарный газ"
+          },
+          "editorOptions": {
+            "readOnly": true
+          }
+        },
+        "colorizer": {
+          "styleProps": [
+            {
+              "fill": {
+                "red": true,
+                "white": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "fireAlarmFlag": {
+      "type": "boolean",
+      "nullable": true,
+      "description": "Гранит. Пожар",
+      "ui": {
+        "group": 3,
+        "editor": {
+          "editorType": "dxCheckBox",
+          "label": {
+            "text": "Гранит. Пожар"
+          },
+          "editorOptions": {
+            "readOnly": true
+          }
+        },
+        "colorizer": {
+          "styleProps": [
+            {
+              "fill": {
+                "red": true,
+                "white": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "securityAlarmFlag": {
+      "type": "boolean",
+      "nullable": true,
+      "description": "Гранит. Тревога",
+      "ui": {
+        "group": 3,
+        "editor": {
+          "editorType": "dxCheckBox",
+          "label": {
+            "text": "Гранит. Тревога"
+          },
+          "editorOptions": {
+            "readOnly": true
+          }
+        },
+        "colorizer": {
+          "styleProps": [
+            {
+              "fill": {
+                "red": true,
+                "white": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "weather": {
+      "$ref": "#/$defs/WeatherModel"
     },
     "timestamp": {
       "type": "integer",
-      "description": "Время выполнения коллектора, Unix milliseconds; опрос ПЛК пока не подключен.",
+      "description": "Время успешного опроса ПЛК, Unix milliseconds.",
       "ui": {
         "group": 1,
         "editor": {
           "editorType": "dxDateBox",
           "label": {
-            "text": "Время работы коллектора"
+            "text": "Время опроса ПЛК"
           },
           "editorOptions": {
             "readOnly": true,
@@ -38,9 +347,6 @@
           }
         }
       }
-    },
-    "weather": {
-      "$ref": "#/$defs/WeatherModel"
     }
   },
   "required": [
@@ -224,6 +530,110 @@
         "speed",
         "deg"
       ]
+    },
+    "NetworkPumpModel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "runningFlag": {
+          "type": "boolean",
+          "nullable": true,
+          "description": "Сетевой насос работает",
+          "ui": {
+            "group": 2,
+            "editor": {
+              "editorType": "dxCheckBox",
+              "label": {
+                "text": "Сетевой насос работает"
+              },
+              "editorOptions": {
+                "readOnly": true
+              }
+            },
+            "colorizer": {
+              "styleProps": [
+                {
+                  "fill": {
+                    "#00FF00": true,
+                    "#4D4D4D": false
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "alarmFlag": {
+          "type": "boolean",
+          "nullable": true,
+          "description": "Авария сетевого насоса",
+          "ui": {
+            "group": 2,
+            "editor": {
+              "editorType": "dxCheckBox",
+              "label": {
+                "text": "Авария сетевого насоса"
+              },
+              "editorOptions": {
+                "readOnly": true
+              }
+            },
+            "colorizer": {
+              "styleProps": [
+                {
+                  "fill": {
+                    "red": true,
+                    "white": false
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "operatingTimeHours": {
+          "type": "number",
+          "nullable": true,
+          "description": "Отдельный канал часов из регистров ПЛК",
+          "unit": "ч",
+          "ui": {
+            "group": 2,
+            "editor": {
+              "editorType": "dxNumberBox",
+              "label": {
+                "text": "Наработка сетевого насоса (часы)"
+              },
+              "editorOptions": {
+                "readOnly": true
+              }
+            },
+            "chart": {}
+          }
+        },
+        "operatingTimeMinutes": {
+          "type": "number",
+          "nullable": true,
+          "description": "Отдельный канал минут из регистров ПЛК",
+          "unit": "мин",
+          "ui": {
+            "group": 2,
+            "editor": {
+              "editorType": "dxNumberBox",
+              "label": {
+                "text": "Наработка сетевого насоса (минуты)"
+              },
+              "editorOptions": {
+                "readOnly": true
+              }
+            },
+            "chart": {}
+          }
+        }
+      },
+      "required": [
+        "runningFlag",
+        "alarmFlag",
+        "operatingTimeHours",
+        "operatingTimeMinutes"
+      ]
     }
   },
   "ui": {
@@ -231,8 +641,20 @@
       {
         "id": 1,
         "name": "state",
-        "caption": "Состояние коллектора",
+        "caption": "Параметры котельной",
         "order": 100
+      },
+      {
+        "id": 2,
+        "name": "networkPumps",
+        "caption": "Сетевые насосы",
+        "order": 200
+      },
+      {
+        "id": 3,
+        "name": "alarms",
+        "caption": "Сигнализация",
+        "order": 300
       }
     ]
   }

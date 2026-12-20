@@ -4670,7 +4670,7 @@
         "type": "tab",
         "label": "chatter-boiler-room",
         "disabled": false,
-        "info": "Котельная ЖК Беседа, г. Казань (building 661). The collector stores a timestamp every 60 s and on weather updates. The shared Weather subflow uses the registered location every 600 s. PLC polling is pending.",
+        "info": "Котельная ЖК Беседа. Modbus TCP 46.191.227.116:502, unit 1. Every 30 s, FC03 reads registers 1–12, then 13–36, then 37–50. The converters join 25 float32 PNU values by polling-cycle ID. Weather runs independently every 600 s; the collector reads its cache after a complete PLC cycle. Legacy polling on machine 249 is disabled.",
         "env": []
     },
     {
@@ -4762,26 +4762,21 @@
     },
     {
         "id": "c78035419e9b0e08",
-        "type": "inject",
+        "type": "function",
         "z": "4b2fb9f98ef84f13",
-        "name": "collector timer (60 s)",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "60",
-        "crontab": "",
-        "once": true,
-        "onceDelay": "5",
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 170,
-        "y": 140,
+        "name": "trigger",
+        "func": "msg.payload = 1;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 160,
         "wires": [
             [
-                "963b62225ed9bde9"
+                "01ddef2aaf97883a"
             ]
         ]
     },
@@ -4790,15 +4785,15 @@
         "type": "function",
         "z": "4b2fb9f98ef84f13",
         "name": "collect-device-state",
-        "func": "const { getWeatherFromCacheAsync, storeDeviceStateToCacheAsync } = global.get('helpers');\n\nconst DEVICE_CODE = 'chatter-boiler-room';\nconst flowUid = node.path.split('/').find((part) => part.length > 0);\nconst deviceState = {\n    // Collector execution time, Unix milliseconds; no PLC is polled yet.\n    timestamp: Date.now(),\n};\n\ntry {\n    const cachedWeather = await getWeatherFromCacheAsync(global, DEVICE_CODE, flowUid);\n    if (cachedWeather) {\n        const weatherNumber = (value) => typeof value === 'number' && Number.isFinite(value) ? value : null;\n        deviceState.weather = {\n            temp: cachedWeather.main.temp, // External air temperature, °C, from the weather provider.\n            pressure: weatherNumber(cachedWeather.main.pressure), // Atmospheric pressure at sea level, hPa.\n            humidity: weatherNumber(cachedWeather.main.humidity), // Relative humidity, %.\n        };\n        const condition = Array.isArray(cachedWeather.weather) ? cachedWeather.weather[0] : undefined;\n        if (typeof condition?.description === 'string' && condition.description.trim() !== '') {\n            deviceState.weather.description = condition.description; // Localized weather description.\n        }\n        if (typeof condition?.icon === 'string' && condition.icon.trim() !== '') {\n            deviceState.weather.icon = condition.icon; // Provider weather icon code, including day/night suffix.\n        }\n        if (cachedWeather.wind && typeof cachedWeather.wind === 'object' && !Array.isArray(cachedWeather.wind)) {\n            deviceState.weather.wind = {\n                speed: weatherNumber(cachedWeather.wind.speed), // Wind speed, m/s.\n                deg: weatherNumber(cachedWeather.wind.deg), // Direction the wind blows from, degrees.\n            };\n            if (cachedWeather.wind.gust !== undefined) {\n                deviceState.weather.wind.gust = weatherNumber(cachedWeather.wind.gust); // Wind gust speed, m/s.\n            }\n        }\n    }\n} catch (error) {\n    node.warn('Weather cache unavailable; storing collector timestamp without weather');\n}\nawait storeDeviceStateToCacheAsync(global, DEVICE_CODE, deviceState, flowUid);\nmsg.deviceState = deviceState;\n\nreturn msg;\n",
+        "func": "const { getWeatherFromCacheAsync, storeDeviceStateToCacheAsync } = global.get('helpers');\n\nconst DEVICE_CODE = 'chatter-boiler-room';\nconst flowUid = node.path.split('/').find((part) => part.length > 0);\nconst payload = msg.payload;\nif (Object.keys(payload).length !== 25) {\n    node.warn('Incomplete Chatter polling cycle; waiting for the next poll');\n    return null;\n}\nconst flag = (value) => value === 0 || value === 1 ? value === 1 : null;\nconst deviceState = {\n    // Network temperatures, °C; OutNet is supply and InNet is return.\n    tempOutNet: payload.PNU_00003, // Supply temperature.\n    tempInNet: payload.PNU_00005, // Return temperature.\n    tempOutAir: payload.PNU_00007, // Outdoor temperature from the PLC sensor.\n\n    // Pressures are already in bar.\n    pressOutNet: payload.PNU_00049, // Supply pressure.\n    pressInNet: payload.PNU_00001, // Return pressure.\n    pressOutSrcW: payload.PNU_00009, // Source-water pressure.\n    levelDt1: payload.PNU_00011, // Underground diesel tank fill level, %.\n\n    // Runtime channels retain the legacy hours/minutes units separately.\n    networkPumps: [\n        {\n            runningFlag: flag(payload.PNU_00025), // Network pump 1 is running.\n            alarmFlag: flag(payload.PNU_00031), // Network pump 1 alarm is active.\n            operatingTimeHours: payload.PNU_00013, // Runtime hours channel, h.\n            operatingTimeMinutes: payload.PNU_00015, // Runtime minutes channel, min.\n        },\n        {\n            runningFlag: flag(payload.PNU_00027), // Network pump 2 is running.\n            alarmFlag: flag(payload.PNU_00033), // Network pump 2 alarm is active.\n            operatingTimeHours: payload.PNU_00017, // Runtime hours channel, h.\n            operatingTimeMinutes: payload.PNU_00019, // Runtime minutes channel, min.\n        },\n        {\n            runningFlag: flag(payload.PNU_00029), // Network pump 3 is running.\n            alarmFlag: flag(payload.PNU_00035), // Network pump 3 alarm is active.\n            operatingTimeHours: payload.PNU_00021, // Runtime hours channel, h.\n            operatingTimeMinutes: payload.PNU_00023, // Runtime minutes channel, min.\n        },\n    ],\n    networkPumpsMode: payload.PNU_00045 === 0 || payload.PNU_00045 === 1 ? payload.PNU_00045 : null, // Common mode: 0 manual, 1 automatic.\n    pumpStopButtonPressedFlag: flag(payload.PNU_00047), // Pump stop button is pressed.\n\n    // Common alarm contacts: 0 normal, 1 active.\n    methaneAlarmFlag: flag(payload.PNU_00037), // Methane alarm.\n    carbonMonoxideAlarmFlag: flag(payload.PNU_00039), // Carbon monoxide alarm.\n    fireAlarmFlag: flag(payload.PNU_00041), // Granit fire alarm.\n    securityAlarmFlag: flag(payload.PNU_00043), // Granit security alarm.\n    timestamp: Date.now(), // Successful PLC polling time, Unix milliseconds.\n};\n\ntry {\n    const cachedWeather = await getWeatherFromCacheAsync(global, DEVICE_CODE, flowUid);\n    if (cachedWeather) {\n        const weatherNumber = (value) => typeof value === 'number' && Number.isFinite(value) ? value : null;\n        deviceState.weather = {\n            temp: cachedWeather.main.temp, // External air temperature, °C, from the weather provider.\n            pressure: weatherNumber(cachedWeather.main.pressure), // Atmospheric pressure at sea level, hPa.\n            humidity: weatherNumber(cachedWeather.main.humidity), // Relative humidity, %.\n        };\n        const condition = Array.isArray(cachedWeather.weather) ? cachedWeather.weather[0] : undefined;\n        if (typeof condition?.description === 'string' && condition.description.trim() !== '') {\n            deviceState.weather.description = condition.description; // Localized weather description.\n        }\n        if (typeof condition?.icon === 'string' && condition.icon.trim() !== '') {\n            deviceState.weather.icon = condition.icon; // Provider weather icon code, including day/night suffix.\n        }\n        if (cachedWeather.wind && typeof cachedWeather.wind === 'object' && !Array.isArray(cachedWeather.wind)) {\n            deviceState.weather.wind = {\n                speed: weatherNumber(cachedWeather.wind.speed), // Wind speed, m/s.\n                deg: weatherNumber(cachedWeather.wind.deg), // Direction the wind blows from, degrees.\n            };\n            if (cachedWeather.wind.gust !== undefined) {\n                deviceState.weather.wind.gust = weatherNumber(cachedWeather.wind.gust); // Wind gust speed, m/s.\n            }\n        }\n    }\n} catch (error) {\n    node.warn('Weather cache unavailable; storing PLC state without weather');\n}\nawait storeDeviceStateToCacheAsync(global, DEVICE_CODE, deviceState, flowUid);\nmsg.deviceState = deviceState;\n\nreturn msg;\n",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 480,
-        "y": 140,
+        "x": 980,
+        "y": 220,
         "wires": [
             [
                 "54d55f6e5d47cd1e"
@@ -4810,7 +4805,7 @@
         "type": "debug",
         "z": "4b2fb9f98ef84f13",
         "name": "chatter state",
-        "active": false,
+        "active": true,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -4818,8 +4813,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 740,
-        "y": 140,
+        "x": 1230,
+        "y": 220,
         "wires": []
     },
     {
@@ -4840,7 +4835,241 @@
             }
         ],
         "x": 170,
-        "y": 240,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "dc52c00cd42daacf",
+        "type": "modbus-client",
+        "name": "chatter-boiler-room-modbus",
+        "clienttype": "tcp",
+        "bufferCommands": true,
+        "stateLogEnabled": false,
+        "queueLogEnabled": false,
+        "failureLogEnabled": true,
+        "tcpHost": "46.191.227.116",
+        "tcpPort": "502",
+        "tcpType": "DEFAULT",
+        "serialPort": "/dev/ttyUSB",
+        "serialType": "RTU-BUFFERD",
+        "serialBaudrate": 9600,
+        "serialDatabits": 8,
+        "serialStopbits": 1,
+        "serialParity": "none",
+        "serialConnectionDelay": 100,
+        "serialAsciiResponseStartDelimiter": "0x3A",
+        "unit_id": 1,
+        "commandDelay": 1,
+        "clientTimeout": 5000,
+        "reconnectOnTimeout": true,
+        "reconnectTimeout": 4000,
+        "parallelUnitIdsAllowed": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "showLogs": true
+    },
+    {
+        "id": "9c4220554a3cabe5",
+        "type": "modbus-read",
+        "z": "4b2fb9f98ef84f13",
+        "name": "get-temperatures-pressures-level",
+        "topic": "",
+        "showStatusActivities": false,
+        "logIOActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "unitid": "1",
+        "dataType": "HoldingRegister",
+        "adr": "1",
+        "quantity": "12",
+        "rate": "30",
+        "rateUnit": "s",
+        "delayOnStart": true,
+        "enableDeformedMessages": false,
+        "startDelayTime": "5",
+        "server": "dc52c00cd42daacf",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 170,
+        "y": 120,
+        "wires": [
+            [],
+            [
+                "69f8b39115a7ec4b"
+            ]
+        ]
+    },
+    {
+        "id": "69f8b39115a7ec4b",
+        "type": "function",
+        "z": "4b2fb9f98ef84f13",
+        "name": "data-convert",
+        "func": "// FC03 registers 1–12, float32 with the low word first.\nconst buffer = Buffer.from(msg.payload.buffer);\nif (buffer.length !== 24) {\n    throw new Error('Expected all 12 Chatter holding registers for this step');\n}\nbuffer.swap16();\nconst readFloat = (offset) => {\n    const value = buffer.readFloatLE(offset);\n    return Number.isFinite(value) ? Number(value.toPrecision(7)) : null;\n};\n\nmsg.payload = {\n    PNU_00001: readFloat(0), // Return pressure, bar.\n    PNU_00003: readFloat(4), // Supply temperature, °C.\n    PNU_00005: readFloat(8), // Return temperature, °C.\n    PNU_00007: readFloat(12), // PLC outdoor temperature, °C.\n    PNU_00009: readFloat(16), // Source-water pressure, bar.\n    PNU_00011: readFloat(20), // Underground diesel tank level, %.\n};\n// The join groups all 25 PNU fields by this polling cycle.\nmsg.parts = { id: msg._msgid, count: 25 };\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 120,
+        "wires": [
+            [
+                "5e786b9d9435148c",
+                "c78035419e9b0e08"
+            ]
+        ]
+    },
+    {
+        "id": "01ddef2aaf97883a",
+        "type": "modbus-getter",
+        "z": "4b2fb9f98ef84f13",
+        "name": "get-pump-runtimes-statuses",
+        "showStatusActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "logIOActivities": false,
+        "unitid": "1",
+        "dataType": "HoldingRegister",
+        "adr": "13",
+        "quantity": "24",
+        "server": "dc52c00cd42daacf",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": true,
+        "delayOnStart": false,
+        "enableDeformedMessages": false,
+        "startDelayTime": "",
+        "x": 170,
+        "y": 220,
+        "wires": [
+            [],
+            [
+                "974e136d3fce0bfb"
+            ]
+        ]
+    },
+    {
+        "id": "eec40cfbe545f90e",
+        "type": "modbus-getter",
+        "z": "4b2fb9f98ef84f13",
+        "name": "get-common-contacts-supply-pressure",
+        "showStatusActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "logIOActivities": false,
+        "unitid": "1",
+        "dataType": "HoldingRegister",
+        "adr": "37",
+        "quantity": "14",
+        "server": "dc52c00cd42daacf",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": true,
+        "delayOnStart": false,
+        "enableDeformedMessages": false,
+        "startDelayTime": "",
+        "x": 170,
+        "y": 320,
+        "wires": [
+            [],
+            [
+                "da6f08cc7ff7000d"
+            ]
+        ]
+    },
+    {
+        "id": "974e136d3fce0bfb",
+        "type": "function",
+        "z": "4b2fb9f98ef84f13",
+        "name": "data-convert",
+        "func": "// FC03 registers 13–36, float32 with the low word first.\nconst buffer = Buffer.from(msg.payload.buffer);\nif (buffer.length !== 48) {\n    throw new Error('Expected all 24 Chatter holding registers for this step');\n}\nbuffer.swap16();\nconst readFloat = (offset) => {\n    const value = buffer.readFloatLE(offset);\n    return Number.isFinite(value) ? Number(value.toPrecision(7)) : null;\n};\n\nmsg.payload = {\n    PNU_00013: readFloat(0), // Network pump 1 runtime, hours channel.\n    PNU_00015: readFloat(4), // Network pump 1 runtime, minutes channel.\n    PNU_00017: readFloat(8), // Network pump 2 runtime, hours channel.\n    PNU_00019: readFloat(12), // Network pump 2 runtime, minutes channel.\n    PNU_00021: readFloat(16), // Network pump 3 runtime, hours channel.\n    PNU_00023: readFloat(20), // Network pump 3 runtime, minutes channel.\n    PNU_00025: readFloat(24), // Network pump 1 running, 0/1.\n    PNU_00027: readFloat(28), // Network pump 2 running, 0/1.\n    PNU_00029: readFloat(32), // Network pump 3 running, 0/1.\n    PNU_00031: readFloat(36), // Network pump 1 alarm, 0/1.\n    PNU_00033: readFloat(40), // Network pump 2 alarm, 0/1.\n    PNU_00035: readFloat(44), // Network pump 3 alarm, 0/1.\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 220,
+        "wires": [
+            [
+                "5e786b9d9435148c",
+                "bcb88c4118409199"
+            ]
+        ]
+    },
+    {
+        "id": "da6f08cc7ff7000d",
+        "type": "function",
+        "z": "4b2fb9f98ef84f13",
+        "name": "data-convert",
+        "func": "// FC03 registers 37–50, float32 with the low word first.\nconst buffer = Buffer.from(msg.payload.buffer);\nif (buffer.length !== 28) {\n    throw new Error('Expected all 14 Chatter holding registers for this step');\n}\nbuffer.swap16();\nconst readFloat = (offset) => {\n    const value = buffer.readFloatLE(offset);\n    return Number.isFinite(value) ? Number(value.toPrecision(7)) : null;\n};\n\nmsg.payload = {\n    PNU_00037: readFloat(0), // Methane alarm, 0/1.\n    PNU_00039: readFloat(4), // Carbon monoxide alarm, 0/1.\n    PNU_00041: readFloat(8), // Granit fire alarm, 0/1.\n    PNU_00043: readFloat(12), // Granit security alarm, 0/1.\n    PNU_00045: readFloat(16), // Common pump mode, 0 manual / 1 automatic.\n    PNU_00047: readFloat(20), // Pump stop button, 0 released / 1 pressed.\n    PNU_00049: readFloat(24), // Supply pressure, bar; the legacy dump has a stale button label.\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 320,
+        "wires": [
+            [
+                "5e786b9d9435148c"
+            ]
+        ]
+    },
+    {
+        "id": "bcb88c4118409199",
+        "type": "function",
+        "z": "4b2fb9f98ef84f13",
+        "name": "trigger",
+        "func": "msg.payload = 1;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 260,
+        "wires": [
+            [
+                "eec40cfbe545f90e"
+            ]
+        ]
+    },
+    {
+        "id": "5e786b9d9435148c",
+        "type": "join",
+        "z": "4b2fb9f98ef84f13",
+        "name": "join-data",
+        "mode": "custom",
+        "build": "merged",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": true,
+        "accumulate": false,
+        "timeout": "20",
+        "count": "",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 730,
+        "y": 220,
         "wires": [
             [
                 "963b62225ed9bde9"
