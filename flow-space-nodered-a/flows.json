@@ -4666,6 +4666,14 @@
         "env": []
     },
     {
+        "id": "4b2fb9f98ef84f13",
+        "type": "tab",
+        "label": "chatter-boiler-room",
+        "disabled": false,
+        "info": "Котельная ЖК Беседа, г. Казань (building 661). The collector stores a timestamp every 60 s and on weather updates. The shared Weather subflow uses the registered location every 600 s. PLC polling is pending.",
+        "env": []
+    },
+    {
         "id": "842225d28b23a2b2",
         "type": "inject",
         "z": "1a5b55e16eff1d30",
@@ -4749,6 +4757,93 @@
         "wires": [
             [
                 "00862dcc80bef58c"
+            ]
+        ]
+    },
+    {
+        "id": "c78035419e9b0e08",
+        "type": "inject",
+        "z": "4b2fb9f98ef84f13",
+        "name": "collector timer (60 s)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "60",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 170,
+        "y": 140,
+        "wires": [
+            [
+                "963b62225ed9bde9"
+            ]
+        ]
+    },
+    {
+        "id": "963b62225ed9bde9",
+        "type": "function",
+        "z": "4b2fb9f98ef84f13",
+        "name": "collect-device-state",
+        "func": "const { getWeatherFromCacheAsync, storeDeviceStateToCacheAsync } = global.get('helpers');\n\nconst DEVICE_CODE = 'chatter-boiler-room';\nconst flowUid = node.path.split('/').find((part) => part.length > 0);\nconst deviceState = {\n    // Collector execution time, Unix milliseconds; no PLC is polled yet.\n    timestamp: Date.now(),\n};\n\ntry {\n    const cachedWeather = await getWeatherFromCacheAsync(global, DEVICE_CODE, flowUid);\n    if (cachedWeather) {\n        const weatherNumber = (value) => typeof value === 'number' && Number.isFinite(value) ? value : null;\n        deviceState.weather = {\n            temp: cachedWeather.main.temp, // External air temperature, °C, from the weather provider.\n            pressure: weatherNumber(cachedWeather.main.pressure), // Atmospheric pressure at sea level, hPa.\n            humidity: weatherNumber(cachedWeather.main.humidity), // Relative humidity, %.\n        };\n        const condition = Array.isArray(cachedWeather.weather) ? cachedWeather.weather[0] : undefined;\n        if (typeof condition?.description === 'string' && condition.description.trim() !== '') {\n            deviceState.weather.description = condition.description; // Localized weather description.\n        }\n        if (typeof condition?.icon === 'string' && condition.icon.trim() !== '') {\n            deviceState.weather.icon = condition.icon; // Provider weather icon code, including day/night suffix.\n        }\n        if (cachedWeather.wind && typeof cachedWeather.wind === 'object' && !Array.isArray(cachedWeather.wind)) {\n            deviceState.weather.wind = {\n                speed: weatherNumber(cachedWeather.wind.speed), // Wind speed, m/s.\n                deg: weatherNumber(cachedWeather.wind.deg), // Direction the wind blows from, degrees.\n            };\n            if (cachedWeather.wind.gust !== undefined) {\n                deviceState.weather.wind.gust = weatherNumber(cachedWeather.wind.gust); // Wind gust speed, m/s.\n            }\n        }\n    }\n} catch (error) {\n    node.warn('Weather cache unavailable; storing collector timestamp without weather');\n}\nawait storeDeviceStateToCacheAsync(global, DEVICE_CODE, deviceState, flowUid);\nmsg.deviceState = deviceState;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 140,
+        "wires": [
+            [
+                "54d55f6e5d47cd1e"
+            ]
+        ]
+    },
+    {
+        "id": "54d55f6e5d47cd1e",
+        "type": "debug",
+        "z": "4b2fb9f98ef84f13",
+        "name": "chatter state",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "deviceState",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 740,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "73dc0c4d794f71ff",
+        "type": "subflow:00a0617d2752349c",
+        "z": "4b2fb9f98ef84f13",
+        "name": "chatter-weather",
+        "env": [
+            {
+                "name": "INTERVAL",
+                "value": "600",
+                "type": "num"
+            },
+            {
+                "name": "DEVICE_CODE",
+                "value": "chatter-boiler-room",
+                "type": "str"
+            }
+        ],
+        "x": 170,
+        "y": 240,
+        "wires": [
+            [
+                "963b62225ed9bde9"
             ]
         ]
     }

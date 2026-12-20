@@ -100,6 +100,17 @@ stop/start commands, and limitations.
 | `2026-12-16-add-art-city-boiler-room.sql` | yes (applied and verified 2026-12-16; device 36, flow 14, location 16 from old-system building 420, own diagram and both shared watcher links; 23 isolated PostgreSQL checks and both watchers' API list/detail passed) |
 | `2026-12-16-link-art-city-nodered-a-flow.sql` | yes (applied and verified 2026-12-16; flow 14 linked to A tab `1a5b55e16eff1d30`; 11 isolated PostgreSQL checks passed; other registration metadata preserved) |
 | `2026-12-18-art-city-display-text-without-quotes.sql` | yes (applied and verified 2026-12-18; quotation marks removed from device 36 and flow 14 names/descriptions; isolated PostgreSQL checks cover preservation, idempotence and conflict rollback) |
+| `2026-12-20-add-chatter-boiler-room.sql` | yes (applied and verified 2026-12-20, device 37, flow 15, location 17) |
+
+`chatter-boiler-room` is **Котельная ЖК Беседа**. The ETA24 dump dated 2026-12-04
+identifies building **661** on `ул. Мира, Казань, Респ. Татарстан, Россия, 420071`.
+District 57 links to city 1, Казань. Location 17 uses locality `г. Казань` and
+latitude/longitude **55.85606480, 49.20795523**, rounded from the legacy latitude-first point.
+
+Flow 15 links to Node-RED A tab `4b2fb9f98ef84f13`. The device has list order 12,
+a self-referencing diagram selector, a 10-minute state TTL and a 10-minute history interval.
+The existing `admin-boiler-watcher` and `boiler-watcher` accounts have access.
+The timestamp and weather collector is live. Controller type and emergency rules await PLC integration.
 
 The original ART City migration registered `art-city-boiler-room` as `Котельная ЖК "ART CITY"`.
 The 18 December display-text migration changes both device/flow names to

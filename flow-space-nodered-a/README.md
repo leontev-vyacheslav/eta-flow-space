@@ -1,8 +1,21 @@
 # Node-RED instance A
 
 This directory is `/data` for `eta-flow-space-nodered-a` (editor port 1895).
-The exported tabs cover Tsarevo-1/2, Spring-1/2, Statum, Amirkhana-99 and ART City. Shared settings,
+The exported tabs cover Tsarevo-1/2, Spring-1/2, Statum, Amirkhana-99, ART City and Chatter. Shared settings,
 readers and helpers in this directory are also mounted by instances B and C.
+
+## Chatter (ЖК Беседа)
+
+Tab `chatter-boiler-room` (`4b2fb9f98ef84f13`) serves device 37 on database flow 15.
+The timer first runs after 5 seconds and then every 60 seconds. Following ART City,
+`collect-device-state` stores its execution timestamp and the available weather in
+`deviceState:37`. The shared Weather subflow first runs after 30 seconds, then every
+600 seconds using the coordinates of location 17. A successful weather update also
+triggers the collector. The state TTL is 600 seconds and the weather TTL is 1800 seconds.
+
+The API connection indicator reflects collector availability. PLC polling, equipment
+alarms and the site diagram are pending. The 20 December 2026 production deployment
+was verified through both watcher accounts and the normal PostgreSQL history dispatcher.
 
 ## ART City weather and timestamp collector — 16 December 2026
 
