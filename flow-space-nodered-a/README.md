@@ -11,6 +11,7 @@ All 12 weather-enabled controller collectors in A and B use
 `global.get('helpers')`. It reads the existing location cache and uses the pure
 `mapWeatherToState` mapper to return the optional device-state `weather` object.
 The lower-level `getWeatherFromCacheAsync` still returns the complete provider response.
+All three functions are exported by `src/helpers/get-weather-from-cache.js`.
 
 ```js
 const weather = await getWeatherStateFromCacheAsync(global, DEVICE_CODE, flowUid, node);
@@ -160,7 +161,6 @@ From the repository root:
 
 ```bash
 node flow-space-nodered-a/src/helpers/get-weather-from-cache.test.js
-node flow-space-nodered-a/src/helpers/get-weather-state-from-cache.test.js
 node flow-space-nodered-a/src/helpers/store-weather-to-cache.test.js
 python3 flow-space-nodered-a/flows-diff.py HEAD flow-space-nodered-a/flows.json
 python3 flow-space-nodered-a/flows-diff.py HEAD flow-space-nodered-b/flows.json
