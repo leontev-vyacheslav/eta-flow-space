@@ -44,21 +44,26 @@ channel template and live values identify this pair as supply pressure.
 | 19–20 | `networkPumps[1].operatingTimeMinutes` | Наработка сетевого насоса 2 (минуты) | мин |
 | 21–22 | `networkPumps[2].operatingTimeHours` | Наработка сетевого насоса 3 (часы) | ч |
 | 23–24 | `networkPumps[2].operatingTimeMinutes` | Наработка сетевого насоса 3 (минуты) | мин |
-| 25–26 | `networkPumps[0].runningFlag` | Режим работы (сетевой насос №1) |  |
-| 27–28 | `networkPumps[1].runningFlag` | Режим работы (сетевой насос №2) |  |
-| 29–30 | `networkPumps[2].runningFlag` | Режим работы (сетевой насос №3) |  |
-| 31–32 | `networkPumps[0].alarmFlag` | Авария (сетевой насос №1) |  |
-| 33–34 | `networkPumps[1].alarmFlag` | Авария (сетевой насос №2) |  |
-| 35–36 | `networkPumps[2].alarmFlag` | Авария (сетевой насос №3) |  |
-| 37–38 | `methaneAlarmFlag` | Метан |  |
-| 39–40 | `carbonMonoxideAlarmFlag` | Угарный газ |  |
-| 41–42 | `fireAlarmFlag` | Гранит. Пожар |  |
-| 43–44 | `securityAlarmFlag` | Гранит. Тревога |  |
+| 25–26 | `networkPumps[0].isWorking` | Режим работы (сетевой насос №1) |  |
+| 27–28 | `networkPumps[1].isWorking` | Режим работы (сетевой насос №2) |  |
+| 29–30 | `networkPumps[2].isWorking` | Режим работы (сетевой насос №3) |  |
+| 31–32 | `networkPumps[0].isAlarm` | Авария (сетевой насос №1) |  |
+| 33–34 | `networkPumps[1].isAlarm` | Авария (сетевой насос №2) |  |
+| 35–36 | `networkPumps[2].isAlarm` | Авария (сетевой насос №3) |  |
+| 37–38 | `isCH` | Метан |  |
+| 39–40 | `isCO` | Угарный газ |  |
+| 41–42 | `isFireAlarm` | Гранит. Пожар |  |
+| 43–44 | `isSecurityAlarm` | Гранит. Тревога |  |
 | 45–46 | `networkPumpsMode` | Режим насосов |  |
-| 47–48 | `pumpStopButtonPressedFlag` | Кнопка останова насосов |  |
+| 47–48 | `isPumpStopButtonPressed` | Кнопка останова насосов |  |
 | 49–50 | `pressOutNet` | Давление подачи | бар |
 
 Running and alarm contacts use 0/1 encoding. The collector stores them as booleans,
-with true meaning running, alarm active or button pressed. Common pump mode remains
+with true meaning running, alarm active or button pressed. Their `is...` names match
+the existing boiler-room state conventions. Common pump mode remains
 0 for manual and 1 for automatic. PLC outdoor temperature is `tempOutAir`; weather
 provider temperature is `weather.temp`.
+
+The boolean-property rename is prepared locally. Deploy the collector and matching
+schema, then apply `database/migrations/2026-12-21-rename-chatter-state-properties.sql`
+to rename earlier history. The migration preserves values and is safe to repeat.

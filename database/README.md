@@ -101,6 +101,7 @@ stop/start commands, and limitations.
 | `2026-12-16-link-art-city-nodered-a-flow.sql` | yes (applied and verified 2026-12-16; flow 14 linked to A tab `1a5b55e16eff1d30`; 11 isolated PostgreSQL checks passed; other registration metadata preserved) |
 | `2026-12-18-art-city-display-text-without-quotes.sql` | yes (applied and verified 2026-12-18; quotation marks removed from device 36 and flow 14 names/descriptions; isolated PostgreSQL checks cover preservation, idempotence and conflict rollback) |
 | `2026-12-20-add-chatter-boiler-room.sql` | yes (applied and verified 2026-12-20, device 37, flow 15, location 17) |
+| `2026-12-21-rename-chatter-state-properties.sql` | not yet; renames the seven Chatter boolean fields in history; deploy the collector and static schema before applying |
 
 `chatter-boiler-room` is **Котельная ЖК Беседа**. The ETA24 dump dated 2026-12-04
 identifies building **661** on `ул. Мира, Казань, Респ. Татарстан, Россия, 420071`.
@@ -114,6 +115,18 @@ Node-RED A polls the Siemens controller every 30 seconds and stores its PLC stat
 optional weather. The expanded state schema accepts earlier timestamp/weather-only history.
 The history dispatcher retains the 10-minute registration interval. Controller type metadata
 and emergency-rule registration remain pending.
+
+The Chatter state-property migration renames pump contacts to `isWorking`/`isAlarm`
+and common contacts to `isCH`, `isCO`, `isFireAlarm`, `isSecurityAlarm` and
+`isPumpStopButtonPressed`, matching the existing boiler-room naming style.
+It targets history by device code, preserves values, nulls, omitted fields, pump
+order and row timestamps, and changes nothing on a second run. If both names exist,
+the new value takes precedence. Deploy the collector and matching static schema,
+then apply the migration so the old collector cannot add more old-name history.
+This is a data-only change; the reference SQL schema and ORM models are unchanged.
+The migration is prepared locally and has **not been applied** to production.
+Offline verification passed 24 collector/schema cases and 16 PostgreSQL 17 history
+fixtures, including an unchanged second run and rejection of a missing registration.
 
 The original ART City migration registered `art-city-boiler-room` as `Котельная ЖК "ART CITY"`.
 The 18 December display-text migration changes both device/flow names to

@@ -193,7 +193,7 @@
         }
       }
     },
-    "pumpStopButtonPressedFlag": {
+    "isPumpStopButtonPressed": {
       "type": "boolean",
       "nullable": true,
       "description": "Кнопка останова сетевых насосов нажата",
@@ -220,7 +220,7 @@
         }
       }
     },
-    "methaneAlarmFlag": {
+    "isCH": {
       "type": "boolean",
       "nullable": true,
       "description": "Метан",
@@ -247,7 +247,7 @@
         }
       }
     },
-    "carbonMonoxideAlarmFlag": {
+    "isCO": {
       "type": "boolean",
       "nullable": true,
       "description": "Угарный газ",
@@ -274,7 +274,7 @@
         }
       }
     },
-    "fireAlarmFlag": {
+    "isFireAlarm": {
       "type": "boolean",
       "nullable": true,
       "description": "Гранит. Пожар",
@@ -301,7 +301,7 @@
         }
       }
     },
-    "securityAlarmFlag": {
+    "isSecurityAlarm": {
       "type": "boolean",
       "nullable": true,
       "description": "Гранит. Тревога",
@@ -535,7 +535,7 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "runningFlag": {
+        "isWorking": {
           "type": "boolean",
           "nullable": true,
           "description": "Сетевой насос работает",
@@ -562,7 +562,7 @@
             }
           }
         },
-        "alarmFlag": {
+        "isAlarm": {
           "type": "boolean",
           "nullable": true,
           "description": "Авария сетевого насоса",
@@ -629,8 +629,8 @@
         }
       },
       "required": [
-        "runningFlag",
-        "alarmFlag",
+        "isWorking",
+        "isAlarm",
         "operatingTimeHours",
         "operatingTimeMinutes"
       ]
