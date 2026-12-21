@@ -4,6 +4,28 @@ This directory is `/data` for `eta-flow-space-nodered-a` (editor port 1895).
 The exported tabs cover Tsarevo-1/2, Spring-1/2, Statum, Amirkhana-99, ART City and Chatter. Shared settings,
 readers and helpers in this directory are also mounted by instances B and C.
 
+## Shared weather state mapping
+
+All 12 weather-enabled controller collectors in A and B use
+`getWeatherStateFromCacheAsync(global, deviceCode, flowUid, node)` from
+`global.get('helpers')`. It reads the existing location cache and uses the pure
+`mapWeatherToState` mapper to return the optional device-state `weather` object.
+The lower-level `getWeatherFromCacheAsync` still returns the complete provider response.
+
+```js
+const weather = await getWeatherStateFromCacheAsync(global, DEVICE_CODE, flowUid, node);
+if (weather) {
+    deviceState.weather = weather;
+}
+await storeDeviceStateToCacheAsync(global, DEVICE_CODE, deviceState, flowUid);
+```
+
+The mapper preserves valid zeros, nullable optional numbers, first-condition
+description/icon and optional wind/gust. Missing or invalid cache entries return
+`undefined`; cache errors emit a generic warning and still allow state storage.
+Each collector keeps its PLC mappings and independent weather schedule.
+The helper refactor is prepared locally and has not been deployed.
+
 ## Chatter (ЖК Беседа)
 
 Tab `chatter-boiler-room` (`4b2fb9f98ef84f13`) serves device 37 on database flow 15.
@@ -138,16 +160,20 @@ From the repository root:
 
 ```bash
 node flow-space-nodered-a/src/helpers/get-weather-from-cache.test.js
+node flow-space-nodered-a/src/helpers/get-weather-state-from-cache.test.js
 node flow-space-nodered-a/src/helpers/store-weather-to-cache.test.js
 python3 flow-space-nodered-a/flows-diff.py HEAD flow-space-nodered-a/flows.json
+python3 flow-space-nodered-a/flows-diff.py HEAD flow-space-nodered-b/flows.json
 ```
 
 Deploy the affected site schemas/SVGs and static manifest, then synchronize/import the modified A flows
-after preserving newer server/editor changes. A must have `getWeatherFromCacheAsync` and
-`storeWeatherToCacheAsync` loaded in `global.get('helpers')`. If A has not restarted since these
-shared helpers were introduced, restart A once to load them before using the weather nodes.
-Alternatively, synchronizing `flows.json` and restarting A loads both flows and helpers together.
-An A restart briefly interrupts its polling; no restart or deployment is performed by source editing.
+after preserving newer server/editor changes. For the shared weather-state refactor,
+synchronize the helper, its index export and the updated A/B flows together.
+Helpers are required by `settings.js` at startup, so an ordinary editor flow deployment
+does not load a new helper. Each affected instance must load `getWeatherStateFromCacheAsync`
+before its updated collectors run; synchronizing the files and restarting that instance
+loads its flows and helpers together. Restarts briefly interrupt polling; no restart
+or deployment is performed by source editing.
 
 Environment changes require container recreation; an ordinary flow deployment does not reload
 the container environment. Existing credentials need no change. Reload the editor after a disk-based

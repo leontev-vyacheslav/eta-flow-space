@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 const { getWeatherFromCacheAsync } = require('./get-weather-from-cache');
+const { getWeatherStateFromCacheAsync } = require('./get-weather-state-from-cache');
 
 const root = path.resolve(__dirname, '../../..');
 const code = 'nurlat-5-boiler-room';
@@ -45,7 +46,7 @@ function setup(deviceCode = code, tabUid = flowUid) {
     };
     const global = {
         get: (name) => name === 'redisClient' ? redis : name === 'helpers' ? {
-            getWeatherFromCacheAsync,
+            getWeatherStateFromCacheAsync,
             storeDeviceStateToCacheAsync: async (...args) => stored.push(args),
         } : undefined,
     };
@@ -117,6 +118,42 @@ test('collector copies only selected fields before awaited persistence, preservi
     assert.strictEqual(fixture.stored[0][2], out.deviceState);
     assert.deepEqual(fixture.warnings, []);
     validateState(out.deviceState);
+});
+
+test('state helper preserves cache ownership guards and silently omits absent or malformed weather', async () => {
+    const fixture = setup();
+    const node = { warn: (message) => fixture.warnings.push(message) };
+    assert.equal(await getWeatherStateFromCacheAsync(fixture.global, 'unknown', flowUid, node), undefined);
+    assert.equal(await getWeatherStateFromCacheAsync(fixture.global, code, 'another-tab', node), undefined);
+    assert.deepEqual(fixture.reads, []);
+    fixture.entries.delete('weather:location:15');
+    assert.equal(await getWeatherStateFromCacheAsync(fixture.global, code, flowUid, node), undefined);
+    fixture.entries.set('weather:location:15', 'not JSON');
+    assert.equal(await getWeatherStateFromCacheAsync(fixture.global, code, flowUid, node), undefined);
+    assert.deepEqual(fixture.warnings, []);
+});
+
+test('state helper tolerates device-cache errors while the raw cache reader still propagates them', async () => {
+    const fixture = setup();
+    fixture.redis.sMembers = async () => { throw new Error('private connection details'); };
+    const node = { warn: (message) => fixture.warnings.push(message) };
+    await assert.rejects(getWeatherFromCacheAsync(fixture.global, code, flowUid), /private connection details/);
+    assert.equal(await getWeatherStateFromCacheAsync(fixture.global, code, flowUid, node), undefined);
+    assert.deepEqual(fixture.warnings, ['Weather cache unavailable; storing device state without weather']);
+});
+
+test('weather enrichment does not swallow state-storage errors', async () => {
+    const fixture = setup();
+    const global = {
+        get: (name) => name === 'helpers' ? {
+            getWeatherStateFromCacheAsync,
+            storeDeviceStateToCacheAsync: async () => { throw new Error('state write failed'); },
+        } : fixture.global.get(name),
+    };
+    await assert.rejects(collect({ payload }, global, {
+        path: `${flowUid}/${collector.id}`, warn: (message) => fixture.warnings.push(message),
+    }), /state write failed/);
+    assert.deepEqual(fixture.warnings, []);
 });
 
 test('Nurlat-5 copies description and icon from the first weather condition', async () => {
@@ -192,7 +229,7 @@ test('weather Redis read errors do not block PLC state storage', async () => {
     const state = (await run(fixture)).deviceState;
     assert(!Object.hasOwn(state, 'weather'));
     assert.equal(fixture.stored.length, 1);
-    assert.deepEqual(fixture.warnings, ['Weather cache unavailable; storing PLC state without weather']);
+    assert.deepEqual(fixture.warnings, ['Weather cache unavailable; storing device state without weather']);
     validateState(state);
 });
 
@@ -218,7 +255,7 @@ for (const tab of flows.filter((node) => node.type === 'tab' && node.label.endsW
         const instances = flows.filter((node) => node.z === tab.id && node.type === 'subflow:00a0617d2752349c');
         assert.equal(instances.length, 1);
         assert.deepEqual(instances[0].env, [
-            { name: 'INTERVAL', value: '1800', type: 'num' },
+            { name: 'INTERVAL', value: '600', type: 'num' },
             { name: 'DEVICE_CODE', value: tab.label, type: 'str' },
         ]);
         const mapping = flows.find((node) => node.z === tab.id && node.name === 'collect-device-state');
@@ -269,7 +306,7 @@ for (const tab of flows.filter((node) => node.type === 'tab' && node.label.endsW
             assert.equal(call[3], tab.id);
         }
         assert.equal(fixture.reads.length, 3);
-        assert.deepEqual(fixture.warnings, ['Weather cache unavailable; storing PLC state without weather']);
+        assert.deepEqual(fixture.warnings, ['Weather cache unavailable; storing device state without weather']);
     });
 }
 
@@ -282,7 +319,7 @@ for (const siteCode of ['spring1-boiler-room', 'spring2-boiler-room']) {
         const instances = instanceA.filter((node) => node.z === tab.id && node.type === 'subflow:00a0617d2752349c');
         assert.equal(instances.length, 1);
         assert.deepEqual(instances[0].env, [
-            { name: 'INTERVAL', value: '1800', type: 'num' },
+            { name: 'INTERVAL', value: '600', type: 'num' },
             { name: 'DEVICE_CODE', value: siteCode, type: 'str' },
         ]);
         for (const node of flows.filter((node) => node.id === '00a0617d2752349c' || node.z === '00a0617d2752349c')) {
@@ -324,9 +361,9 @@ for (const siteCode of ['spring1-boiler-room', 'spring2-boiler-room']) {
             assert.equal(call[1], siteCode);
             assert.equal(call[3], tab.id);
         }
-        assert.deepEqual(fixture.warnings, ['Weather cache unavailable; storing PLC state without weather']);
+        assert.deepEqual(fixture.warnings, ['Weather cache unavailable; storing device state without weather']);
         for (const meter of instanceA.filter((node) => node.z === tab.id && node.name === 'collect-device-state' && node.id !== mapping.id)) {
-            assert(!meter.func.includes('getWeatherFromCacheAsync'));
+            assert(!meter.func.includes('getWeatherStateFromCacheAsync'));
         }
     });
 }
