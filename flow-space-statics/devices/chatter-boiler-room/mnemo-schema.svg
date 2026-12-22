@@ -174,55 +174,55 @@
   <g id="pipework">
     <g id="gas-inlet" class="pipe gas-pipe">
       <line x1="30" y1="483" x2="94.5" y2="483"/>
-      <line x1="94.5" y1="177.1" x2="94.5" y2="483"/>
+      <line x1="94.5" y1="152.5" x2="94.5" y2="483"/>
     </g>
     <g id="gas-boiler-1" class="pipe gas-pipe">
-      <line x1="94.5" y1="177.1" x2="172.5" y2="177.1"/>
+      <line x1="94.5" y1="152.5" x2="160" y2="152.5"/>
     </g>
     <g id="gas-boiler-2" class="pipe gas-pipe">
-      <line x1="94.5" y1="282.1" x2="105" y2="282.1"/>
-      <path class="pipe-bridge" d="M105 282.1Q110 276.1 115 282.1" fill="none" pointer-events="none"/>
-      <line x1="115" y1="282.1" x2="172.5" y2="282.1"/>
+      <line x1="94.5" y1="242.5" x2="105" y2="242.5"/>
+      <path class="pipe-bridge" d="M105 242.5Q110 236.5 115 242.5" fill="none" pointer-events="none"/>
+      <line x1="115" y1="242.5" x2="160" y2="242.5"/>
     </g>
     <g id="gas-boiler-3" class="pipe gas-pipe">
-      <line x1="94.5" y1="387.1" x2="105" y2="387.1"/>
-      <path class="pipe-bridge" d="M105 387.1Q110 381.1 115 387.1" fill="none" pointer-events="none"/>
-      <line x1="115" y1="387.1" x2="172.5" y2="387.1"/>
+      <line x1="94.5" y1="332.5" x2="105" y2="332.5"/>
+      <path class="pipe-bridge" d="M105 332.5Q110 326.5 115 332.5" fill="none" pointer-events="none"/>
+      <line x1="115" y1="332.5" x2="160" y2="332.5"/>
     </g>
     <g id="boiler-supply-header" class="pipe">
-      <line x1="365" y1="145" x2="365" y2="355"/>
+      <line x1="365" y1="145" x2="365" y2="325"/>
       <line x1="225" y1="145" x2="417" y2="145"/>
       <line x1="433" y1="145" x2="475" y2="145"/>
-      <line x1="225" y1="250" x2="365" y2="250"/>
-      <line x1="225" y1="355" x2="365" y2="355"/>
+      <line x1="225" y1="235" x2="365" y2="235"/>
+      <line x1="225" y1="325" x2="365" y2="325"/>
     </g>
     <g id="boiler-1-return" class="pipe">
-      <line x1="225" y1="180" x2="360" y2="180"/>
-      <path class="pipe-bridge" d="M360 180Q365 174 370 180" fill="none" pointer-events="none"/>
-      <line x1="370" y1="180" x2="395" y2="180"/>
+      <line x1="225" y1="190" x2="360" y2="190"/>
+      <path class="pipe-bridge" d="M360 190Q365 184 370 190" fill="none" pointer-events="none"/>
+      <line x1="370" y1="190" x2="395" y2="190"/>
     </g>
     <g id="boiler-1-circulation" class="pipe">
-      <line x1="295" y1="145" x2="295" y2="180"/>
+      <line x1="295" y1="145" x2="295" y2="190"/>
     </g>
     <g id="boiler-2-return" class="pipe">
-      <line x1="225" y1="285" x2="360" y2="285"/>
-      <path class="pipe-bridge" d="M360 285Q365 279 370 285" fill="none" pointer-events="none"/>
-      <line x1="370" y1="285" x2="395" y2="285"/>
+      <line x1="225" y1="280" x2="360" y2="280"/>
+      <path class="pipe-bridge" d="M360 280Q365 274 370 280" fill="none" pointer-events="none"/>
+      <line x1="370" y1="280" x2="395" y2="280"/>
     </g>
     <g id="boiler-2-circulation" class="pipe">
-      <line x1="295" y1="250" x2="295" y2="285"/>
+      <line x1="295" y1="235" x2="295" y2="280"/>
     </g>
     <g id="boiler-3-return" class="pipe">
-      <line x1="225" y1="390" x2="395" y2="390"/>
+      <line x1="225" y1="370" x2="395" y2="370"/>
     </g>
     <g id="boiler-3-circulation" class="pipe">
-      <line x1="295" y1="355" x2="295" y2="390"/>
+      <line x1="295" y1="325" x2="295" y2="370"/>
     </g>
     <g id="boiler-return-header" class="pipe">
-      <line x1="395" y1="180" x2="395" y2="435"/>
+      <line x1="395" y1="190" x2="395" y2="435"/>
       <line x1="395" y1="435" x2="590" y2="435"/>
-      <line x1="590" y1="315" x2="590" y2="435"/>
-      <line x1="590" y1="315" x2="925" y2="315"/>
+      <line x1="590" y1="195" x2="590" y2="435"/>
+      <line x1="590" y1="195" x2="925" y2="195"/>
     </g>
     <g id="mixing-valve-return" class="pipe">
       <line x1="425" y1="154" x2="425" y2="435"/>
@@ -235,7 +235,7 @@
       <line x1="475" y1="235" x2="555" y2="235"/>
     </g>
     <g id="diesel-header" class="pipe">
-      <line x1="110" y1="210" x2="110" y2="515"/>
+      <line x1="110" y1="182.5" x2="110" y2="515"/>
       <line x1="832" y1="455" x2="860" y2="455"/>
       <line x1="860" y1="455" x2="860" y2="515"/>
     </g>
@@ -245,16 +245,13 @@
       <line x1="530" y1="515" x2="860" y2="515"/>
     </g>
     <g id="diesel-boiler-1" class="pipe">
-      <line x1="110" y1="210" x2="192.5" y2="210"/>
-      <line x1="192.5" y1="210" x2="192.5" y2="195"/>
+      <line x1="110" y1="182.5" x2="160" y2="182.5"/>
     </g>
     <g id="diesel-boiler-2" class="pipe">
-      <line x1="110" y1="315" x2="192.5" y2="315"/>
-      <line x1="192.5" y1="315" x2="192.5" y2="300"/>
+      <line x1="110" y1="272.5" x2="160" y2="272.5"/>
     </g>
     <g id="diesel-boiler-3" class="pipe">
-      <line x1="110" y1="420" x2="192.5" y2="420"/>
-      <line x1="192.5" y1="420" x2="192.5" y2="405"/>
+      <line x1="110" y1="362.5" x2="160" y2="362.5"/>
     </g>
     <g id="source-water-inlet" class="pipe">
       <line x1="30" y1="570" x2="150" y2="570"/>
@@ -272,29 +269,29 @@
       <line x1="525" y1="435" x2="525" y2="605"/>
     </g>
     <circle class="junction" cx="295" cy="145" r="1.5"/>
-    <circle class="junction" cx="295" cy="180" r="1.5"/>
-    <circle class="junction" cx="295" cy="250" r="1.5"/>
-    <circle class="junction" cx="295" cy="285" r="1.5"/>
-    <circle class="junction" cx="295" cy="355" r="1.5"/>
-    <circle class="junction" cx="295" cy="390" r="1.5"/>
+    <circle class="junction" cx="295" cy="190" r="1.5"/>
+    <circle class="junction" cx="295" cy="235" r="1.5"/>
+    <circle class="junction" cx="295" cy="280" r="1.5"/>
+    <circle class="junction" cx="295" cy="325" r="1.5"/>
+    <circle class="junction" cx="295" cy="370" r="1.5"/>
     <circle class="junction" cx="365" cy="145" r="1.5"/>
-    <circle class="junction" cx="365" cy="250" r="1.5"/>
-    <circle class="junction" cx="395" cy="285" r="1.5"/>
-    <circle class="junction" cx="395" cy="390" r="1.5"/>
+    <circle class="junction" cx="365" cy="235" r="1.5"/>
+    <circle class="junction" cx="395" cy="280" r="1.5"/>
+    <circle class="junction" cx="395" cy="370" r="1.5"/>
     <circle class="junction" cx="425" cy="435" r="1.5"/>
     <circle class="junction" cx="525" cy="435" r="1.5"/>
     <circle class="junction" cx="475" cy="145" r="1.5"/>
     <circle class="junction" cx="475" cy="190" r="1.5"/>
     <circle class="junction" cx="555" cy="145" r="1.5"/>
     <circle class="junction" cx="555" cy="190" r="1.5"/>
-    <circle class="junction" cx="110" cy="315" r="1.5"/>
-    <circle class="junction" cx="110" cy="420" r="1.5"/>
+    <circle class="junction" cx="110" cy="272.5" r="1.5"/>
+    <circle class="junction" cx="110" cy="362.5" r="1.5"/>
     <circle class="junction" cx="150" cy="570" r="1.5"/>
     <circle class="junction" cx="230" cy="570" r="1.5"/>
     <circle class="junction" cx="445" cy="570" r="1.5"/>
     <circle class="junction" cx="525" cy="570" r="1.5"/>
-    <circle class="gas-junction" cx="94.5" cy="387.1" r="1.5"/>
-    <circle class="gas-junction" cx="94.5" cy="282.1" r="1.5"/>
+    <circle class="gas-junction" cx="94.5" cy="332.5" r="1.5"/>
+    <circle class="gas-junction" cx="94.5" cy="242.5" r="1.5"/>
   </g>
   <g id="gas-connector" transform="translate(20 483)">
     <path d="M0 -5L10 0L0 5Z" fill="#FF9800"/>
@@ -306,7 +303,7 @@
     <text x="5" y="19" text-anchor="middle">Т1
     </text>
   </g>
-  <g id="return-connector" transform="translate(925 315)">
+  <g id="return-connector" transform="translate(925 195)">
     <path d="M10 -5L0 0L10 5Z" fill="#0000FF"/>
     <text x="5" y="19" text-anchor="middle">Т2
     </text>
@@ -317,49 +314,49 @@
     </text>
   </g>
   <g id="boiler-1" aria-label="Котёл K1 BOSCH">
-    <text id="boiler-1-label" x="160" y="121" text-anchor="start">K1
+    <text id="boiler-1-label" x="160" y="128.5" text-anchor="start">K1
     </text>
-    <rect id="boiler-1-frame" class="boiler-frame" x="160" y="125" width="65" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
-    <text x="192.5" y="143.85" text-anchor="middle">BOSCH
+    <rect id="boiler-1-frame" class="boiler-frame" x="160" y="132.5" width="65" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+    <text x="192.5" y="151.35" text-anchor="middle">BOSCH
     </text>
-    <rect id="boiler-1-burner" class="burner" x="172.5" y="162.1" width="40" height="30" rx="5" fill="#808080" stroke="#000000" stroke-width="1"/>
+    <rect id="boiler-1-burner" class="burner" x="172.5" y="169.6" width="40" height="30" rx="5" fill="#808080" stroke="#000000" stroke-width="1"/>
   </g>
   <g id="boiler-2" aria-label="Котёл K2 BOSCH">
-    <text id="boiler-2-label" x="160" y="226" text-anchor="start">K2
+    <text id="boiler-2-label" x="160" y="218.5" text-anchor="start">K2
     </text>
-    <rect id="boiler-2-frame" class="boiler-frame" x="160" y="230" width="65" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
-    <text x="192.5" y="248.85" text-anchor="middle">BOSCH
+    <rect id="boiler-2-frame" class="boiler-frame" x="160" y="222.5" width="65" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+    <text x="192.5" y="241.35" text-anchor="middle">BOSCH
     </text>
-    <rect id="boiler-2-burner" class="burner" x="172.5" y="267.1" width="40" height="30" rx="5" fill="#808080" stroke="#000000" stroke-width="1"/>
+    <rect id="boiler-2-burner" class="burner" x="172.5" y="259.6" width="40" height="30" rx="5" fill="#808080" stroke="#000000" stroke-width="1"/>
   </g>
   <g id="boiler-3" aria-label="Котёл K3 BOSCH">
-    <text id="boiler-3-label" x="160" y="331" text-anchor="start">K3
+    <text id="boiler-3-label" x="160" y="308.5" text-anchor="start">K3
     </text>
-    <rect id="boiler-3-frame" class="boiler-frame" x="160" y="335" width="65" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
-    <text x="192.5" y="353.85" text-anchor="middle">BOSCH
+    <rect id="boiler-3-frame" class="boiler-frame" x="160" y="312.5" width="65" height="70" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+    <text x="192.5" y="331.35" text-anchor="middle">BOSCH
     </text>
-    <rect id="boiler-3-burner" class="burner" x="172.5" y="372.1" width="40" height="30" rx="5" fill="#808080" stroke="#000000" stroke-width="1"/>
+    <rect id="boiler-3-burner" class="burner" x="172.5" y="349.6" width="40" height="30" rx="5" fill="#808080" stroke="#000000" stroke-width="1"/>
   </g>
   <g id="boiler-pump-1" class="pump" aria-label="НК1">
     <text x="295" y="134.5" text-anchor="middle">НК1
     </text>
-    <rect id="boiler-pump-1-frame" x="281.5" y="149.0" width="27" height="27" rx="3" class="pump-frame"/>
-    <circle id="boiler-pump-1-state" cx="295" cy="162.5" r="10" class="pump-state"/>
-    <use href="#chatter-pump-rotor" transform="translate(295 162.5) rotate(90)" pointer-events="none"/>
+    <rect id="boiler-pump-1-frame" x="281.5" y="154" width="27" height="27" rx="3" class="pump-frame"/>
+    <circle id="boiler-pump-1-state" cx="295" cy="167.5" r="10" class="pump-state"/>
+    <use href="#chatter-pump-rotor" transform="translate(295 167.5) rotate(90)" pointer-events="none"/>
   </g>
   <g id="boiler-pump-2" class="pump" aria-label="НК2">
-    <text x="295" y="239.5" text-anchor="middle">НК2
+    <text x="295" y="224.5" text-anchor="middle">НК2
     </text>
-    <rect id="boiler-pump-2-frame" x="281.5" y="254.0" width="27" height="27" rx="3" class="pump-frame"/>
-    <circle id="boiler-pump-2-state" cx="295" cy="267.5" r="10" class="pump-state"/>
-    <use href="#chatter-pump-rotor" transform="translate(295 267.5) rotate(90)" pointer-events="none"/>
+    <rect id="boiler-pump-2-frame" x="281.5" y="244" width="27" height="27" rx="3" class="pump-frame"/>
+    <circle id="boiler-pump-2-state" cx="295" cy="257.5" r="10" class="pump-state"/>
+    <use href="#chatter-pump-rotor" transform="translate(295 257.5) rotate(90)" pointer-events="none"/>
   </g>
   <g id="boiler-pump-3" class="pump" aria-label="НК3">
-    <text x="295" y="344.5" text-anchor="middle">НК3
+    <text x="295" y="314.5" text-anchor="middle">НК3
     </text>
-    <rect id="boiler-pump-3-frame" x="281.5" y="359.0" width="27" height="27" rx="3" class="pump-frame"/>
-    <circle id="boiler-pump-3-state" cx="295" cy="372.5" r="10" class="pump-state"/>
-    <use href="#chatter-pump-rotor" transform="translate(295 372.5) rotate(90)" pointer-events="none"/>
+    <rect id="boiler-pump-3-frame" x="281.5" y="334" width="27" height="27" rx="3" class="pump-frame"/>
+    <circle id="boiler-pump-3-state" cx="295" cy="347.5" r="10" class="pump-state"/>
+    <use href="#chatter-pump-rotor" transform="translate(295 347.5) rotate(90)" pointer-events="none"/>
   </g>
   <g id="network-pump-1" class="pump" aria-label="НС1" data-state="states['chatter-boiler-room'].networkPumps[0].isWorking;states['chatter-boiler-room'].networkPumps[0].isAlarm;states['chatter-boiler-room'].networkPumps[0].operatingTimeHours;states['chatter-boiler-room'].networkPumps[0].operatingTimeMinutes" data-colorizer-hint="none">
     <text x="515" y="125" text-anchor="middle">НС1
@@ -428,17 +425,13 @@
     <text x="425" y="123" text-anchor="middle">РК1
     </text>
   </g>
-  <g id="heat-meter-section">
-    <rect x="570" y="100" width="185" height="250" rx="10" fill="none" stroke="#666666" stroke-width="0.5" stroke-dasharray="5 5" pointer-events="none"/>
-    <text x="662.5" y="339" text-anchor="middle">Теплосчётчик
-      Взлёт-42
-    </text>
+  <g id="heat-meter-section" aria-label="Теплосчётчик Взлёт-42">
+    <rect id="heat-meter-panel" class="device-panel" x="570" y="86" width="185" height="134" rx="10" ry="10" fill="none" stroke="#666666" stroke-width="0.5" pointer-events="none"/>
+    <use id="heat-meter-info" href="#chatter-info-icon" x="736.8" y="91" width="13.2" height="13.2" fill="#0072C6" pointer-events="none" aria-label="Информация о теплосчётчике Взлёт-42: устройство ещё не подключено"/>
+    <text id="heat-meter-caption" x="662.5" y="215" text-anchor="middle">Теплосчётчик Взлёт-42</text>
   </g>
   <g id="controller-section">
-    <rect x="765" y="100" width="150" height="250" rx="10" fill="none" stroke="#666666" stroke-width="0.5" stroke-dasharray="5 5" pointer-events="none"/>
-    <text x="840.0" y="339" text-anchor="middle">Контроллер
-      Siemens
-    </text>
+    <text id="controller-caption" x="840" y="215" text-anchor="middle">Контроллер Siemens</text>
   </g>
   <g id="heat-meter-supply-flow" class="instrument" aria-label="Расход подачи: теплосчётчик не подключён">
     <g class="instrument-stem">
@@ -484,44 +477,44 @@
   </g>
   <g id="heat-meter-return-flow" class="instrument" aria-label="Расход обратки: теплосчётчик не подключён">
     <g class="instrument-stem">
-      <line x1="602.5" y1="292" x2="602.5" y2="315"/>
+      <line x1="602.5" y1="172" x2="602.5" y2="195"/>
     </g>
-    <rect id="heat-meter-return-flow-frame" x="575" y="280" width="55" height="12" class="instrument-frame" data-colorizer-hint="none"/>
-    <text id="heat-meter-return-flow-value" x="602.5" y="289" text-anchor="middle" font-size="9px">— т/ч
+    <rect id="heat-meter-return-flow-frame" x="575" y="160" width="55" height="12" class="instrument-frame" data-colorizer-hint="none"/>
+    <text id="heat-meter-return-flow-value" x="602.5" y="169" text-anchor="middle" font-size="9px">— т/ч
     </text>
   </g>
   <g id="heat-meter-return-pressure" class="instrument">
     <g class="instrument-stem">
-      <line x1="662.5" y1="292" x2="662.5" y2="315"/>
+      <line x1="662.5" y1="172" x2="662.5" y2="195"/>
     </g>
-    <rect id="heat-meter-return-pressure-frame" x="635" y="280" width="55" height="12" class="instrument-frame" data-colorizer-hint="none"/>
-    <text id="heat-meter-return-pressure-value" x="662.5" y="289" text-anchor="middle" font-size="9px">—
+    <rect id="heat-meter-return-pressure-frame" x="635" y="160" width="55" height="12" class="instrument-frame" data-colorizer-hint="none"/>
+    <text id="heat-meter-return-pressure-value" x="662.5" y="169" text-anchor="middle" font-size="9px">—
       кгс/см²
     </text>
   </g>
   <g id="heat-meter-return-temperature" class="instrument">
     <g class="instrument-stem">
-      <line x1="722.5" y1="292" x2="722.5" y2="315"/>
+      <line x1="722.5" y1="172" x2="722.5" y2="195"/>
     </g>
-    <rect id="heat-meter-return-temperature-frame" x="695" y="280" width="55" height="12" class="instrument-frame" data-colorizer-hint="none"/>
-    <text id="heat-meter-return-temperature-value" x="722.5" y="289" text-anchor="middle" font-size="9px">—
+    <rect id="heat-meter-return-temperature-frame" x="695" y="160" width="55" height="12" class="instrument-frame" data-colorizer-hint="none"/>
+    <text id="heat-meter-return-temperature-value" x="722.5" y="169" text-anchor="middle" font-size="9px">—
       °C
     </text>
   </g>
   <g id="controller-return-pressure" class="instrument">
     <g class="instrument-stem">
-      <line x1="802.5" y1="292" x2="802.5" y2="315"/>
+      <line x1="802.5" y1="172" x2="802.5" y2="195"/>
     </g>
-    <rect id="controller-return-pressure-frame" x="775.0" y="280" width="55" height="12" class="instrument-frame" data-state="states['chatter-boiler-room'].pressInNet" data-colorizer-hint="none"/>
-    <text id="controller-return-pressure-value" x="802.5" y="289" text-anchor="middle" font-size="9px" data-state="states['chatter-boiler-room'].pressInNet">—
+    <rect id="controller-return-pressure-frame" x="775.0" y="160" width="55" height="12" class="instrument-frame" data-state="states['chatter-boiler-room'].pressInNet" data-colorizer-hint="none"/>
+    <text id="controller-return-pressure-value" x="802.5" y="169" text-anchor="middle" font-size="9px" data-state="states['chatter-boiler-room'].pressInNet">—
     </text>
   </g>
   <g id="controller-return-temperature" class="instrument">
     <g class="instrument-stem">
-      <line x1="862.5" y1="292" x2="862.5" y2="315"/>
+      <line x1="862.5" y1="172" x2="862.5" y2="195"/>
     </g>
-    <rect id="controller-return-temperature-frame" x="835.0" y="280" width="55" height="12" class="instrument-frame" data-state="states['chatter-boiler-room'].tempInNet" data-colorizer-hint="none"/>
-    <text id="controller-return-temperature-value" x="862.5" y="289" text-anchor="middle" font-size="9px" data-state="states['chatter-boiler-room'].tempInNet">—
+    <rect id="controller-return-temperature-frame" x="835.0" y="160" width="55" height="12" class="instrument-frame" data-state="states['chatter-boiler-room'].tempInNet" data-colorizer-hint="none"/>
+    <text id="controller-return-temperature-value" x="862.5" y="169" text-anchor="middle" font-size="9px" data-state="states['chatter-boiler-room'].tempInNet">—
     </text>
   </g>
   <g id="source-water-pressure" class="instrument">

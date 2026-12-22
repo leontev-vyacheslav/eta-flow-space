@@ -26,6 +26,38 @@
   "instrument": { "width": 55, "height": 12, "strokeWidth": 0.25, "warningStrokeWidth": 0.5, "alarmStrokeWidth": 1 },
   "emergencyTile": { "width": 43, "height": 43, "radius": 10, "strokeWidth": 0.5, "iconWidth": 24, "iconHeight": 25, "labelSize": 7 },
   "panel": { "radius": 10, "strokeWidth": 0.5, "headerHeight": 70, "headerReference": "spring2-boiler-room", "readingCardHeight": 30, "cardGap": 8, "cardRightInset": 10, "cardAlignment": "right", "outdoorTemperaturePlacement": "header-card" },
+  "devicePanel": {
+    "reference": "spring2-boiler-room",
+    "rectangleElement": "rect",
+    "radius": 10,
+    "fill": "none",
+    "stroke": "#666666",
+    "strokeWidth": 0.5,
+    "strokeDasharray": "none",
+    "size": "content",
+    "deviceCodeAttribute": "data-device",
+    "controllerMeasurementsFramed": false,
+    "caption": {
+      "placement": "inside-bottom",
+      "fontSize": 10,
+      "textAnchor": "middle",
+      "bottomInset": 5
+    },
+    "infoIcon": {
+      "width": 13.2,
+      "height": 13.2,
+      "topInset": 5,
+      "rightInset": 5,
+      "connectedFill": "#0072C6",
+      "disconnectedFill": "#F44336",
+      "fill": "#0072C6",
+      "opacity": 1,
+      "firstProperties": [
+        "isConnected",
+        "timestamp"
+      ]
+    }
+  },
   "weather": {
     "requiredForBoilerRooms": true,
     "reference": "nurlat-5-boiler-room",

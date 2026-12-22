@@ -98,14 +98,15 @@ channels for them. The Vzljot-42 measurement section retains the old picture's
 flow/pressure/temperature order, with blank readings and no invented device
 bindings. Both rows use three 55 × 12 instrument frames, 5-unit gaps, centred
 readings and vertical stems to their respective pipes. Flow units remain `т/ч`.
-The section is widened 10 units to fit these frames. Its integration requires the
+Its 185-unit frame fits these instruments. Integration requires the
 actual heat-meter registration and channels.
 No boiler flames or equipment controls are inferred from the common PLC readings.
 
 The boilers use Spring-2's body/burner geometry: the K1–K3 labels sit 4 units above
 and left-aligned to the 65 × 70 frames. Grey 40 × 30 burners have 1-unit black
-outlines and offsets `(12.5, 37.1)` from their boiler frames; gas branches meet the
-burner centreline. BOSCH remains an internal manufacturer label. The three symbols
+outlines and offsets `(12.5, 37.1)` from their boiler frames. Gas and diesel branches
+enter the left frame edge, respectively 20 units below the top and 20 units above
+the bottom. BOSCH remains an internal manufacturer label. The three symbols
 previously drawn as fuel pumps are removed: these pumps do not exist on this site.
 Their fuel branch pipes remain connected without pump symbols.
 
@@ -125,21 +126,27 @@ Native layout coordinates (SVG user units):
 | Assembly | Position / size |
 |---|---|
 | Canvas | `0 0 940 645`; header `(10, 8)`, `920 × 70` |
-| Boilers K1–K3 | `(160, 125/230/335)`, bodies `65 × 70`, burners `40 × 30` |
-| Boiler pumps НК1–НК3 | Centres `(295, 162.5/267.5/372.5)` |
+| Boilers K1–K3 | `(160, 132.5/222.5/312.5)`, bodies `65 × 70`, burners `40 × 30`; pitch 90, clear gap 20 |
+| Boiler pumps НК1–НК3 | Centres `(295, 167.5/257.5/347.5)`; equal 9-unit pipe stubs |
+| Boiler outlet pairs | Right edge `x=225`; supply `y=145/235/325`, return `y=190/280/370`; separation 45, equal 12.5-unit top/bottom insets |
 | Network pumps НС1–НС3 | Centres `(515, 145/190/235)` |
 | Source-water pumps НВ1–НВ2 | Centres `(190, 570/605)` |
 | Makeup pumps НП1–НП2 | Centres `(485, 570/605)` |
 | Diesel tank | `(800, 395)`, `32 × 80`; level instrument `(788.5, 374)`, `55 × 12` |
-| Heat-meter / Siemens sections | `(570, 100)`, `185 × 250` / `(765, 100)`, `150 × 250` |
-| Heat-meter instrument rows | Frame origins `x=575/635/695`, `y=110/280`; `55 × 12`, centres `602.5/662.5/722.5` |
+| Heat-meter device panel | `(570, 86)`, `185 × 134`; solid 0.5-unit grey outline, 10-unit radius |
+| Device information icon / caption | Icon `(736.8, 91)`, `13.2 × 13.2`; caption baseline `(662.5, 215)` |
+| Siemens readings | No enclosing frame; caption baseline `(840, 215)` |
+| Measurement pipe axes | Supply `y=145`; return `y=195`; separation 50 |
+| Heat-meter instrument rows | Frame origins `x=575/635/695`, `y=110/160`; `55 × 12`, centres `602.5/662.5/722.5` |
 | Emergency panel | `(10, 86)`, `68 × 325`; five `43 × 43` tiles in one column |
 | Header cards | Outdoor `(432, 40)`, `112 × 30`; pump mode `(552, 40)`, stop button `(740, 40)`, both `180 × 30` |
 | Gas inlet | Connector `(20, 483)`; header `x=94.5`, 16.5 units right of the panel |
+| Diesel header | `x=110`, from `y=182.5` to `y=515`, connected to the reservoir |
+| Boiler fuel ports | Left edge `x=160`; gas `y=152.5/242.5/332.5`, diesel `y=182.5/272.5/362.5`; equal 20-unit top/bottom insets |
 
 All 24 junction dots are tees with three connected pipe directions. The five
-unconnected crossings use 10-unit curved bridges centred at `(365, 180)`,
-`(365, 285)`, `(110, 282.1)`, `(110, 387.1)` and `(525, 515)`.
+unconnected crossings use 10-unit curved bridges centred at `(365, 190)`,
+`(365, 280)`, `(110, 242.5)`, `(110, 332.5)` and `(525, 515)`.
 The weather widget uses the standard fixed station and seven-property popover:
 hitbox `(19, 44)`, artwork `(21, 45)`, temperature `(51, 54)`, description
 `(51, 57)` with a 65-unit width and a 68-unit readout clip.
@@ -160,3 +167,62 @@ numeric temperatures retain the application's existing zero formatting.
 All 34 bound paths, process pipes, weather, tank and alarms are preserved.
 See the [diagram report](../../../.reports/2026-12-21-chatter-mnemoschema/README.md)
 for screenshots and checks.
+
+
+## Device-panel refinement · 22 December 2026
+
+The measurement-section supply/return separation is reduced from 170 to **50**
+units. The return pipe, its connector and all five associated instruments move
+up together by 120 units; the return drop still joins the same boiler header.
+The upper row and the remaining process layout are unchanged.
+
+The Vzljot-42 section now follows Spring-2's separate-device style: a solid
+rounded transparent frame, bottom-centred device name and top-right information
+icon. The frame and icon follow `devicePanel` in the shared component profile.
+The meter has no confirmed device registration/channels yet, so the information
+icon is standard blue (#0072C6) at full opacity and remains unbound, with no
+controller metadata substituted for meter state. Actual integration will bind its own `isConnected`, `timestamp` and useful
+meter totals, and add its real `data-device` code for selection highlighting.
+
+The Siemens outline is removed; its four bound reading instruments and caption
+remain. This is the owning boiler-room controller, rather than a separate meter
+panel. All existing state paths, expressions and property ordering are preserved.
+Desktop/390px-phone geometry, popovers, hover restoration and icon clearance pass.
+The viewing session was signed out; changes remain local and undeployed. See the
+[device-panel report](../../../.reports/2026-12-22-chatter-device-panels/README.md)
+for comparable screenshots and the source/browser checks.
+
+
+## Boiler fuel inlets · 22 December 2026
+
+Diesel now enters each boiler from the left, alongside gas. The gas entry is
+20 units below the top and the diesel entry 20 units above the bottom; both end
+at the boiler frame edge. The former diesel bottom-entry drops are removed.
+The two gas crossing bridges and four header tee dots move with their branches.
+The diesel reservoir connection, equipment, readings and state bindings remain.
+
+Native/XML checks and five desktop/390px-phone browser groups pass, including
+port geometry/colours, existing pump hover/popovers and phone taps. Comparison
+screenshots use explicit browser-only fixtures; the current stored API state
+also rendered successfully. The viewing session is signed out and the temporary
+preview is stopped. See the [fuel-inlet report](../../../.reports/2026-12-22-chatter-fuel-inlets/README.md).
+
+
+## Boiler outlet symmetry and spacing · 22 December 2026
+
+Following ART City's 90-unit boiler pitch and 45-unit outlet separation, the clear
+body gaps are reduced from 35 to **20 units**, while supply/return separation
+increases from 35 to **45 units**. Each outlet is **12.5 units** from its nearest
+boiler edge. The 27-unit circulation pumps stay centred with **9-unit stubs**
+above and below. Pump captions keep their clearance above the supply pipes.
+
+The first boiler is centred between the existing supply axis `y=145` and its new
+return axis `y=190`, keeping a straight supply connection to the valve/network
+manifold. The other rows follow at 90-unit intervals. Gas/diesel branches move
+with each boiler and retain their equal 20-unit outer insets. Connected tees and
+crossing bridges follow the new pipes. Header, measurement section, network
+pumps, reservoir and remaining process layout retain their positions and bindings.
+These spacing choices are local to Chatter.
+
+See the [outlet-layout report](../../../.reports/2026-12-22-chatter-boiler-outlets/README.md)
+for source checks and desktop/phone evidence.

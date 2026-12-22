@@ -374,6 +374,43 @@ Other site layouts remain outside this update.
 
 The profile records tank and valve defaults under `tank` and `valve`.
 
+## Separate device panels
+
+Depict an independent device, such as a heat calculator, gas meter or electricity
+meter, with **Spring-2's device-panel pattern**. The VKT-7 panel in
+`spring2-boiler-room` is the reference; numeric defaults are in `devicePanel` in
+the component profile.
+
+- Use one SVG `<rect>` with **solid #666666, 0.5-unit outline**, **10-unit corner
+  radii** and **no fill**. Keep the process pipes visible through it. Dashed
+  measurement-section enclosures are not the device-panel style.
+- Fit width and height to the actual readings, instruments and units, without
+  scaling their standard sizes. Choose pipe separation and reading rows together;
+  retain clear instrument stems and room for the information icon and caption.
+- Put the **device name centred inside the bottom**, using the general **10 px**
+  text role and a baseline **5 units above the frame's bottom edge**.
+- Include the existing information symbol in the **upper-right corner**:
+  **13.2 × 13.2**, with **5-unit top and right insets**, matching Spring-2's
+  0.55-scale 24-unit artwork. Keep it clear of labels and reading frames.
+- For an integrated device, put its **actual device code** in `data-device` on
+  the frame and information icon so existing device-selection highlighting can
+  address it. Bind readings and the icon to that device's state, preserving its
+  units and channel meanings. The icon starts with **isConnected, timestamp**,
+  followed by useful device-specific totals or metadata; use blue **#0072C6**
+  normally and red **#F44336** when its connection is explicitly false.
+- Until that device is registered and its channels are known, keep readings
+  unbound and the information icon static, **#0072C6 at full opacity**, without
+  an empty popup. Do not invent a device code or use the boiler controller's
+  connection status/timestamp as meter telemetry. Replace the static icon with
+  its real bindings when integration is established.
+
+Readings already owned by the boiler-room controller do not need a separate
+device outline: keep their instruments and a context caption. For example,
+Chatter's Siemens readings sit beside its framed Vzljot-42 meter section.
+Apply this pattern to new or revised device panels; preserve unrelated existing
+diagrams. Chatter's local 50-unit supply/return separation is a layout decision,
+not a universal spacing requirement.
+
 ## Typography
 
 Use **Spring-2's top-panel structure** for boiler rooms: a 70-unit rounded frame,

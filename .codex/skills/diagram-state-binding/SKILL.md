@@ -122,6 +122,22 @@ and multiple clickable parts of one boiler can intentionally open the same compl
 Connection status, operation status and alarms have distinct roles; preserve the requested colour
 ownership rather than applying connection styling to every instrument.
 
+## Bind independent device panels
+
+Use the [separate device panel standard](../../../.docs/mnemoschema-components.md#separate-device-panels)
+from Spring-2 and profile `devicePanel`: solid rounded frame, bottom-centred device
+caption and top-right information icon. A registered meter owns its frame/icon
+`data-device` code and all its reading paths. Preserve existing selection highlighting;
+the icon's ordered list starts with that device's `isConnected` and `timestamp`.
+Follow with useful totals/metadata and keep contextual readings on their instruments.
+Controller-owned measurements remain outside an extra device enclosure.
+
+For an unregistered meter, keep a static blue (#0072C6) information icon at
+full opacity with no `data-state`
+or invented `data-device`, and leave unknown readings unbound. Do not reuse the boiler
+controller's metadata for the meter or create an empty property popup. Verify icon
+clearance, caption fit and desktop/phone popovers when the real bindings are added.
+
 ## Preserve weather readouts and popovers
 
 Every boiler-room layout includes the shared weather widget. For an unintegrated

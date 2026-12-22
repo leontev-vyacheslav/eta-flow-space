@@ -125,6 +125,26 @@ prove that only text and `aria-label` changed, and preserve original line ending
   clearance also change internal offsets, report that separately from the assembly's
   translation. Choose stem lengths and gaps for the actual layout and requested reference.
 
+## Depict separate devices
+
+Use the guide's [separate device panels](../../../.docs/mnemoschema-components.md#separate-device-panels)
+and profile `devicePanel`, following Spring-2's VKT-7/IRVIS panels. Independent
+meters use a solid grey 0.5-unit rounded rectangle with no fill, the device name
+centred inside the bottom, and the existing information symbol at the upper right.
+Keep the 10-unit radius, 10 px caption, 5-unit caption-baseline bottom inset and
+13.2 × 13.2 icon with 5-unit top/right insets. Fit the frame around standard-size
+instruments; keep pipes visible and leave the icon/caption clear. Do not use dashed
+measurement-section enclosures for this purpose or frame ordinary controller
+readings as though they belonged to another device.
+
+Use the real device code on frame/icon `data-device` attributes for established
+selection highlighting. Its information popover starts with `isConnected`, then
+`timestamp`, followed by useful device-specific totals/metadata. Keep its actual
+state paths and polarity. For an unregistered device, retain the static blue
+(#0072C6) information icon at full opacity and unbound readings until channels are confirmed; do not borrow
+controller state or create an empty popup. Record local pipe spacing in the site
+README; do not treat one site's separation as a shared dimension.
+
 ## Apply typography and state styling
 
 Use the profile's `labels` for shared panel headings and its `font` roles for root
