@@ -1,0 +1,69 @@
+#chatter-mnemoschema [data-state] {
+    transition: fill 0.25s ease, stroke 0.25s ease !important;
+    cursor: pointer;
+}
+
+#chatter-mnemoschema .water-tank:hover {
+    color: #ffeb3b;
+    --water-tank-outline-filter: drop-shadow(0 0 4px rgba(255, 235, 59, 0.5));
+}
+
+#chatter-mnemoschema #weather-description-box:hover #weather-description,
+#chatter-mnemoschema text[data-state]:hover,
+#chatter-mnemoschema tspan[data-state]:hover {
+    font-weight: bold;
+    stroke-width: 1px !important;
+}
+
+#chatter-mnemoschema circle[data-state]:hover,
+#chatter-mnemoschema path[data-state]:hover,
+#chatter-mnemoschema rect[data-state]:hover,
+#chatter-mnemoschema polygon[data-state]:hover,
+#chatter-mnemoschema use[data-state]:hover,
+#chatter-mnemoschema .alarm-summary:hover > rect[data-state],
+#chatter-mnemoschema #alarm-panel g[data-state]:hover > rect[data-state] {
+    stroke: #ffeb3b !important;
+    stroke-width: 1px !important;
+    filter: drop-shadow(0 0 4px rgba(255, 235, 59, 0.5));
+    opacity: 0.9 !important;
+}
+
+@media (max-width: 599px) {
+    body:has(#chatter-mnemoschema) .mnemoschema-popover .dx-overlay-content {
+        max-width: calc(100vw - 20px);
+    }
+
+    /* Long weather descriptions keep a readable property-name column on phones. */
+    body:has(#chatter-mnemoschema) .mnemoschema-popover td:first-child {
+        width: 55%;
+        overflow-wrap: anywhere;
+    }
+
+    body:has(#chatter-mnemoschema) .mnemoschema-popover .simple-grid {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    body:has(#chatter-mnemoschema) .mnemoschema-popover td:last-child {
+        overflow-wrap: anywhere;
+    }
+}
+
+#chatter-mnemoschema text:not([data-state]) {
+    pointer-events: none;
+}
+
+#chatter-mnemoschema #alarm-panel rect[data-state]:hover,
+#chatter-mnemoschema #alarm-panel g[data-state]:hover > rect[data-state] {
+    stroke-width: 0.5px !important;
+}
+
+
+/* A pump's frame and rotor share one ordered property list and hover target. */
+#chatter-mnemoschema .pump[data-state]:hover > .pump-frame,
+#chatter-mnemoschema .pump[data-state]:hover > .pump-state,
+#chatter-mnemoschema .parameter-card[data-state]:hover > rect[data-state] {
+    stroke: #ffeb3b !important;
+    stroke-width: 1px !important;
+    filter: drop-shadow(0 0 4px rgba(255, 235, 59, 0.5));
+}

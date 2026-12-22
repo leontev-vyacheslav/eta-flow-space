@@ -25,7 +25,7 @@
   "pump": { "frameWidth": 27, "frameHeight": 27, "frameRadius": 3, "radius": 10, "innerRadius": 10, "strokeWidth": 1, "activeStrokeWidth": 1, "innerStrokeWidth": 0.25 },
   "instrument": { "width": 55, "height": 12, "strokeWidth": 0.25, "warningStrokeWidth": 0.5, "alarmStrokeWidth": 1 },
   "emergencyTile": { "width": 43, "height": 43, "radius": 10, "strokeWidth": 0.5, "iconWidth": 24, "iconHeight": 25, "labelSize": 7 },
-  "panel": { "radius": 10, "strokeWidth": 0.5, "headerHeight": 70, "headerReference": "spring2-boiler-room", "readingCardHeight": 30 },
+  "panel": { "radius": 10, "strokeWidth": 0.5, "headerHeight": 70, "headerReference": "spring2-boiler-room", "readingCardHeight": 30, "cardGap": 8, "cardRightInset": 10, "cardAlignment": "right", "outdoorTemperaturePlacement": "header-card" },
   "weather": {
     "requiredForBoilerRooms": true,
     "reference": "nurlat-5-boiler-room",

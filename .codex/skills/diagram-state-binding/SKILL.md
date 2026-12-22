@@ -111,6 +111,11 @@ equipment, instruments or cards. Preserve existing conventions outside the reque
   pump numbers from `network-pumps-alarm` while retaining them on individual pumps.
 - Give room state, control mode and operating mode separate matching cards when requested. Bind
   each card's own property and let the schema supply enum descriptions.
+- Place PLC outdoor temperature in its own top-panel card, bound to `tempOutAir`;
+  keep `weather.temp` on the provider widget. Move the existing reading/frame
+  and confirmed sensor diagnostics together, preserving their property ownership.
+  Follow the shared card-row geometry in mnemoschema-standard and remove the
+  superseded outdoor wall/sensor artwork within the requested diagram scope.
 
 Do not globally deduplicate bindings: a frame and its value text can intentionally share a field,
 and multiple clickable parts of one boiler can intentionally open the same complete detail list.

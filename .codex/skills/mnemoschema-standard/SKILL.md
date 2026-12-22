@@ -73,6 +73,14 @@ prove that only text and `aria-label` changed, and preserve original line ending
 - Use Spring-2's top-panel structure: date/time and weather at left, the exact
   «Прочие параметры котельной» heading, rounded reading cards and an information
   icon at the upper right. Use the target site's own readings, units and bindings.
+- Put the PLC's outdoor-air temperature (`tempOutAir`) in its own top-panel card,
+  following Nurlat-5 / Spring-2; keep provider `weather.temp` in the weather widget.
+  Do not add a separate outdoor wall/sensor assembly to the process drawing.
+  For a revised card row, align the cards at one height and distribute them from
+  the right inset with consistent gaps, leaving date/weather clear at the left.
+  Use the profile's `panel` defaults and fit widths to actual captions/values;
+  record local positions in the device README. Preserve sensor diagnostics and
+  each card's property popover when moving the reading.
 - Always depict rectangles with SVG `<rect>` wherever their exact geometry permits,
   including rounded rectangles with `rx`/`ry`. Preserve geometry when converting existing
   paths; keep custom outlines that a rect cannot reproduce exactly. Follow the profile's

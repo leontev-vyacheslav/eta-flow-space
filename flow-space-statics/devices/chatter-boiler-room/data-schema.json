@@ -165,18 +165,7 @@
       "maxItems": 3
     },
     "networkPumpsMode": {
-      "type": "integer",
-      "nullable": true,
-      "enum": [
-        0,
-        1,
-        null
-      ],
-      "enumDescriptions": {
-        "0": "MANUAL - Ручной",
-        "1": "AUTO - Автоматический",
-        "null": "Нет данных"
-      },
+      "$ref": "#/$defs/NetworkPumpsMode",
       "description": "Общий режим сетевых насосов",
       "ui": {
         "group": 2,
@@ -353,6 +342,20 @@
     "timestamp"
   ],
   "$defs": {
+    "NetworkPumpsMode": {
+      "type": "integer",
+      "nullable": true,
+      "enum": [
+        0,
+        1,
+        null
+      ],
+      "enumDescriptions": {
+        "0": "MANUAL - Ручной",
+        "1": "AUTO - Автоматический",
+        "null": "Нет данных"
+      }
+    },
     "WeatherModel": {
       "type": "object",
       "additionalProperties": false,

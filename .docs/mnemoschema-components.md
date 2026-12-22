@@ -382,6 +382,20 @@ right and an information icon in the upper-right corner. Cards use 30-unit heigh
 10-unit radii, 10 px captions and 9 px values. Their count and widths follow the
 target site's actual readings; do not copy Spring-2 sensor tags or state paths.
 
+Place the **PLC outdoor-air temperature (`tempOutAir`) in its own top-panel card**,
+following Nurlat-5 and Spring-2. Keep the provider's `weather.temp` in the separate
+weather widget. Do not duplicate the PLC reading with a wall/sensor assembly in
+the process drawing. Preserve any confirmed sensor diagnostics, schema units and
+property popover on the relocated card; do not invent a sensor tag or fault field.
+
+For new or revised card rows, use a common top and bottom, **8-unit gaps** and a
+**10-unit inset from the panel's right edge**, as in ART City's accepted layout.
+Lay out the row from the right, with date/time and weather clear at the left.
+Size cards for their actual captions and formatted values; keep captions and values
+centred on their frames and preserve the agreed fonts. These defaults are recorded
+under `panel` in the profile. Record local coordinates and justified exceptions in
+the device README; unrelated existing diagrams retain their established layouts.
+
 Use the exact heading **«Прочие параметры котельной»** for the boiler-room panel of
 other parameters. Its canonical wording is `labels.otherParameters` in the JSON profile;
 use the general text role (`font.other`). Keep the boiler-room identity in the SVG
