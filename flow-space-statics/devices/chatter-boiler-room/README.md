@@ -137,6 +137,7 @@ Native layout coordinates (SVG user units):
 | Device information icon / caption | Icon `(736.8, 91)`, `13.2 × 13.2`; caption baseline `(662.5, 215)` |
 | Siemens readings | No enclosing frame; caption baseline `(840, 215)` |
 | Measurement pipe axes | Supply `y=145`; return `y=195`; separation 50 |
+| Main return cross-pipe | `x=395–590`, `y=295`; 23 units below the network-pump caption baseline; left boiler header continues to `y=370` |
 | Heat-meter instrument rows | Frame origins `x=575/635/695`, `y=110/160`; `55 × 12`, centres `602.5/662.5/722.5` |
 | Emergency panel | `(10, 86)`, `68 × 325`; five `43 × 43` tiles in one column |
 | Header cards | Outdoor `(432, 40)`, `112 × 30`; pump mode `(552, 40)`, stop button `(740, 40)`, both `180 × 30` |
@@ -226,3 +227,18 @@ These spacing choices are local to Chatter.
 
 See the [outlet-layout report](../../../.reports/2026-12-22-chatter-boiler-outlets/README.md)
 for source checks and desktop/phone evidence.
+
+
+## Raised return pipeline · 22 December 2026
+
+The horizontal return connection below «Сетевые насосы» moves from `y=435` to
+`y=295`, leaving 23 units below the label baseline. The right return drop and
+mixing-valve return shorten to this level; the makeup connection extends upward
+to meet it. The left header continues down to the lowest boiler return at
+`(395,370)`. Its former tee dot moves up to `(395,295)`; the lowest connection is
+now a two-segment elbow. The other moved tees are `(425,295)` and `(525,295)`.
+All 24 dots remain actual tees. Boiler spacing, fuel entries and other equipment
+positions and bindings retain their accepted geometry.
+
+See the [return-pipeline report](../../../.reports/2026-12-22-chatter-return-header/README.md)
+for the updated preview and source/browser checks.
