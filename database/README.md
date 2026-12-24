@@ -93,7 +93,7 @@ stop/start commands, and limitations.
 | `2026-11-17-add-nurlat-boiler-watcher.sql` | yes (applied and verified 2026-11-17; user 8, 10-character password, Nurlat-5 access for both watcher accounts; sign-in and access isolation checked) |
 | `2026-11-17-add-nurlat-5-emergency-rules.sql` | yes (applied and verified 2026-11-17; emergency 25, 80 reasons covering 93 PLC flags, three-minute history interval; live API and stored emergency history checked; 124 evaluator and 12 isolated PostgreSQL checks passed) |
 | `2026-11-18-spring2-sensor-status-emergencies.sql` | not yet; all 22 SensorStatus fields, seven existing rules extended and 15 added; 141 evaluator and 25 isolated PostgreSQL checks passed |
-| `2026-11-24-tsarevo2-boiler-control-link-emergency.sql` | not yet; combined ЩУК reason 33 when any of four links is exactly false; 30 UI/API evaluator cases and 13 isolated PostgreSQL checks passed |
+| `2026-11-24-tsarevo2-boiler-control-link-emergency.sql` | yes (exact reason 33 verified by a read-only query on 2026-12-24; application date unknown); combined ЩУК reason when any of four links is exactly false |
 | `2026-11-28-constrain-object-location-coordinates.sql` | yes (applied and verified 2026-11-28; both range checks validated, all 13 locations unchanged; 33 disposable PostgreSQL checks passed) |
 | `2026-12-04-fix-spring1-sensor-alarm-paths.sql` | yes (applied and verified 2026-12-04; reasons 20–38 now use `state.sensors`; 178 API evaluator and 23 disposable PostgreSQL checks passed) |
 | `2026-12-05-add-spring2-vkt7-accounting-report.sql` | not yet; registers the heat accounting sheet for `spring2-vkt7-289452`; 35 report/migration integration checks passed; deploy the reporting endpoint before applying |
@@ -102,6 +102,19 @@ stop/start commands, and limitations.
 | `2026-12-18-art-city-display-text-without-quotes.sql` | yes (applied and verified 2026-12-18; quotation marks removed from device 36 and flow 14 names/descriptions; isolated PostgreSQL checks cover preservation, idempotence and conflict rollback) |
 | `2026-12-20-add-chatter-boiler-room.sql` | yes (applied and verified 2026-12-20, device 37, flow 15, location 17) |
 | `2026-12-21-rename-chatter-state-properties.sql` | not yet; renames the seven Chatter boolean fields in history; deploy the collector and static schema before applying |
+| `2026-12-24-fix-tsarevo2-pump-emergencies.sql` | not yet; extends НС1 reason 13 and adds НП1/НП2 reasons 34/35; deploy the corrected collector first; 200 collector/evaluator and 33 disposable PostgreSQL checks passed |
+
+The 24 December Tsarevo-2 pump migration changes only emergency registration rules:
+reason **13** triggers on network-pump-1 fault status **512** or alarm **8 / 32 / 64**;
+new reasons **34 / 35** trigger on the corresponding makeup pump's fault status
+**32** or alarm **1 / 2 / 4 / 8 / 64**. These rules guard missing historical fields
+and require exact numeric values. Status-only faults use a generic fault description
+instead of appending «Норма». Other reasons, metadata, history and dispatcher-owned
+reason 100 are preserved. Identical reruns leave timestamps unchanged; conflicting
+rules or registrations abort. Deploy Node-RED A's corrected НС1/НС2 alarm assignments
+before applying this migration. No schema or ORM model changes are needed.
+The change is prepared locally and has **not been applied** to production. See the
+[verification report](../.reports/2026-12-24-tsarevo2-pump-fix/README.md).
 
 `chatter-boiler-room` is **Котельная ЖК Беседа**. The ETA24 dump dated 2026-12-04
 identifies building **661** on `ул. Мира, Казань, Респ. Татарстан, Россия, 420071`.

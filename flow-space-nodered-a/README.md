@@ -136,6 +136,24 @@ The existing cache-reader test suite has eight baseline failures because its old
 assertions still expect `INTERVAL=1800`; the saved A/B flow instances already use `600`. No existing
 polling interval was changed for Tsarevo-2. The focused Tsarevo-2 mapping checks pass.
 
+## Tsarevo-2 pump alarms — prepared 24 December 2026
+
+Collector `6ff8a8318c452aee` on tab `30c8a42fdf53c9ea` now assigns `alarmNP_1` to
+`networkPumps[0].alarm` (НС1) and `alarmNP_2` to `networkPumps[1].alarm` (НС2).
+The two alarm fields previously had reversed sources while status and drive fields
+followed pump number. Only those two assignments change; readers, conversions,
+wiring, other state fields and cached weather are preserved.
+
+Deploy this collector before applying
+[`2026-12-24-fix-tsarevo2-pump-emergencies.sql`](../database/migrations/2026-12-24-fix-tsarevo2-pump-emergencies.sql).
+That migration extends reason 13 to cover НС1's named alarm codes independently of
+status, and adds reasons 34/35 for the two makeup pumps. Existing stored device and
+emergency history keeps its original associations; no historical rows are rewritten.
+Preserve newer server/editor changes when deploying this function.
+
+Both changes are prepared locally and have **not been deployed/applied**.
+See the [captured-state, evaluator and disposable PostgreSQL checks](../.reports/2026-12-24-tsarevo2-pump-fix/README.md).
+
 ## Statum weather — prepared 25 November 2026
 
 `statum-weather` (`737e52d73da1bd97`) reuses the same Weather subflow on tab

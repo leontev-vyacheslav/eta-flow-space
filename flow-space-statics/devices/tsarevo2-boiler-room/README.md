@@ -237,9 +237,19 @@ The two makeup valves expose **Auto/Manual mode only**, so their bodies remain *
 for both mode values. This placeholder does not establish a closed position. Their mode popovers
 remain available, and no Auto→Open or Manual→Closed mapping is invented. Diesel modes stay in the header.
 
-**Existing mapping requiring separate confirmation:** Node-RED A assigns `alarmNP_2` to
-`networkPumps[0].alarm` and `alarmNP_1` to `networkPumps[1].alarm`. The diagram preserves that
-collector contract. No claim is made that the swapped physical associations are correct.
+**Pump alarm correction — prepared 24 December 2026:** Node-RED A now maps `alarmNP_1` to
+`networkPumps[0].alarm` (НС1) and `alarmNP_2` to `networkPumps[1].alarm` (НС2), matching their
+status and drive fields. The earlier collector reversed only these two alarm sources.
+The diagram bindings and schema stay the same. Stored history retains the earlier associations;
+the corrected association takes effect for samples collected after deployment.
+
+The [prepared pump-emergency migration](../../../database/migrations/2026-12-24-fix-tsarevo2-pump-emergencies.sql)
+extends reason **13** to НС1 status 512 or named alarm codes **8, 32, 64**, and adds makeup-pump
+reasons **34 / 35** for НП1 / НП2: status **32** or alarm codes **1, 2, 4, 8, 64**.
+Absent historical fields, string values and unused network-pump codes do not create faults.
+Fault-status-only cases use «Авария» instead of «Норма» in these three descriptions.
+Deploy the corrected collector before applying the migration. Both changes are local and
+**not deployed/applied**. See the [mapping and rule verification](../../../.reports/2026-12-24-tsarevo2-pump-fix/README.md).
 
 ## ЩУК connection tile and emergency
 
@@ -256,11 +266,12 @@ the standard 0.5-unit emergency outline and restores the current alarm fill on p
 The collector already provides these booleans with true meaning active communication;
 the collector and schema are unchanged.
 
-The [prepared migration](../../../database/migrations/2026-11-24-tsarevo2-boiler-control-link-emergency.sql)
+The [migration](../../../database/migrations/2026-11-24-tsarevo2-boiler-control-link-emergency.sql)
 adds one combined **reason 33**, «Нет связи с ЩУК», with the same strict-false condition.
-Production was inspected read-only: **32** existing reasons, no ЩУК rule, and a **three-minute**
-history interval. The migration preserves existing rules and intervals, rejects conflicts and
-does nothing on identical reruns. It is validated locally and **not applied to production**.
+Production readback on **24 December 2026** confirms that exact reason among **33** configured
+reasons and a **three-minute** emergency-history interval; its application date is unknown.
+The migration preserves existing rules and intervals, rejects conflicts and does nothing on
+identical reruns. See the [read-only audit](../../../.reports/2026-12-24-tsarevo2-emergency-audit/README.md).
 
 ## Discrete reserve-water level
 
