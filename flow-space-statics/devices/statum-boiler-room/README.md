@@ -61,6 +61,23 @@ percentage is inferred. The copied empty plugin leaves all state updates to SVG 
 replacing the old absolute-coordinate tank mutation. CSS and animation names are scoped to
 `statum-mnemoschema`.
 
+## Emergency reasons — prepared 25 December 2026
+
+The [Statum emergency migration](../../../database/migrations/2026-12-25-add-statum-emergency-rules.sql)
+adds reasons **32 / 33** for НП1 / НП2 and **34** for a lost ЩУК1–ЩУК3 link.
+It extends existing equipment reasons **13–27** to named alarm codes independently
+of fault status, and preserves their IDs and titles. Makeup pumps trigger on status
+**32** or alarm **1 / 2 / 4 / 8 / 64**; the combined ЩУК reason requires an exact
+`false` on at least one of the site's three links. Missing historical fields do not
+imply a failure. Status-only equipment faults use «Авария» instead of «Норма» in
+their reason descriptions. Unused network-pump alarm codes are excluded.
+
+The 25 December read-only audit found **31** configured production reasons. This
+migration would produce **34** while preserving the other rules, intervals, metadata
+and stored history. Statum's correct pump-source mapping, schema, SVG bindings and
+runtime static assets require no changes or deployment. The migration is prepared
+locally and **has not been applied**. See the [verification report](../../../.reports/2026-12-25-statum-emergency-rules/README.md).
+
 ## Optional weather display
 
 The reference's station artwork and header placement are retained: **27 × 27** hitbox at

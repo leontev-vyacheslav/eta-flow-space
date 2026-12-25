@@ -103,6 +103,20 @@ stop/start commands, and limitations.
 | `2026-12-20-add-chatter-boiler-room.sql` | yes (applied and verified 2026-12-20, device 37, flow 15, location 17) |
 | `2026-12-21-rename-chatter-state-properties.sql` | not yet; renames the seven Chatter boolean fields in history; deploy the collector and static schema before applying |
 | `2026-12-24-fix-tsarevo2-pump-emergencies.sql` | not yet; extends НС1 reason 13 and adds НП1/НП2 reasons 34/35; deploy the corrected collector first; 200 collector/evaluator and 33 disposable PostgreSQL checks passed |
+| `2026-12-25-add-statum-emergency-rules.sql` | not yet; extends reasons 13–27 and adds НП1/НП2 32/33 and ЩУК 34; 1,845 evaluator and 72 disposable PostgreSQL checks passed |
+
+The 25 December Statum migration extends reasons **13–27** to trigger on equipment
+fault status **or** a named numeric alarm code, and adds **32 / 33** for the two
+makeup pumps and **34** for communication loss with any of the three ЩУК panels.
+It guards missing historical fields, ignores unused network-pump alarm codes and
+uses «Авария» for a fault status without a named alarm code, avoiding «Авария … Норма».
+The 16 other configured reasons, intervals, metadata, history and dispatcher-owned
+reason 100 are preserved. Identical reruns preserve timestamps; conflicting IDs,
+rules or registrations abort. The captured registration grows from 31 to 34 reasons.
+Statum already supplies the required fields with the correct channel mapping, so no
+collector deployment, runtime static asset, schema or ORM change is required.
+The migration is prepared locally and has **not been applied** to production. See
+the [rule and PostgreSQL verification](../.reports/2026-12-25-statum-emergency-rules/README.md).
 
 The 24 December Tsarevo-2 pump migration changes only emergency registration rules:
 reason **13** triggers on network-pump-1 fault status **512** or alarm **8 / 32 / 64**;
