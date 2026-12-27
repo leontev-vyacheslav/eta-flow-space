@@ -1,5 +1,25 @@
 # Котельная ЖК Весна-2 — mnemoschema
 
+## Boiler working-state details — 27 December 2026
+
+Each boiler body, burner and warning icon now opens the matching indexed
+`boilers[i].isWorking` property first, displayed as «Работа котла: Да/Нет».
+It is followed by the existing `state` and five alarm properties, in their
+original relative order. All three targets share the same seven-property list.
+The flame already followed this boolean and keeps its original expression.
+
+Changing burners from a single alarm binding to a full property list disables
+automatic single-property colouring. Each burner therefore explicitly retains
+its original `isBurnerFailure` stroke: red on alarm, `#808080` otherwise.
+The grey fill, yellow hover feedback, flame visibility and body/warning alarm
+predicates remain unchanged. No properties are inferred from the state enum.
+The owning collector `6d7a267c53a1ac48` maps `WorkingBoiler_1`–`_4` to the
+four indexed booleans. This task changes SVG bindings and its manifest hash.
+
+See [live desktop/phone checks and browser-only state fixtures](../../../.reports/2026-12-27-spring2-working-bindings/README.md).
+Geometry, CSS, schema, collector and SVG CRLF line endings are preserved.
+Changes are local and undeployed.
+
 ## Numeric boiler-state charts — 27 December 2026
 
 The shared `BoilerModel.properties.state.ui.chart` enables history charts for
