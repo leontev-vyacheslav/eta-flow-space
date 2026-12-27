@@ -1,5 +1,18 @@
 # Котельная ЖК Весна-2 — mnemoschema
 
+## Boiler working-state charts — 27 December 2026
+
+The shared `BoilerModel.properties.isWorking.ui.chart` now enables the chart
+icon beside «Работа котла» for all four boilers. It uses Spring-1's established
+`stepline` series and discrete string categories `false`, `true`. Existing body,
+burner and warning-icon bindings open the indexed property's history through
+the normal graph dialog; the controller graph selector also includes these fields.
+
+This completes the working-state diagram binding below by adding its missing
+chart metadata. Only this metadata and the schema manifest hash change.
+See [real-history previews and checks](../../../.reports/2026-12-27-spring2-working-charts/README.md).
+Changes remain local and undeployed.
+
 ## Boiler working-state details — 27 December 2026
 
 Each boiler body, burner and warning icon now opens the matching indexed

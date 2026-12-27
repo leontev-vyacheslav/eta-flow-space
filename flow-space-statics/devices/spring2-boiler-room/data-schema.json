@@ -1605,6 +1605,19 @@
                 "readOnly": true
               }
             },
+            "chart": {
+              "series": {
+                "type": "stepline"
+              },
+              "valueAxis": {
+                "type": "discrete",
+                "valueType": "string",
+                "categories": [
+                  "false",
+                  "true"
+                ]
+              }
+            },
             "colorizer": {
               "styleProps": [
                 {
