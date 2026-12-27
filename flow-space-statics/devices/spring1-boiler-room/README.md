@@ -1,5 +1,20 @@
 # Котельная ЖК Весна-1 — mnemoschema
 
+## Boiler working-state history — 27 December 2026
+
+All four `boilers[0..3].isWorking` properties expose the existing history chart
+through the burner property popover and the dashboard's «Графики...» menu.
+The shared `BoilerModel` schema uses a step line with a discrete `false` / `true`
+axis, following the existing boolean-chart convention. The property label remains
+«Работа котла». Existing stored history supplies the data; no migration is needed.
+
+Only the chart metadata and schema manifest hash change. These are local static
+changes; production deployment is not included.
+
+All four chart actions were verified with real production history, including
+running/stopped transitions for boiler 3, plus a phone-width check for boiler 4.
+See [browser evidence and checks](../../../.reports/2026-12-27-spring1-working-charts/README.md).
+
 ## Unified РК1 — 20 November 2026
 
 `mixing-valve` now uses the shared three-way body as one SVG path, rotated **90°**
