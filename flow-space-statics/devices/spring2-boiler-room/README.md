@@ -1,5 +1,24 @@
 # Котельная ЖК Весна-2 — mnemoschema
 
+## Numeric boiler-state charts — 27 December 2026
+
+The shared `BoilerModel.properties.state.ui.chart` enables history charts for
+all four `boilers[0..3].state` properties. Click a boiler body, then the chart
+icon beside «Состояние котла»; the fields also enter the existing controller
+graph selector. The series is `stepline`, with a discrete string axis ordered
+as `1`, `2`, `4`, `8`, `16`, `32`, `64`, `128`. Axis labels and tooltips show
+raw codes; the normal property popover retains its existing enum descriptions.
+
+This first version changes chart metadata and the matching manifest hash.
+No UI code, collection logic, enum meanings or database migration changes.
+Local browser checks use real production history and only a local schema override.
+The observed daily codes were 16 / 2 / 0 / 1 for boilers 1–4. Code 0 is absent
+from `BoilerState.enum`; the existing chart adds it as a separate category after
+128. Its meaning is unresolved, and this change does not assign one.
+
+See [desktop/phone-width previews and verification](../../../.reports/2026-12-27-spring2-state-charts/README.md).
+Changes are local and undeployed.
+
 ## Crossing bridges — 19 December 2026
 
 Nine unconnected crossings now follow the shared

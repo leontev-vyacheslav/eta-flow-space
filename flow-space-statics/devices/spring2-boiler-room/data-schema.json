@@ -1480,6 +1480,25 @@
                 "displayExpr": "description"
               }
             },
+            "chart": {
+              "series": {
+                "type": "stepline"
+              },
+              "valueAxis": {
+                "type": "discrete",
+                "valueType": "string",
+                "categories": [
+                  "1",
+                  "2",
+                  "4",
+                  "8",
+                  "16",
+                  "32",
+                  "64",
+                  "128"
+                ]
+              }
+            },
             "colorizer": {
               "styleProps": [
                 {
