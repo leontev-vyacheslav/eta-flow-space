@@ -40,14 +40,6 @@
         "env": []
     },
     {
-        "id": "f86b501c2fcfb0fb",
-        "type": "tab",
-        "label": "amirkhana99-hws-node",
-        "disabled": false,
-        "info": "",
-        "env": []
-    },
-    {
         "id": "1a5b55e16eff1d30",
         "type": "tab",
         "label": "art-city-boiler-room",
@@ -61,6 +53,14 @@
         "label": "chatter-boiler-room",
         "disabled": false,
         "info": "Котельная ЖК Беседа. Modbus TCP 46.191.227.116:502, unit 1. Every 30 s, FC03 reads registers 1–12, then 13–36, then 37–50. The converters join 25 float32 PNU values by polling-cycle ID. Weather runs independently every 600 s; the collector reads its cache after a complete PLC cycle. Legacy polling on machine 249 is disabled.",
+        "env": []
+    },
+    {
+        "id": "f86b501c2fcfb0fb",
+        "type": "tab",
+        "label": "amirkhana99-hws-node",
+        "disabled": true,
+        "info": "",
         "env": []
     },
     {
@@ -4210,170 +4210,6 @@
         ]
     },
     {
-        "id": "263e0bb65e1f4a26",
-        "type": "function",
-        "z": "f86b501c2fcfb0fb",
-        "name": "collect-device-state",
-        "func": "const { storeDeviceStateToCacheAsync } = global.get('helpers');\n\nconst payload = msg.payload;\n\n// временные заглушки\nconst Tair = msg.payload; // сохраняем текушую температуру в Казани\nconst Te12 = 65 + 1 * Math.random();\nconst Te22 = 55 + 1 * Math.random();\nconst Te2 = 43 + 2 * Math.random();\nconst Pe23 = 4.8 + (Math.random() - 0.5) / 4;\nconst Pe3 = Pe23 + (Math.random() - 0.5) / 10;\nconst Pe22 = Pe3 - 0.35 + (Math.random() - 0.5) / 2;\nconst Pe12 = Pe23 - 0.1 + (Math.random() - 0.5) / 10;\nconst dPtoa = (Pe12 - Pe23) * 10;  // сопротивление теплообменного аппарата\nconst dPcphw = (Pe3 - Pe22) * 10;  // располагаемый напор насоса за вычетом сопротивления фильтра\nconst dPhws = (Pe12 - Pe22) * 10;  // сопротивление системы ГВС\nconst lim_dPtoa = 2;               // граница по максимальному сопротивлению теплообменника\nconst limH_dPcphw = 8;             // граница по максимальному напору насоса\nconst limL_dPcphw = 3;             // граница по минимальному напору насоса\nconst limH_dPhws = 5;              // граница по максимальному сопротивлению системы ГВС\nconst limH_Te12 = 68;              // граница по максимальной температуре в систему ГВС\nconst limL_Te12 = 62;              // граница по минимальной температуре в систему ГВС\nconst limL_Te22 = 55;              // граница по минимальной температуре из системы ГВС\nconst limH_Te2  = 35;              // граница по максимальной температуре возвращаемого теплоносителя в сеть\n\nconst deviceState = {\n    tempOutAir: Tair,               // Тн.в.\n    tempInHWS: Te12,                // TE12 - Температура на подаче контура ГВ (°C)\n    tempOutHWS: Te22,                // TE22 - Температура обратки ГВ (°C) \n    tempOutNet: Te2,                // TE2 - Температура обратки в сеть (°C) \n    pressInHWS:         Pe12,       // PE12 - Давление на подаче горячей воды (бар)\n    pressOutNet:        Pe22,      // PE22 - Давление на обратке горячей воды (бар)\n    pressOutAfterPump:  Pe3,       // PE3 - Давление на обратке после насоса (бар)\n    pressInCW:          Pe23,      // PE23 - Давление подводящей холодной воды (бар)   \n    deltaPressTOA: dPtoa,\n    deltaPressPump: dPcphw,\n    deltaPressHWS: dPhws,\n    limDeltaPressTOA: lim_dPtoa,   \n    limHighDeltaPressPump: limH_dPcphw,\n    limLowDeltaPressPump: limL_dPcphw,\n    limHighDeltaPressHWS: limH_dPhws,\n    limHighTempInHWS: limH_Te12,\n    limLowTempInHWS: limL_Te12,\n    limLowTempOutHWS: limL_Te22,\n    limHighTempOutNet: limH_Te2,\n    // Timestamp\n    timestamp: Date.now(),\n}\n\nconst DEVICE_CODE = 'amirkhana99-hws-node';\nconst flowUid = node.path.split('/').find(_ => true);\nawait storeDeviceStateToCacheAsync(global, DEVICE_CODE, deviceState, flowUid);\n\nmsg.payload = deviceState;\n\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 690,
-        "y": 180,
-        "wires": [
-            [
-                "0732cb6b645ead38"
-            ]
-        ]
-    },
-    {
-        "id": "0732cb6b645ead38",
-        "type": "debug",
-        "z": "f86b501c2fcfb0fb",
-        "name": "debug 7",
-        "active": false,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "false",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 880,
-        "y": 180,
-        "wires": []
-    },
-    {
-        "id": "aa9235628412db1d",
-        "type": "inject",
-        "z": "f86b501c2fcfb0fb",
-        "name": "",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "10",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 150,
-        "y": 120,
-        "wires": [
-            [
-                "881f4585f6acf03b"
-            ]
-        ]
-    },
-    {
-        "id": "881f4585f6acf03b",
-        "type": "http request",
-        "z": "f86b501c2fcfb0fb",
-        "name": "",
-        "method": "GET",
-        "ret": "txt",
-        "paytoqs": "ignore",
-        "url": "yandex.com/time/sync.json?geo=43",
-        "tls": "",
-        "persist": false,
-        "proxy": "",
-        "insecureHTTPParser": false,
-        "authType": "",
-        "senderr": false,
-        "headers": [],
-        "x": 310,
-        "y": 120,
-        "wires": [
-            [
-                "fd0853f16e0b8aa5"
-            ]
-        ]
-    },
-    {
-        "id": "02027787ad17723c",
-        "type": "json",
-        "z": "f86b501c2fcfb0fb",
-        "name": "",
-        "property": "payload",
-        "action": "",
-        "pretty": false,
-        "x": 330,
-        "y": 180,
-        "wires": [
-            [
-                "48d0ee6f2539d1ac"
-            ]
-        ]
-    },
-    {
-        "id": "48d0ee6f2539d1ac",
-        "type": "function",
-        "z": "f86b501c2fcfb0fb",
-        "name": "get Temp",
-        "func": "msg.payload = msg.payload.clocks.kazan.weather.temp;\nreturn msg;",
-        "outputs": 1,
-        "timeout": "",
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 460,
-        "y": 180,
-        "wires": [
-            [
-                "263e0bb65e1f4a26"
-            ]
-        ]
-    },
-    {
-        "id": "fd0853f16e0b8aa5",
-        "type": "change",
-        "z": "f86b501c2fcfb0fb",
-        "name": "",
-        "rules": [
-            {
-                "t": "change",
-                "p": "payload",
-                "pt": "msg",
-                "from": "\"43\"",
-                "fromt": "str",
-                "to": "\"kazan\"",
-                "tot": "str"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 510,
-        "y": 120,
-        "wires": [
-            [
-                "02027787ad17723c"
-            ]
-        ]
-    },
-    {
-        "id": "feb4d848a49c9ecb",
-        "type": "comment",
-        "z": "f86b501c2fcfb0fb",
-        "name": "Заглушка. Погода по Яндексу",
-        "info": "",
-        "x": 190,
-        "y": 60,
-        "wires": []
-    },
-    {
         "id": "842225d28b23a2b2",
         "type": "inject",
         "z": "1a5b55e16eff1d30",
@@ -4748,5 +4584,170 @@
                 "963b62225ed9bde9"
             ]
         ]
+    },
+    {
+        "id": "263e0bb65e1f4a26",
+        "type": "function",
+        "z": "f86b501c2fcfb0fb",
+        "name": "collect-device-state",
+        "func": "const { storeDeviceStateToCacheAsync } = global.get('helpers');\n\nconst payload = msg.payload;\n\n// временные заглушки\nconst Tair = msg.payload; // сохраняем текушую температуру в Казани\nconst Te12 = 65 + 1 * Math.random();\nconst Te22 = 55 + 1 * Math.random();\nconst Te2 = 43 + 2 * Math.random();\nconst Pe23 = 4.8 + (Math.random() - 0.5) / 4;\nconst Pe3 = Pe23 + (Math.random() - 0.5) / 10;\nconst Pe22 = Pe3 - 0.35 + (Math.random() - 0.5) / 2;\nconst Pe12 = Pe23 - 0.1 + (Math.random() - 0.5) / 10;\nconst dPtoa = (Pe12 - Pe23) * 10;  // сопротивление теплообменного аппарата\nconst dPcphw = (Pe3 - Pe22) * 10;  // располагаемый напор насоса за вычетом сопротивления фильтра\nconst dPhws = (Pe12 - Pe22) * 10;  // сопротивление системы ГВС\nconst lim_dPtoa = 2;               // граница по максимальному сопротивлению теплообменника\nconst limH_dPcphw = 8;             // граница по максимальному напору насоса\nconst limL_dPcphw = 3;             // граница по минимальному напору насоса\nconst limH_dPhws = 5;              // граница по максимальному сопротивлению системы ГВС\nconst limH_Te12 = 68;              // граница по максимальной температуре в систему ГВС\nconst limL_Te12 = 62;              // граница по минимальной температуре в систему ГВС\nconst limL_Te22 = 55;              // граница по минимальной температуре из системы ГВС\nconst limH_Te2  = 35;              // граница по максимальной температуре возвращаемого теплоносителя в сеть\n\nconst deviceState = {\n    tempOutAir: Tair,               // Тн.в.\n    tempInHWS: Te12,                // TE12 - Температура на подаче контура ГВ (°C)\n    tempOutHWS: Te22,                // TE22 - Температура обратки ГВ (°C) \n    tempOutNet: Te2,                // TE2 - Температура обратки в сеть (°C) \n    pressInHWS:         Pe12,       // PE12 - Давление на подаче горячей воды (бар)\n    pressOutNet:        Pe22,      // PE22 - Давление на обратке горячей воды (бар)\n    pressOutAfterPump:  Pe3,       // PE3 - Давление на обратке после насоса (бар)\n    pressInCW:          Pe23,      // PE23 - Давление подводящей холодной воды (бар)   \n    deltaPressTOA: dPtoa,\n    deltaPressPump: dPcphw,\n    deltaPressHWS: dPhws,\n    limDeltaPressTOA: lim_dPtoa,   \n    limHighDeltaPressPump: limH_dPcphw,\n    limLowDeltaPressPump: limL_dPcphw,\n    limHighDeltaPressHWS: limH_dPhws,\n    limHighTempInHWS: limH_Te12,\n    limLowTempInHWS: limL_Te12,\n    limLowTempOutHWS: limL_Te22,\n    limHighTempOutNet: limH_Te2,\n    // Timestamp\n    timestamp: Date.now(),\n}\n\nconst DEVICE_CODE = 'amirkhana99-hws-node';\nconst flowUid = node.path.split('/').find(_ => true);\nawait storeDeviceStateToCacheAsync(global, DEVICE_CODE, deviceState, flowUid);\n\nmsg.payload = deviceState;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 690,
+        "y": 180,
+        "wires": [
+            [
+                "0732cb6b645ead38"
+            ]
+        ]
+    },
+    {
+        "id": "0732cb6b645ead38",
+        "type": "debug",
+        "z": "f86b501c2fcfb0fb",
+        "name": "debug 7",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 880,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "aa9235628412db1d",
+        "type": "inject",
+        "z": "f86b501c2fcfb0fb",
+        "d": true,
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 120,
+        "wires": [
+            [
+                "881f4585f6acf03b"
+            ]
+        ]
+    },
+    {
+        "id": "881f4585f6acf03b",
+        "type": "http request",
+        "z": "f86b501c2fcfb0fb",
+        "name": "",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "yandex.com/time/sync.json?geo=43",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 310,
+        "y": 120,
+        "wires": [
+            [
+                "fd0853f16e0b8aa5"
+            ]
+        ]
+    },
+    {
+        "id": "02027787ad17723c",
+        "type": "json",
+        "z": "f86b501c2fcfb0fb",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 330,
+        "y": 180,
+        "wires": [
+            [
+                "48d0ee6f2539d1ac"
+            ]
+        ]
+    },
+    {
+        "id": "48d0ee6f2539d1ac",
+        "type": "function",
+        "z": "f86b501c2fcfb0fb",
+        "name": "get Temp",
+        "func": "msg.payload = msg.payload.clocks.kazan.weather.temp;\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 180,
+        "wires": [
+            [
+                "263e0bb65e1f4a26"
+            ]
+        ]
+    },
+    {
+        "id": "fd0853f16e0b8aa5",
+        "type": "change",
+        "z": "f86b501c2fcfb0fb",
+        "name": "",
+        "rules": [
+            {
+                "t": "change",
+                "p": "payload",
+                "pt": "msg",
+                "from": "\"43\"",
+                "fromt": "str",
+                "to": "\"kazan\"",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 510,
+        "y": 120,
+        "wires": [
+            [
+                "02027787ad17723c"
+            ]
+        ]
+    },
+    {
+        "id": "feb4d848a49c9ecb",
+        "type": "comment",
+        "z": "f86b501c2fcfb0fb",
+        "name": "Заглушка. Погода по Яндексу",
+        "info": "",
+        "x": 190,
+        "y": 60,
+        "wires": []
     }
 ]
