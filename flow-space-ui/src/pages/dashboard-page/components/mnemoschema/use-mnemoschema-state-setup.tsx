@@ -18,6 +18,12 @@ export const useMnemoschemaStateSetup = () => {
                 }
                 const dataStateEvalAttr = element.getAttribute('data-state-eval');
                 if (dataStateEvalAttr && states) {
+                    // Disabled linked devices are omitted from the state response.
+                    const bindings = element.getAttribute('data-state') ?? '';
+                    const deviceCodes = [...bindings.matchAll(/states\[['"]([^'"]+)['"]\]/g)].map(([, code]) => code);
+                    if (deviceCodes.some(code => !Object.hasOwn(states, code))) {
+                        return;
+                    }
                     try {
                         evaluateState(dataStateEvalAttr, { element, states });
                     }

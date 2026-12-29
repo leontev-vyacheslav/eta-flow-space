@@ -22,6 +22,7 @@ export class EmergencyStateService {
                     model: DeviceDataModel,
                     as: 'device',
                     required: true,
+                    where: { isEnabled: true },
                     attributes: [],
                     include: [
                         {
@@ -54,6 +55,7 @@ export class EmergencyStateService {
                     model: DeviceDataModel,
                     as: 'device',
                     required: true,
+                    where: { isEnabled: true },
                     attributes: [],
                 },
             ],
@@ -71,6 +73,7 @@ export class EmergencyStateService {
     public async getCurrentStates(userId: number) {
         const devices = await this.deviceModel.findAll({
             attributes: ['id'],
+            where: { isEnabled: true },
             include: [
                 {
                     model: UserDeviceLinkDataModel,

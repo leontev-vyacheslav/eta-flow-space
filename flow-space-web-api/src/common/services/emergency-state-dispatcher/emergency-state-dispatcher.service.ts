@@ -51,6 +51,7 @@ export class EmergencyStateDispatcherService {
         try {
             const devices = await this.deviceDataModel.findAll({
                 attributes: ['id', 'code'],
+                where: { isEnabled: true },
                 include: [
                     {
                         model: EmergencyDataModel,

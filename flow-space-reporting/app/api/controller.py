@@ -5,6 +5,7 @@ from app.auth import verify_token
 from app.db.database import get_db
 
 from app.data_models.report import Report
+from app.data_models.device import Device
 from app.data_models.user_device_link import UserDeviceLink
 from app.models.report_response_model import ReportResponseModel
 
@@ -31,9 +32,10 @@ async def get_reports_async(
 
     if report.device_id is not None:
         link_query = await session.execute(
-            select(UserDeviceLink.id).where(
+            select(UserDeviceLink.id).join(Device, Device.id == UserDeviceLink.device_id).where(
                 UserDeviceLink.user_id == token_payload.get("userId"),
                 UserDeviceLink.device_id == report.device_id,
+                Device.is_enabled.is_(True),
             )
         )
         if link_query.first() is None:

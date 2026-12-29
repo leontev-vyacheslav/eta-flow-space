@@ -30,7 +30,11 @@ class EmergencySummaryRepository:
 
         # Only snapshots that carry a reasons array (every row today); deviceId/createdAt use idx_emergency_state_device
         conditions = [
-            EmergencyState.device_id.in_(select(UserDeviceLink.device_id).where(UserDeviceLink.user_id == user_id)),
+            EmergencyState.device_id.in_(
+                select(UserDeviceLink.device_id)
+                .join(Device, Device.id == UserDeviceLink.device_id)
+                .where(UserDeviceLink.user_id == user_id, Device.is_enabled.is_(True))
+            ),
             EmergencyState.state.has_key(literal_column("'reasons'")),
         ]
         if device_id is not None:

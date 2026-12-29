@@ -35,6 +35,7 @@ export class DeviceStateDispatcherService {
             const devices = await this.deviceDataModel.findAll({
                 attributes: ['id', 'updateStateInterval', 'lastStateUpdate'],
                 where: {
+                    isEnabled: true,
                     lastStateUpdate: {
                         [Op.or]: [
                             {
@@ -59,11 +60,21 @@ export class DeviceStateDispatcherService {
                 }
 
                 try {
-                    await this.sequelize.transaction(async (t) => {
+                    const stored = await this.sequelize.transaction(async (t) => {
+                        // Recheck while taking the row lock: a device can be disabled after the due-device query.
+                        const [count] = await this.deviceDataModel.update(
+                            { lastStateUpdate: now },
+                            { where: { id: device.id, isEnabled: true }, transaction: t },
+                        );
+                        if (count === 0) {
+                            return false;
+                        }
                         await this.deviceStateDataModel.create({ deviceId: device.id, state: deviceState }, { transaction: t });
-                        await this.deviceDataModel.update({ lastStateUpdate: now }, { where: { id: device.id }, transaction: t });
+                        return true;
                     });
-                    updated++;
+                    if (stored) {
+                        updated++;
+                    }
                 } catch (error) {
                     failed++;
                     this.logger.error('The device state update transaction failed', error);

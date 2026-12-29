@@ -37,7 +37,18 @@ export class DevicePoolSyncService implements OnModuleInit, OnModuleDestroy {
             this.logger.log('Running scheduled devices sync...');
 
             const devices = await this.deviceDataModel.findAll({
-                attributes: ['id', 'code', 'name', 'description', 'updateStateInterval', 'lastStateUpdate', 'settings', 'flowId', 'objectLocationId'],
+                attributes: [
+                    'id',
+                    'code',
+                    'name',
+                    'description',
+                    'isEnabled',
+                    'updateStateInterval',
+                    'lastStateUpdate',
+                    'settings',
+                    'flowId',
+                    'objectLocationId',
+                ],
                 include: [
                     {
                         model: FlowDataModel,

@@ -39,6 +39,13 @@ export class DeviceDataModel extends Model {
     })
     declare description: string;
 
+    @Column({
+        type: DataType.BOOLEAN,
+        allowNull: false,
+        defaultValue: true,
+    })
+    declare isEnabled: boolean;
+
     @ForeignKey(() => DeviceTypeDataModel)
     @Column(DataType.INTEGER)
     declare deviceTypeId: number | null;

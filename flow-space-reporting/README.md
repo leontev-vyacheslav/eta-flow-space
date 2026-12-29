@@ -2,6 +2,12 @@
 
 Reporting service for Eta Flow Space platform.
 
+Device-specific report definitions and accounting sheets require an enabled
+device (`device."isEnabled" = true`) as well as an existing user-device link.
+The emergency summary excludes disabled devices, retaining their stored history.
+Apply the [device-enablement migration](../database/README.md#enable-or-disable-a-device)
+before deploying this reporting change.
+
 ## Stack
 
 - **FastAPI** - Async web framework

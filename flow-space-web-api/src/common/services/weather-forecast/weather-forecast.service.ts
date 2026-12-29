@@ -149,6 +149,7 @@ export class WeatherForecastService implements OnModuleInit {
                     as: 'devices',
                     attributes: [],
                     required: true,
+                    where: { isEnabled: true },
                     include: [{ model: UserDeviceLinkDataModel, as: 'userDeviceLinks', attributes: [], where: { userId }, required: true }],
                 },
             ],

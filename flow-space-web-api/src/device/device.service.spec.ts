@@ -6,7 +6,7 @@ describe('DeviceService.getDevice', () => {
 
     const setup = (selector: { sourceDeviceId: number } | null, selectorRows: { device: object }[] = []) => {
         const deviceModel = {
-            findByPk: jest.fn().mockResolvedValue({
+            findOne: jest.fn().mockResolvedValue({
                 ...own,
                 flow: null,
                 objectLocation: null,
@@ -31,9 +31,11 @@ describe('DeviceService.getDevice', () => {
 
         expect(device.mnemoschemaCode).toBe('new-boiler-room');
         expect(device.linkedDevices).toEqual([own]);
+        expect(deviceModel.findOne).toHaveBeenCalledWith(expect.objectContaining({ where: { id: 7, isEnabled: true } }));
         expect(deviceModel.findAll).toHaveBeenCalledWith(
             expect.objectContaining({
                 include: [{ model: ReportDataModel, as: 'reports', limit: 10 }],
+                where: { id: 7, isEnabled: true },
             }),
         );
         expect(selectorModel.findAll).not.toHaveBeenCalled();
@@ -52,10 +54,28 @@ describe('DeviceService.getDevice', () => {
                 include: [
                     expect.objectContaining({
                         as: 'device',
+                        where: { isEnabled: true },
                         include: [{ model: ReportDataModel, as: 'reports', limit: 10 }],
                     }),
                 ],
             }),
         );
+    });
+
+    it('does not resolve linked devices for a disabled or missing device', async () => {
+        const { service, deviceModel, selectorModel } = setup(null);
+        deviceModel.findOne.mockResolvedValue(null);
+
+        expect(await service.getDevice(7)).toBeNull();
+        expect(selectorModel.findOne).not.toHaveBeenCalled();
+    });
+
+    it('filters device lists and code lookups by the enabled flag', async () => {
+        const { service, deviceModel } = setup(null);
+        await service.getDevices(12);
+        expect(deviceModel.findAll).toHaveBeenCalledWith(expect.objectContaining({ where: { isEnabled: true } }));
+
+        await service.getDeviceByCode('new-boiler-room');
+        expect(deviceModel.findOne).toHaveBeenCalledWith({ where: { code: 'new-boiler-room', isEnabled: true } });
     });
 });

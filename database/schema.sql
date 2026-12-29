@@ -96,8 +96,16 @@ CREATE TABLE public.device (
     "createdAt" timestamp with time zone NOT NULL,
     "updatedAt" timestamp with time zone NOT NULL,
     "order" integer,
-    "deviceTypeId" integer
+    "deviceTypeId" integer,
+    "isEnabled" boolean DEFAULT true NOT NULL
 );
+
+
+--
+-- Name: COLUMN device."isEnabled"; Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON COLUMN public.device."isEnabled" IS 'Enables state storage, alarm processing and visibility in the UI';
 
 
 --

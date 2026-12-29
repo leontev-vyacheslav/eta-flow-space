@@ -40,6 +40,40 @@ stop/start commands, and limitations.
    (The `\restrict` lines carry a random key that changes on every dump.)
 4. If a model in `flow-space-web-api/src/database/models` is affected, update it in the same commit.
 
+## Enable or disable a device
+
+The prepared `2026-12-29-add-device-enabled.sql` migration adds `device."isEnabled"`.
+Existing and newly registered devices default to `true`. Apply the migration before
+deploying the API and reporting service, then deploy the shared Node-RED helper used by instances A/B/C.
+The migration has been verified only against disposable PostgreSQL; it has **not
+been applied to production**. The reference schema includes the column for fresh installs.
+
+Manage the flag directly in the database, using the device's unique code:
+
+```sql
+UPDATE public.device
+SET "isEnabled" = false, "updatedAt" = now()
+WHERE code = 'your-device-code';
+```
+
+Set it to `true` to resume monitoring. Disabled devices receive no new PostgreSQL
+device-state history, skip alarm processing, and disappear from API device/flow
+lists, map data, linked-device state/report menus and alarm lists. Device-specific
+API routes and accounting reports reject access while disabled; PDF emergency
+summaries also exclude disabled devices. Existing history, diagram selectors,
+access links and settings are retained for re-enabling.
+
+The API reads the flag from PostgreSQL for history dispatch and route access.
+Node-RED skips Redis state writes once the five-minute device-metadata sync has
+propagated the flag. Disabled devices stay in that metadata cache so legacy flow
+indexes do not shift. Existing Redis state expires under its normal TTL. UI metadata
+responses are cached for up to five minutes; reload the UI after this interval.
+A saved startup link to a disabled device falls back to the first enabled device.
+All-disabled accounts keep the existing empty state.
+
+This setting controls monitoring and storage. Hardware polling schedules and
+shared weather collection continue running.
+
 ## Applied migrations
 
 | File | Applied on production |
@@ -104,6 +138,7 @@ stop/start commands, and limitations.
 | `2026-12-21-rename-chatter-state-properties.sql` | not yet; renames the seven Chatter boolean fields in history; deploy the collector and static schema before applying |
 | `2026-12-24-fix-tsarevo2-pump-emergencies.sql` | not yet; extends НС1 reason 13 and adds НП1/НП2 reasons 34/35; deploy the corrected collector first; 200 collector/evaluator and 33 disposable PostgreSQL checks passed |
 | `2026-12-25-add-statum-emergency-rules.sql` | not yet; extends reasons 13–27 and adds НП1/НП2 32/33 and ЩУК 34; 1,845 evaluator and 72 disposable PostgreSQL checks passed |
+| `2026-12-29-add-device-enabled.sql` | not yet; adds the non-null `isEnabled` flag, defaulting to true; deploy the API, reporting service and shared Node-RED helper after applying |
 
 The 25 December Statum migration extends reasons **13–27** to trigger on equipment
 fault status **or** a named numeric alarm code, and adds **32 / 33** for the two

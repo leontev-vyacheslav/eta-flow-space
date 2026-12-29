@@ -11,6 +11,15 @@ Each `device:<id>` JSON item includes `objectLocationId` and a nested `objectLoc
 `objectLocation: null`. Coordinates retain PostgreSQL DECIMAL serialization as strings;
 consumers convert them to numbers before making weather requests.
 
+`device."isEnabled"` controls state storage, alarm processing and device visibility.
+It defaults to `true`; disabling a device retains its history and registration.
+API device/flow lists, linked devices and alarm lists include only enabled devices,
+and the device-ownership guard rejects disabled devices even when a response was cached.
+The shared device metadata cache includes disabled devices with their flag so
+Node-RED can skip state writes without changing legacy flow indexes.
+Apply the [database migration and operating instructions](../database/README.md#enable-or-disable-a-device)
+before deploying this API change.
+
 ## Weather forecasts
 
 `WeatherModule` collects OpenWeather's complete five-day / three-hour forecast independently of

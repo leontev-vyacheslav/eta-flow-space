@@ -23,8 +23,13 @@ export const HomePage = () => {
             }
             const path = `/${flow.code}/device/${device.id}`;
             const lastNavigationPath = localStorage.getItem('lastNavigationPath');
+            const savedDeviceId = lastNavigationPath?.match(/\/device\/(\d+)$/)?.[1];
+            const savedDeviceIsAvailable = !savedDeviceId || flows.some(f => f.devices.some(d => d.id === Number(savedDeviceId)));
+            if (lastNavigationPath && !savedDeviceIsAvailable) {
+                localStorage.removeItem('lastNavigationPath');
+            }
 
-            navigate(lastNavigationPath ? lastNavigationPath : path, { replace: true });
+            navigate(lastNavigationPath && savedDeviceIsAvailable ? lastNavigationPath : path, { replace: true });
     }, [flows, navigate, treeViewRef]);
 
     return <div className='dx-widget dx-nodata' style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '50vh' }}><div>{formatMessage('noDataText')}</div></div>;

@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import TYPE_CHECKING, Optional
 
-from sqlalchemy import Integer, String, DateTime, JSON, ForeignKey
+from sqlalchemy import Boolean, Integer, String, DateTime, JSON, ForeignKey, true
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.data_models.base import Base, TimestampMixin
@@ -23,6 +23,7 @@ class Device(Base, TimestampMixin):
     code: Mapped[str] = mapped_column(String(32), nullable=False, unique=True)
     name: Mapped[str | None] = mapped_column(String(32))
     description: Mapped[str | None] = mapped_column(String(32))
+    is_enabled: Mapped[bool] = mapped_column(Boolean, name="isEnabled", nullable=False, server_default=true())
     device_type_id: Mapped[int | None] = mapped_column(
         ForeignKey("device_type.id"), name="deviceTypeId"
     )

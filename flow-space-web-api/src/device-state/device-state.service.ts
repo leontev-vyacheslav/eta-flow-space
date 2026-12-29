@@ -37,12 +37,7 @@ export class DeviceStateService {
     async getDeviceStatesByDates(deviceId: number, beginDate: Date, endDate: Date, fields: string[]): Promise<DeviceStateDataModel[]> {
         const deviceStateFields: ProjectionAlias[] = fields.map((f): ProjectionAlias => [literal(`"DeviceStateDataModel"."state" ${fieldToJsonbPath(f)}`), f]);
 
-        const notNullConditions = fields.map((f) =>
-            where(
-                literal(`"DeviceStateDataModel"."state" ${fieldToJsonbPath(f)}`),
-                { [Op.ne]: null },
-            ),
-        );
+        const notNullConditions = fields.map((f) => where(literal(`"DeviceStateDataModel"."state" ${fieldToJsonbPath(f)}`), { [Op.ne]: null }));
 
         const deviceStates = await this.deviceStateModel.findAll({
             attributes: ['id', 'deviceId', ...deviceStateFields, 'createdAt'],
@@ -81,12 +76,13 @@ export class DeviceStateService {
                               model: this.deviceModel,
                               as: 'device',
                               attributes: ['code'],
+                              where: { isEnabled: true },
                               required: true,
                           },
                       ],
                   })
               ).map((l) => ({ id: l.deviceId, code: l.device.code }))
-            : await this.deviceModel.findAll({ attributes: ['id', 'code'], where: { id: targetDeviceId } });
+            : await this.deviceModel.findAll({ attributes: ['id', 'code'], where: { id: targetDeviceId, isEnabled: true } });
 
         for (const linkedDevice of linkedDevices) {
             const linkedDeviceId = linkedDevice.id;

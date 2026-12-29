@@ -23,26 +23,30 @@ describe('DeviceStateService.getDeviceStates', () => {
             {} as I18nService,
         );
 
-        return { service, selectorModel };
+        return { service, selectorModel, deviceModel, store };
     };
 
     it('a device without a selector gets its live state, keyed by its code (was a 500)', async () => {
-        const { service, selectorModel } = setup(null, { 7: { t: 70 } });
+        const { service, selectorModel, deviceModel } = setup(null, { 7: { t: 70 } });
 
         const states = await service.getDeviceStates(7);
 
         expect(Object.keys(states)).toEqual(['new-boiler-room']);
         expect(states['new-boiler-room'].state).toEqual({ isConnected: true, t: 70 });
         expect(selectorModel.findAll).not.toHaveBeenCalled();
+        expect(deviceModel.findAll).toHaveBeenCalledWith(expect.objectContaining({ where: { id: 7, isEnabled: true } }));
     });
 
     it('a device with a selector gets the states of every device on the diagram', async () => {
-        const { service } = setup({ sourceDeviceId: 7 }, { 7: { t: 70 } });
+        const { service, selectorModel } = setup({ sourceDeviceId: 7 }, { 7: { t: 70 } });
 
         const states = await service.getDeviceStates(7);
 
         expect(Object.keys(states)).toEqual(['new-boiler-room', 'meter']);
         expect(states['new-boiler-room'].state).toEqual({ isConnected: true, t: 70 });
         expect(states['meter'].state).toEqual({ isConnected: false });
+        expect(selectorModel.findAll).toHaveBeenCalledWith(
+            expect.objectContaining({ include: [expect.objectContaining({ where: { isEnabled: true }, required: true })] }),
+        );
     });
 });

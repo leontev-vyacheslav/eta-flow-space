@@ -4,6 +4,16 @@ This directory is `/data` for `eta-flow-space-nodered-a` (editor port 1895).
 The exported tabs cover Tsarevo-1/2, Spring-1/2, Statum, Amirkhana-99, ART City and Chatter. Shared settings,
 readers and helpers in this directory are also mounted by instances B and C.
 
+## Device enablement
+
+The shared `storeDeviceStateToCacheAsync` helper skips Redis state writes when cached
+device metadata has `isEnabled: false`. The API refreshes this database flag every
+five minutes. Disabled registrations stay in the metadata cache, preserving legacy
+flow indexes; older metadata without the flag keeps the previous enabled behavior.
+Polling and shared weather schedules continue running. See the
+[database instructions](../database/README.md#enable-or-disable-a-device) for migration,
+deployment order and the reversible database switch. No Node-RED flow edits are required.
+
 ## Shared weather state mapping
 
 All 12 weather-enabled controller collectors in A and B use

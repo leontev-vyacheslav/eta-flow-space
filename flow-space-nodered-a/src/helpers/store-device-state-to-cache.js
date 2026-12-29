@@ -25,7 +25,9 @@ async function storeDeviceStateToCacheAsync(global, deviceCode, deviceState, flo
     if (!device && devices.some(d => d.flow?.uid === deviceCode) && (flowUid === undefined || typeof flowUid === 'number')) {
         console.warn(`storeDeviceStateToCacheAsync: legacy call by flow index (${deviceCode}, ${flowUid ?? 0}); use the device code`);
         device = await getDeviceByFlowIndexAsync(global, deviceCode, flowUid ?? 0);
-        if (!device) return;
+        if (!device) {
+            return;
+        }
     } else {
         if (!device) {
             throw new Error(`storeDeviceStateToCacheAsync: device "${deviceCode}" is not in the device cache`);
@@ -33,6 +35,12 @@ async function storeDeviceStateToCacheAsync(global, deviceCode, deviceState, flo
         if (flowUid !== undefined && device.flow?.uid !== flowUid) {
             throw new Error(`storeDeviceStateToCacheAsync: device "${deviceCode}" belongs to flow ${device.flow?.uid}, not ${flowUid}`);
         }
+    }
+
+    // Keep disabled devices in the metadata cache so legacy flow indexes stay stable.
+    // Older cache entries have no flag and retain their existing enabled behavior.
+    if (device.isEnabled === false) {
+        return;
     }
 
     await redisClient.set(

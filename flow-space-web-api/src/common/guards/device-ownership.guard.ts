@@ -1,5 +1,5 @@
 import { Injectable, CanActivate, ExecutionContext, ForbiddenException, BadRequestException, UnauthorizedException } from '@nestjs/common';
-import { UserDeviceLinkDataModel } from '../../database/models';
+import { DeviceDataModel, UserDeviceLinkDataModel } from '../../database/models';
 import { AuthenticatedRequestModel } from '../../models/authenticated-request.model';
 import { I18nService } from 'nestjs-i18n';
 
@@ -28,6 +28,7 @@ export class DeviceOwnershipGuard implements CanActivate {
 
         const userDeviceLink = await UserDeviceLinkDataModel.findOne({
             where: { userId, deviceId },
+            include: [{ model: DeviceDataModel, as: 'device', attributes: [], where: { isEnabled: true }, required: true }],
         });
 
         if (!userDeviceLink) {
