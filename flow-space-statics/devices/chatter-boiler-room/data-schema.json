@@ -365,7 +365,7 @@
           "type": "string",
           "description": "Описание погоды из первого элемента weather провайдера",
           "ui": {
-            "group": 1,
+            "group": 4,
             "editor": {
               "editorType": "dxTextBox",
               "label": {
@@ -382,7 +382,7 @@
           "type": "string",
           "description": "Код значка погоды провайдера с признаком дня или ночи, например 04d",
           "ui": {
-            "group": 1,
+            "group": 4,
             "editor": {
               "editorType": "dxTextBox",
               "label": {
@@ -400,7 +400,7 @@
           "description": "Температура наружного воздуха",
           "unit": "°C",
           "ui": {
-            "group": 1,
+            "group": 4,
             "editor": {
               "editorType": "dxNumberBox",
               "label": {
@@ -420,7 +420,7 @@
           "description": "Атмосферное давление, приведенное к уровню моря",
           "unit": "гПа",
           "ui": {
-            "group": 1,
+            "group": 4,
             "editor": {
               "editorType": "dxNumberBox",
               "label": {
@@ -440,7 +440,7 @@
           "description": "Относительная влажность воздуха",
           "unit": "%",
           "ui": {
-            "group": 1,
+            "group": 4,
             "editor": {
               "editorType": "dxNumberBox",
               "label": {
@@ -474,7 +474,7 @@
           "description": "Скорость ветра",
           "unit": "м/с",
           "ui": {
-            "group": 1,
+            "group": 4,
             "editor": {
               "editorType": "dxNumberBox",
               "label": {
@@ -494,7 +494,7 @@
           "description": "Направление, откуда дует ветер",
           "unit": "°",
           "ui": {
-            "group": 1,
+            "group": 4,
             "editor": {
               "editorType": "dxNumberBox",
               "label": {
@@ -514,7 +514,7 @@
           "description": "Скорость порывов ветра; поле присутствует, если его вернул провайдер погоды",
           "unit": "м/с",
           "ui": {
-            "group": 1,
+            "group": 4,
             "editor": {
               "editorType": "dxNumberBox",
               "label": {
@@ -658,6 +658,12 @@
         "name": "alarms",
         "caption": "Сигнализация",
         "order": 300
+      },
+      {
+        "id": 4,
+        "name": "weather",
+        "caption": "Погода",
+        "order": 400
       }
     ]
   }
