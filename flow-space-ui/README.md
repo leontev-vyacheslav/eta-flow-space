@@ -109,6 +109,20 @@ refresh, scrolling and error recovery on desktop and phones. Run
 Formatting and timezone cases run separately with
 `node --test --test-isolation=none e2e/weather-forecast.test.ts`.
 
+## Schema property order
+
+Grouped property rows on the map and in the parameter form respect optional
+numeric `ui.order` values on individual schema properties. Smaller values appear
+first within each group; equal values retain their incoming order. Properties
+without a finite numeric order follow the ordered fields in their existing order.
+Group placement still uses the separate `ui.groups[].order` setting.
+
+Weather schemas use 10–80 for description, temperature, humidity, pressure,
+wind speed, wind direction, gusts and provider icon. Set the wind orders on
+the individual `WeatherWindModel` properties. This controls display regardless
+of JSON key order in incoming states. Existing editor visibility is preserved;
+diagram popovers retain their explicit SVG `data-state` property lists.
+
 ## Dialog headers
 
 Weather forecasts, emergency logs, graphs and JSON views share `AppDialogTitle` in

@@ -400,6 +400,7 @@
           "description": "Описание погоды из первого элемента weather провайдера",
           "ui": {
             "group": 10,
+            "order": 10,
             "editor": {
               "editorType": "dxTextBox",
               "label": {
@@ -418,6 +419,7 @@
           "unit": "°C",
           "ui": {
             "group": 10,
+            "order": 20,
             "editor": {
               "editorType": "dxNumberBox",
               "label": {
@@ -438,6 +440,7 @@
           "unit": "%",
           "ui": {
             "group": 10,
+            "order": 30,
             "editor": {
               "editorType": "dxNumberBox",
               "label": {
@@ -458,6 +461,7 @@
           "unit": "гПа",
           "ui": {
             "group": 10,
+            "order": 40,
             "editor": {
               "editorType": "dxNumberBox",
               "label": {
@@ -479,6 +483,7 @@
           "description": "Код значка погоды провайдера с признаком дня или ночи, например 04d",
           "ui": {
             "group": 10,
+            "order": 80,
             "editor": {
               "editorType": "dxTextBox",
               "label": {
@@ -509,6 +514,7 @@
           "unit": "м/с",
           "ui": {
             "group": 10,
+            "order": 50,
             "editor": {
               "editorType": "dxNumberBox",
               "label": {
@@ -529,6 +535,7 @@
           "unit": "°",
           "ui": {
             "group": 10,
+            "order": 60,
             "editor": {
               "editorType": "dxNumberBox",
               "label": {
@@ -549,6 +556,7 @@
           "unit": "м/с",
           "ui": {
             "group": 10,
+            "order": 70,
             "editor": {
               "editorType": "dxNumberBox",
               "label": {

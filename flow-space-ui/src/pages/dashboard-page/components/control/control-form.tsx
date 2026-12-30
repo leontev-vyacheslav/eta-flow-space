@@ -5,7 +5,7 @@ import { useCallback, useMemo, useRef } from 'react';
 import { useDashboardPage } from '../../dashboard-page-context';
 import type { ControlFormProps } from '../../models/control-form-props';
 import { useScreenSize } from '../../../../utils/media-query';
-import type { SchemaTypeInfoPropertiesChainModel } from '../../../../helpers/data-helper';
+import { sortSchemaPropertiesByOrder, type SchemaTypeInfoPropertiesChainModel } from '../../../../helpers/data-helper';
 
 import './control-form.scss';
 
@@ -28,7 +28,7 @@ export const ControlForm = ({ onFieldDataChanged }: ControlFormProps) => {
 
         const groups = dataschema.ui?.groups;
         const grouped =
-            schemaTypeInfoPropertiesChain
+            sortSchemaPropertiesByOrder(schemaTypeInfoPropertiesChain)
                 .filter(p => (!!p.typeInfo?.ui.editor))
                 .map(({ typeInfo, propertiesChainValuePair }) => {
                     const editor = { ...typeInfo!.ui.editor };

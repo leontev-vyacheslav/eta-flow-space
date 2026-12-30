@@ -18,6 +18,19 @@ export type SchemaTypeInfoPropertiesChainModel = {
     propertiesChainValuePair: PropertiesChainValuePairModel
 }
 
+export function sortSchemaPropertiesByOrder(properties: SchemaTypeInfoPropertiesChainModel[]): SchemaTypeInfoPropertiesChainModel[] {
+    return [...properties].sort((left, right) => {
+        const leftValue = left.typeInfo?.ui?.order;
+        const rightValue = right.typeInfo?.ui?.order;
+        const leftOrder = typeof leftValue === 'number' && Number.isFinite(leftValue) ? leftValue : Infinity;
+        const rightOrder = typeof rightValue === 'number' && Number.isFinite(rightValue) ? rightValue : Infinity;
+        if (leftOrder === rightOrder) {
+            return 0;
+        }
+        return leftOrder < rightOrder ? -1 : 1;
+    });
+}
+
 export function getKeyValuePairs(data: any): PropertiesChainValuePairModel[] {
     const propertiesChainValuePairs: PropertiesChainValuePairModel[] = [];
 

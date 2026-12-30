@@ -1,6 +1,6 @@
 import { Fragment, useCallback, useMemo } from "react";
 
-import { getKeyValuePairs, getSchemaTypeInfo, type PropertiesChainValuePairModel, type SchemaTypeInfoModel, type SchemaTypeInfoPropertiesChainModel } from "../../helpers/data-helper";
+import { getKeyValuePairs, getSchemaTypeInfo, sortSchemaPropertiesByOrder, type PropertiesChainValuePairModel, type SchemaTypeInfoModel, type SchemaTypeInfoPropertiesChainModel } from "../../helpers/data-helper";
 import { useScreenSize } from "../../utils/media-query";
 import { CheckedIcon, EmergencyWarning, EmergencyWarningOff, GraphIcon, LocationIcon, UncheckedIcon, WarningIcon } from "../../constants/app-icons";
 import type { MapPagePopupContentProps } from "../../models/map-page-popup-content-props";
@@ -71,7 +71,7 @@ export const MapPagePopupContent = ({ device, deviceState, dataschema, emergency
         if (dataschema && schemaTypeInfoPropertiesChain) {
             const groups = dataschema.ui?.groups;
             const grouped =
-                schemaTypeInfoPropertiesChain
+                sortSchemaPropertiesByOrder(schemaTypeInfoPropertiesChain)
                     .filter(p => (!!p.typeInfo?.ui.editor))
                     .reduce((acc, item) => {
                         const key = groups?.find((g: { id: number; }) => g.id === item.typeInfo!.ui.group)?.id || item.typeInfo!.ui.group;

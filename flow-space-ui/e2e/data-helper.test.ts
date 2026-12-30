@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { getKeyValuePairs, getSchemaTypeInfo } from '../src/helpers/data-helper.ts';
+import { getKeyValuePairs, getSchemaTypeInfo, sortSchemaPropertiesByOrder } from '../src/helpers/data-helper.ts';
 
 test('nested weather and array values retain their full property paths', () => {
     const pairs = getKeyValuePairs({
@@ -30,4 +30,36 @@ test('weather paths resolve schema labels and units without adding visible form 
     }
     assert(!schema.required.includes('weather'));
     assert.deepEqual(getKeyValuePairs({ isConnected: true }), [{ propertiesChain: 'isConnected', value: true, arrayIndex: undefined }]);
+});
+
+test('weather display order follows every device schema instead of incoming state order', () => {
+    const codes = ['art-city', 'chatter', 'gagarin', 'kirov', 'komarova', 'muslum-7', 'muslum-9', 'nurlat-5', 'spring1', 'spring2', 'statum', 'tsarevo2'];
+    const expected = ['description', 'temp', 'humidity', 'pressure', 'wind.speed', 'wind.deg', 'wind.gust', 'icon'].map(field => `weather.${field}`);
+    for (const code of codes) {
+        const schema = JSON.parse(readFileSync(new URL(`../../flow-space-statics/devices/${code}-boiler-room/data-schema.json`, import.meta.url), 'utf8'));
+        const pairs = getKeyValuePairs({
+            timestamp: 1,
+            weather: { icon: '01d', wind: { gust: null, deg: 0, speed: 0 }, pressure: null, humidity: 75, temp: 0, description: 'ясно' },
+            isConnected: false,
+        });
+        const properties = pairs.map(pair => ({ typeInfo: getSchemaTypeInfo(pair.propertiesChain, schema), propertiesChainValuePair: pair }));
+        const original = [...properties];
+        const sorted = sortSchemaPropertiesByOrder(properties);
+        assert.deepEqual(sorted.filter(property => property.propertiesChainValuePair.propertiesChain.startsWith('weather.')).map(property => property.propertiesChainValuePair.propertiesChain), expected, code);
+        assert.deepEqual(sorted.filter(property => !property.propertiesChainValuePair.propertiesChain.startsWith('weather.')).map(property => property.propertiesChainValuePair.propertiesChain), ['timestamp', 'isConnected'], code);
+        assert.deepEqual(properties, original, `${code}: input order must remain intact`);
+
+        const partial = properties.filter(property => !['weather.icon', 'weather.wind.gust'].includes(property.propertiesChainValuePair.propertiesChain));
+        assert.deepEqual(sortSchemaPropertiesByOrder(partial).filter(property => property.propertiesChainValuePair.propertiesChain.startsWith('weather.')).map(property => property.propertiesChainValuePair.propertiesChain), expected.filter(field => !['weather.icon', 'weather.wind.gust'].includes(field)), code);
+    }
+});
+
+test('property order accepts zero and negative values and preserves ties and unconfigured fields', () => {
+    const orders = [undefined, 10, 0, 10, -10, '1', Infinity, NaN];
+    const properties = orders.map((order, index) => ({
+        typeInfo: { typeName: 'number', ui: { order } },
+        propertiesChainValuePair: { propertiesChain: `field${index}`, value: index },
+    }));
+    assert.deepEqual(sortSchemaPropertiesByOrder(properties).map(property => property.propertiesChainValuePair.propertiesChain), ['field4', 'field2', 'field1', 'field3', 'field0', 'field5', 'field6', 'field7']);
+    assert.deepEqual(sortSchemaPropertiesByOrder(properties.filter(property => !Number.isFinite(property.typeInfo.ui.order))), properties.filter(property => !Number.isFinite(property.typeInfo.ui.order)));
 });
