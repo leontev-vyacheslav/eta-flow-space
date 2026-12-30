@@ -1,5 +1,26 @@
 # Котельная ЖК Весна-2 — mnemoschema
 
+## Direct inlet/outlet joins — 30 December 2026
+
+The four external pipe ends now meet their existing triangular connectors
+exactly, following the shared [end-connector rule](../../../.docs/mnemoschema-components.md#pipeline-colours-and-end-connectors).
+Only the attached line endpoints move; connector geometry, flow direction,
+captions, equipment, state bindings and the other pipe endpoints are preserved.
+The slightly sloped gas and source-water pipes also meet the marker centerlines.
+
+| Connector | Contact point after all transforms | Contact on triangle | Previous endpoint gap (x / y) |
+|---|---|---|---|
+| Г1 | (−28.6, 456.5) | Right-facing tip | 6 / −0.3 |
+| Т1 | (616, 374.3) | Base midpoint | −3.3 / 0 |
+| Т2 | (615, 413.5) | Left-facing tip | −2.3 / 0 |
+| В1 | (616, 469.2) | Left-facing tip | −3.3 / 0.2 |
+
+Previous gaps are signed endpoint-minus-contact offsets in native SVG units.
+All four contacts now have zero offset on both axes. The existing marker
+sizes, colours and «Г1» caption remain local legacy artwork.
+See [before/after previews and native checks](../../../.reports/2026-12-30-spring2-connectors/README.md).
+Changes are local and undeployed.
+
 ## Boiler working-state charts — 27 December 2026
 
 The shared `BoilerModel.properties.isWorking.ui.chart` now enables the chart

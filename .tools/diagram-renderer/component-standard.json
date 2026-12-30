@@ -19,7 +19,7 @@
       "fill": "none", "pointerEvents": "none"
     }
   },
-  "connector": { "width": 10, "height": 10, "stroke": "none", "labelOffsetY": 19, "gasColor": "#FF9800", "supplyColor": "#FF0000", "returnColor": "#0000FF", "waterColor": "#0083CD", "supplyLabel": "Т1", "returnLabel": "Т2", "waterLabel": "В1" },
+  "connector": { "width": 10, "height": 10, "stroke": "none", "pipeGap": 0, "axisOffset": 0, "labelOffsetY": 19, "gasColor": "#FF9800", "supplyColor": "#FF0000", "returnColor": "#0000FF", "waterColor": "#0083CD", "supplyLabel": "Т1", "returnLabel": "Т2", "waterLabel": "В1" },
   "boiler": { "width": 65, "height": 70, "strokeWidth": 1, "activeStrokeWidth": 1, "burnerWidth": 40, "burnerHeight": 30, "burnerRadius": 5, "flameWidth": 18, "flameHeight": 27 },
   "flameGlow": { "reference": "spring2-boiler-room", "filter": "drop-shadow(0 0 4px rgba(255, 100, 0, 0.8))", "opacityMin": 0.6, "opacityMax": 1, "durationSeconds": 3, "easing": "ease-in-out", "iterations": "infinite" },
   "pump": { "frameWidth": 27, "frameHeight": 27, "frameRadius": 3, "radius": 10, "innerRadius": 10, "strokeWidth": 1, "activeStrokeWidth": 1, "innerStrokeWidth": 0.25 },

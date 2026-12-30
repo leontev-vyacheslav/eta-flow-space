@@ -149,6 +149,15 @@ The triangle points with the actual flow. Supply uses red `#FF0000` / «Т1», r
 blue `#0000FF` / «Т2», source water cyan `#0083CD` / «В1», and gas orange / «Газ».
 Keep confirmed site-specific connection names; a label does not establish a PLC tag.
 Connect pipes directly to the triangle without a decorative tail or an elbow dot.
+The pipe endpoint must coincide with the triangle's inward-facing tip or base
+midpoint, whichever faces the drawing's pipework: **zero gap** and **zero offset
+from the triangle's centerline** (`connector.pipeGap` / `connector.axisOffset`).
+Measure the contact after all element and ancestor transforms. Extend the attached
+pipe to that exact point when closing a gap; keep the triangle, flow direction,
+caption and other pipe endpoint in place. Do not mask a gap with an oversized
+stroke or a junction dot. Check both the horizontal and vertical coordinates,
+including slightly sloped pipes. Spring-2's «Г1», «Т1», «Т2» and «В1» demonstrate
+the direct joins; its established gas caption remains «Г1».
 Remove obsolete in-line circular direction arrows and verbose «к потребителю» /
 «от потребителя» captions when adopting this convention. Pump rotors, functional
 flow sensors and check valves remain equipment symbols, not decorative direction arrows.

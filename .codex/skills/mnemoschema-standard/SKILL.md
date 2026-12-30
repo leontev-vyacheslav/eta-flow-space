@@ -68,6 +68,13 @@ prove that only text and `aria-label` changed, and preserve original line ending
   pointing with the flow. Center the short caption below: `Т1`, `Т2`, `В1` or `Газ`.
   Preserve the site's actual connection names when established. Omit verbose
   «к потребителю» / «от потребителя» captions and obsolete in-line circular arrows.
+  Join the pipe endpoint exactly to the triangle's inward-facing tip or base
+  midpoint, with zero gap and zero centerline offset after all transforms
+  (`connector.pipeGap` / `connector.axisOffset`). When closing a gap, extend only
+  the attached pipe end; preserve the marker, caption and other pipe endpoint.
+  Check both coordinates, including sloped pipes; do not hide gaps with wider
+  strokes, decorative tails or junction dots. See the guide's
+  [end-connector rule](../../../.docs/mnemoschema-components.md#pipeline-colours-and-end-connectors).
   Preserve functional flow-sensor symbols and their readings; they are equipment,
   rather than decorative arrows or pump operating-state indicators.
 - Use Spring-2's top-panel structure: date/time and weather at left, the exact
