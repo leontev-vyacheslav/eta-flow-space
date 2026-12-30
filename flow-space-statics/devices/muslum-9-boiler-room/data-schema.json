@@ -992,23 +992,6 @@
             }
           }
         },
-        "icon": {
-          "type": "string",
-          "description": "Код значка погоды провайдера с признаком дня или ночи, например 04d",
-          "ui": {
-            "group": 15,
-            "editor": {
-              "editorType": "dxTextBox",
-              "label": {
-                "text": "Код значка погоды"
-              },
-              "editorOptions": {
-                "readOnly": true
-              },
-              "visible": false
-            }
-          }
-        },
         "temp": {
           "type": "number",
           "description": "Температура наружного воздуха",
@@ -1019,26 +1002,6 @@
               "editorType": "dxNumberBox",
               "label": {
                 "text": "Температура воздуха"
-              },
-              "editorOptions": {
-                "readOnly": true
-              },
-              "visible": false
-            },
-            "chart": {}
-          }
-        },
-        "pressure": {
-          "type": "number",
-          "nullable": true,
-          "description": "Атмосферное давление, приведенное к уровню моря",
-          "unit": "гПа",
-          "ui": {
-            "group": 15,
-            "editor": {
-              "editorType": "dxNumberBox",
-              "label": {
-                "text": "Давление"
               },
               "editorOptions": {
                 "readOnly": true
@@ -1068,8 +1031,45 @@
             "chart": {}
           }
         },
+        "pressure": {
+          "type": "number",
+          "nullable": true,
+          "description": "Атмосферное давление, приведенное к уровню моря",
+          "unit": "гПа",
+          "ui": {
+            "group": 15,
+            "editor": {
+              "editorType": "dxNumberBox",
+              "label": {
+                "text": "Давление"
+              },
+              "editorOptions": {
+                "readOnly": true
+              },
+              "visible": false
+            },
+            "chart": {}
+          }
+        },
         "wind": {
           "$ref": "#/$defs/WeatherWindModel"
+        },
+        "icon": {
+          "type": "string",
+          "description": "Код значка погоды провайдера с признаком дня или ночи, например 04d",
+          "ui": {
+            "group": 15,
+            "editor": {
+              "editorType": "dxTextBox",
+              "label": {
+                "text": "Код значка погоды"
+              },
+              "editorOptions": {
+                "readOnly": true
+              },
+              "visible": false
+            }
+          }
         }
       },
       "required": [
