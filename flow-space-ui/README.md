@@ -117,6 +117,9 @@ first within each group; equal values retain their incoming order. Properties
 without a finite numeric order follow the ordered fields in their existing order.
 Group placement still uses the separate `ui.groups[].order` setting.
 
+All device schemas reserve order 0 for `isConnected` and 1 for `timestamp`,
+placing them first in the device's first property group.
+
 Weather schemas use 10–80 for description, temperature, humidity, pressure,
 wind speed, wind direction, gusts and provider icon. Set the wind orders on
 the individual `WeatherWindModel` properties. This controls display regardless

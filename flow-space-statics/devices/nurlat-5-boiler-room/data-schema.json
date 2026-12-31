@@ -10,6 +10,7 @@
       "type": "boolean",
       "ui": {
         "group": 1,
+        "order": 0,
         "editor": {
           "editorType": "dxCheckBox",
           "label": {
@@ -911,6 +912,7 @@
       "description": "Время полного опроса, Unix milliseconds",
       "ui": {
         "group": 1,
+        "order": 1,
         "editor": {
           "editorType": "dxDateBox",
           "label": {

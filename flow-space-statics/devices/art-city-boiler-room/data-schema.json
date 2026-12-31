@@ -10,6 +10,7 @@
       "type": "boolean",
       "ui": {
         "group": 1,
+        "order": 0,
         "editor": {
           "editorType": "dxCheckBox",
           "label": {
@@ -27,6 +28,7 @@
       "description": "Время выполнения коллектора, Unix milliseconds; опрос ПЛК пока не подключен.",
       "ui": {
         "group": 1,
+        "order": 1,
         "editor": {
           "editorType": "dxDateBox",
           "label": {

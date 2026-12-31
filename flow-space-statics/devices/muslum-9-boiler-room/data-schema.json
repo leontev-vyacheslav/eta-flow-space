@@ -10,6 +10,7 @@
       "type": "boolean",
       "ui": {
         "group": 1,
+        "order": 0,
         "editor": {
           "editorType": "dxCheckBox",
           "editorOptions": {
@@ -953,6 +954,7 @@
       "$comment": "Node-RED collector Date.now(); Время формирования состояния",
       "ui": {
         "group": 1,
+        "order": 1,
         "editor": {
           "editorType": "dxDateBox",
           "label": {

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { getKeyValuePairs, getSchemaTypeInfo, sortSchemaPropertiesByOrder } from '../src/helpers/data-helper.ts';
 
@@ -46,11 +46,29 @@ test('weather display order follows every device schema instead of incoming stat
         const original = [...properties];
         const sorted = sortSchemaPropertiesByOrder(properties);
         assert.deepEqual(sorted.filter(property => property.propertiesChainValuePair.propertiesChain.startsWith('weather.')).map(property => property.propertiesChainValuePair.propertiesChain), expected, code);
-        assert.deepEqual(sorted.filter(property => !property.propertiesChainValuePair.propertiesChain.startsWith('weather.')).map(property => property.propertiesChainValuePair.propertiesChain), ['timestamp', 'isConnected'], code);
+        assert.deepEqual(sorted.slice(0, 2).map(property => property.propertiesChainValuePair.propertiesChain), ['isConnected', 'timestamp'], code);
         assert.deepEqual(properties, original, `${code}: input order must remain intact`);
 
         const partial = properties.filter(property => !['weather.icon', 'weather.wind.gust'].includes(property.propertiesChainValuePair.propertiesChain));
         assert.deepEqual(sortSchemaPropertiesByOrder(partial).filter(property => property.propertiesChainValuePair.propertiesChain.startsWith('weather.')).map(property => property.propertiesChainValuePair.propertiesChain), expected.filter(field => !['weather.icon', 'weather.wind.gust'].includes(field)), code);
+    }
+});
+
+test('all device schemas put connection status and timestamp before other properties', () => {
+    const devices = new URL('../../flow-space-statics/devices/', import.meta.url);
+    for (const entry of readdirSync(devices, { withFileTypes: true }).filter(entry => entry.isDirectory())) {
+        const schema = JSON.parse(readFileSync(new URL(`${entry.name}/data-schema.json`, devices), 'utf8'));
+        const fields = Object.keys(schema.properties).filter(field => !['isConnected', 'timestamp'].includes(field)).reverse();
+        const properties = [...fields, 'timestamp', 'isConnected'].map(field => ({
+            typeInfo: getSchemaTypeInfo(field, schema),
+            propertiesChainValuePair: { propertiesChain: field, value: null },
+        })).filter(property => property.typeInfo?.ui);
+        const sorted = sortSchemaPropertiesByOrder(properties);
+        assert.deepEqual(sorted.slice(0, 2).map(property => property.propertiesChainValuePair.propertiesChain), ['isConnected', 'timestamp'], entry.name);
+        const groups = schema.ui.groups;
+        const firstGroup = [...groups].sort((left, right) => left.order - right.order)[0];
+        assert.equal(schema.properties.isConnected.ui.group, firstGroup.id, entry.name);
+        assert.equal(schema.properties.timestamp.ui.group, firstGroup.id, entry.name);
     }
 });
 
