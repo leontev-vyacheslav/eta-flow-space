@@ -139,6 +139,44 @@ shared weather collection continue running.
 | `2026-12-24-fix-tsarevo2-pump-emergencies.sql` | not yet; extends НС1 reason 13 and adds НП1/НП2 reasons 34/35; deploy the corrected collector first; 200 collector/evaluator and 33 disposable PostgreSQL checks passed |
 | `2026-12-25-add-statum-emergency-rules.sql` | not yet; extends reasons 13–27 and adds НП1/НП2 32/33 and ЩУК 34; 1,845 evaluator and 72 disposable PostgreSQL checks passed |
 | `2026-12-29-add-device-enabled.sql` | not yet; adds the non-null `isEnabled` flag, defaulting to true; deploy the API, reporting service and shared Node-RED helper after applying |
+| `2026-12-31-add-verkhny-uslon-boiler-rooms.sql` | reported applied by the user on 2026-12-31; target database and live state not independently verified; both Верхний Услон rooms, locations, diagram selectors and shared watcher links; 24 isolated PostgreSQL checks passed |
+| `2026-12-31-link-comfort-nodered-b-flows.sql` | not yet; links Comfort-14/23 to their prepared Node-RED B tab UIDs; apply after registration and before flow deployment; 13 isolated PostgreSQL checks passed |
+| `2026-12-31-update-comfort-boiler-room-names.sql` | not yet; updates existing device/flow names to «Котельная Комфорт-14» and «Котельная Комфорт-23»; apply after registration; 13 isolated PostgreSQL checks passed |
+
+The 31 December Верхний Услон migration prepares `comfort-14-boiler-room`
+(Комфорт-AMK-1,4-ГД, **55.743111, 48.977720**) and
+`comfort-23-boiler-room` (Комфорт-AMK-2,3-ГД, **55.742921, 48.977647**).
+Both use locality `с. Верхний Услон`; only the supplied village name is stored
+as the address. The nearby positions remain separate locations. Defaults are a
+10-minute state TTL/history interval, orders 13/14, own diagram selectors and
+access for `admin-boiler-watcher` and `boiler-watcher`. Controller types and flow
+UIDs remain unset; emergency registration awaits real telemetry. The migration
+is atomic and idempotent, repairs missing links, preserves existing metadata,
+and rejects conflicting flow/location/diagram registrations. It also works before
+the separate device-enabled migration and preserves existing monitoring flags.
+Publish the prepared static assets when applying it; no table or ORM change is
+needed. Device-specific details and integration steps are in the
+[first room's README](../flow-space-statics/devices/comfort-14-boiler-room/README.md)
+and [second room's README](../flow-space-statics/devices/comfort-23-boiler-room/README.md).
+
+Registration reruns intentionally preserve existing names. After registration is
+applied, use `2026-12-31-update-comfort-boiler-room-names.sql` to apply the shorter
+device and flow display names. This follow-up updates only `name` and `updatedAt`,
+preserves timestamps on identical reruns, and rejects missing or conflicting
+registrations atomically. Codes, descriptions, coordinates, access, history and
+collector bindings remain unchanged. Device/flow API metadata is cached for up
+to five minutes; reload the UI after the cache expires.
+
+The separate Comfort UID-link migration associates `comfort-14-boiler-room` with
+Node-RED B tab `021b2405a6dd140b` and `comfort-23-boiler-room` with tab
+`9f21270bdd564262`. Apply it before deploying the prepared B tabs, then wait for
+the normal five-minute device-pool sync and confirm each cached device's UID and
+location coordinates. It preserves all existing names, locations, access, history
+and settings; identical reruns preserve timestamps. Missing, duplicate, shared or
+conflicting flow registrations abort both links atomically. No alarm registration
+is added: the starter flows collect timestamp and optional cached weather, and
+their availability does not establish a PLC connection. Check B's shared-helper
+runtime dependency and follow [its deployment order](../flow-space-nodered-b/README.md#deployment-order).
 
 The 25 December Statum migration extends reasons **13–27** to trigger on equipment
 fault status **or** a named numeric alarm code, and adds **32 / 33** for the two

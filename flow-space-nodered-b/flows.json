@@ -5438,5 +5438,211 @@
         "wires": [
             []
         ]
+    },
+    {
+        "id": "021b2405a6dd140b",
+        "type": "tab",
+        "label": "comfort-14-boiler-room",
+        "disabled": false,
+        "info": "Котельная Комфорт-14, с. Верхний Услон. Initial collection stores the execution timestamp every 60 s and optional cached weather. Weather runs independently every 600 s; its output is disconnected. No PLC is polled and collector availability does not establish equipment health. Apply the Node-RED B flow UID migration and wait for device metadata sync before deployment. Controller model, endpoint, protocol/register map and alarms remain pending.",
+        "env": []
+    },
+    {
+        "id": "954a162e578adf9c",
+        "type": "comment",
+        "z": "021b2405a6dd140b",
+        "name": "comfort-14-boiler-room — Котельная Комфорт-14",
+        "info": "Timestamp and independent cached weather only. Add confirmed PLC polling and equipment mappings later. No equipment readings or alarm states are generated.",
+        "x": 300,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "f095f26968aa5e50",
+        "type": "inject",
+        "z": "021b2405a6dd140b",
+        "name": "collector timer (60 s)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "60",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 170,
+        "y": 140,
+        "wires": [
+            [
+                "7a807735e33b7cf7"
+            ]
+        ]
+    },
+    {
+        "id": "7a807735e33b7cf7",
+        "type": "function",
+        "z": "021b2405a6dd140b",
+        "name": "collect-device-state",
+        "func": "const { getWeatherStateFromCacheAsync, storeDeviceStateToCacheAsync } = global.get('helpers');\n\nconst DEVICE_CODE = 'comfort-14-boiler-room';\nconst flowUid = node.path.split('/').find((part) => part.length > 0);\nconst deviceState = {\n    // Collector execution time, Unix milliseconds; no PLC is polled yet.\n    timestamp: Date.now(),\n};\n\nconst weather = await getWeatherStateFromCacheAsync(global, DEVICE_CODE, flowUid, node);\nif (weather) {\n    deviceState.weather = weather;\n}\nawait storeDeviceStateToCacheAsync(global, DEVICE_CODE, deviceState, flowUid);\nmsg.deviceState = deviceState;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 140,
+        "wires": [
+            [
+                "bc420823c3389468"
+            ]
+        ]
+    },
+    {
+        "id": "bc420823c3389468",
+        "type": "debug",
+        "z": "021b2405a6dd140b",
+        "name": "comfort-14 state",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "deviceState",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 740,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "f962326ef639ddd0",
+        "type": "subflow:00a0617d2752349c",
+        "z": "021b2405a6dd140b",
+        "name": "comfort-14-weather",
+        "env": [
+            {
+                "name": "INTERVAL",
+                "value": "600",
+                "type": "num"
+            },
+            {
+                "name": "DEVICE_CODE",
+                "value": "comfort-14-boiler-room",
+                "type": "str"
+            }
+        ],
+        "x": 170,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9f21270bdd564262",
+        "type": "tab",
+        "label": "comfort-23-boiler-room",
+        "disabled": false,
+        "info": "Котельная Комфорт-23, с. Верхний Услон. Initial collection stores the execution timestamp every 60 s and optional cached weather. Weather runs independently every 600 s; its output is disconnected. No PLC is polled and collector availability does not establish equipment health. Apply the Node-RED B flow UID migration and wait for device metadata sync before deployment. Controller model, endpoint, protocol/register map and alarms remain pending.",
+        "env": []
+    },
+    {
+        "id": "e12309a3ba545eb6",
+        "type": "comment",
+        "z": "9f21270bdd564262",
+        "name": "comfort-23-boiler-room — Котельная Комфорт-23",
+        "info": "Timestamp and independent cached weather only. Add confirmed PLC polling and equipment mappings later. No equipment readings or alarm states are generated.",
+        "x": 300,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "4d3fb2cb55a1d43e",
+        "type": "inject",
+        "z": "9f21270bdd564262",
+        "name": "collector timer (60 s)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "60",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 170,
+        "y": 140,
+        "wires": [
+            [
+                "0366ab2198498866"
+            ]
+        ]
+    },
+    {
+        "id": "0366ab2198498866",
+        "type": "function",
+        "z": "9f21270bdd564262",
+        "name": "collect-device-state",
+        "func": "const { getWeatherStateFromCacheAsync, storeDeviceStateToCacheAsync } = global.get('helpers');\n\nconst DEVICE_CODE = 'comfort-23-boiler-room';\nconst flowUid = node.path.split('/').find((part) => part.length > 0);\nconst deviceState = {\n    // Collector execution time, Unix milliseconds; no PLC is polled yet.\n    timestamp: Date.now(),\n};\n\nconst weather = await getWeatherStateFromCacheAsync(global, DEVICE_CODE, flowUid, node);\nif (weather) {\n    deviceState.weather = weather;\n}\nawait storeDeviceStateToCacheAsync(global, DEVICE_CODE, deviceState, flowUid);\nmsg.deviceState = deviceState;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 140,
+        "wires": [
+            [
+                "c5b261bbc1c1d100"
+            ]
+        ]
+    },
+    {
+        "id": "c5b261bbc1c1d100",
+        "type": "debug",
+        "z": "9f21270bdd564262",
+        "name": "comfort-23 state",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "deviceState",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 740,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "6c5fa6f5d0c4b92c",
+        "type": "subflow:00a0617d2752349c",
+        "z": "9f21270bdd564262",
+        "name": "comfort-23-weather",
+        "env": [
+            {
+                "name": "INTERVAL",
+                "value": "600",
+                "type": "num"
+            },
+            {
+                "name": "DEVICE_CODE",
+                "value": "comfort-23-boiler-room",
+                "type": "str"
+            }
+        ],
+        "x": 170,
+        "y": 240,
+        "wires": [
+            []
+        ]
     }
 ]

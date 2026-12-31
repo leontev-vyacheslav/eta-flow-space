@@ -1,7 +1,8 @@
 # Node-RED instance B
 
 The second Node-RED (`eta-flow-space-nodered-b` in `docker-compose.yaml`, editor on port 1896) owns the
-Gagarin, Komarova, Kirov, Muslum-7, Muslum-9 and Nurlat-5 boiler-room tabs in this export.
+Gagarin, Komarova, Kirov, Muslum-7, Muslum-9, Nurlat-5, Comfort-14 and Comfort-23
+boiler-room tabs in this export. The Comfort tabs are prepared locally and have not been deployed.
 Instance A (`eta-flow-space-nodered-a`, port 1895, folder `../flow-space-nodered-a`) polls other sites.
 
 - **This folder is its user directory** (`/data`): `flows.json` (the boiler-room tabs and their shared subflows),
@@ -31,9 +32,10 @@ collector stores state under `DEVICE_CODE = 'nurlat-5-boiler-room'`. The [site R
 records the temporary `.249 → .246/B` forwarding path, source inventory and live verification.
 Check the running B editor separately before assuming that a local export is deployed.
 
-Each of the six boiler-room tabs has one independent **Weather** subflow instance:
-`gagarin-weather`, `komarova-weather`, `kirov-weather`, `muslum-7-weather`, `muslum-9-weather`
-and the existing `nurlat-5-weather`. All use the same subflow definition and existing shared helpers.
+Each of the eight boiler-room tabs has one independent **Weather** subflow instance:
+`gagarin-weather`, `komarova-weather`, `kirov-weather`, `muslum-7-weather`,
+`muslum-9-weather`, `nurlat-5-weather`, `comfort-14-weather` and `comfort-23-weather`.
+All use the same subflow definition and existing shared helpers.
 The entire weather group, including its timer, request/error handling and initially inactive debug
 node, is inside the subflow. Its two instance properties are `INTERVAL` (seconds; positive, at most
 2147483; default `1800` = 30 minutes) and `DEVICE_CODE` (required; `nurlat-5-boiler-room` here).
@@ -59,7 +61,8 @@ Optional fields remain absent when the provider omits them. TTL is three `INTERV
 the default 30-minute polling. Request failures leave the previous entry and its expiry untouched.
 Request/validation/Redis errors produce a status and warning and emit no output. The cache value and
 expiry are written together in one Redis SET operation.
-The full provider response remains in this separate cache. On every successful PLC poll,
+The full provider response remains in this separate cache. On every successful PLC poll
+(or Comfort timestamp timer),
 `collect-device-state` in every B boiler-room tab reads that device's current location cache and optionally adds
 `weather: { temp, pressure, humidity, wind: { speed, deg, gust } }` before storing device state.
 Temperature is °C, pressure is hPa, humidity is %, wind speeds are m/s and direction is degrees.
@@ -68,7 +71,7 @@ Missing/expired/malformed weather produces no `weather` object. Read errors warn
 state storage. `tempOutAir` remains the controller's measured outdoor temperature. The API's normal JSON state history now
 includes this optional object in future samples; existing historical states remain valid without it.
 
-All six collectors additionally copy optional `weather.description` and `weather.icon` from the first
+All eight collectors additionally copy optional `weather.description` and `weather.icon` from the first
 provider condition (`data.weather[0]`). Their diagrams show temperature above a wrapping description
 beside the station icon. Both labels use 8 px and stay blank when missing. Descriptions wrap to two
 lines; longer text uses an ellipsis and remains available in full in the weather popover.
@@ -84,6 +87,68 @@ Helper/subflow cache checks: `node flow-space-nodered-a/src/helpers/store-weathe
 (run from the repository root; Redis is mocked and no external requests are made).
 Collector/cache-read/schema checks: `node flow-space-nodered-a/src/helpers/get-weather-from-cache.test.js`
 (also mocked; verifies weather is optional and PLC storage continues on weather-cache errors).
+
+## Comfort-14 and Comfort-23 starter flows — 31 December 2026
+
+The two new tabs are prepared in `flows.json`; no running B editor or production
+cache has been changed. Their initial collection is execution timestamp plus
+optional cached weather. Controller identity, protocol, connection and register
+maps have not been supplied, so no PLC or equipment state is generated.
+
+| Device / tab label | Tab UID |
+| --- | --- |
+| `comfort-14-boiler-room` | `021b2405a6dd140b` |
+| `comfort-23-boiler-room` | `9f21270bdd564262` |
+
+Each tab contains a comment, `collector timer (60 s)`, `collect-device-state`, an
+inactive debug node, and one independent shared Weather instance. The collector
+starts after 5 seconds and then runs every 60 seconds. Weather starts after
+30 seconds, repeats every 600 seconds and has a disconnected output; the next
+collector execution consumes available cached weather. The weather TTL is
+1800 seconds, and the registered default device-state TTL is 600 seconds.
+
+The collector reuses `getWeatherStateFromCacheAsync` and
+`storeDeviceStateToCacheAsync` from the shared helpers, passes an explicit device
+code and the owning tab UID, and awaits storage before returning its debug message.
+Missing/invalid weather is omitted; weather read errors warn and still permit
+state storage. Zero/negative temperatures are retained. Unknown devices or wrong
+UIDs reject storage; disabled devices retain the shared helper's skip behavior.
+The API's `isConnected` describes collector-state availability at this stage,
+not a PLC connection. The two schemas document this distinction.
+
+### Deployment order
+
+1. Apply [the UID-link migration](../database/migrations/2026-12-31-link-comfort-nodered-b-flows.sql)
+   after registration. It changes only the two owning `flow.uid` values and their
+   timestamps, preserves identical reruns and rejects conflicting registrations.
+2. Let the normal five-minute device-pool sync publish the new UIDs and both
+   registered location coordinates. Confirm each cached device matches its tab.
+3. Confirm B's runtime exposes the shared `getWeatherStateFromCacheAsync` helper
+   and has the existing `OPENWEATHER_API_KEY`. The helper refactor in A's README
+   is documented as not yet deployed: if still pending, deploying flow JSON alone
+   does not reload helpers; include the shared helper deployment and a B restart
+   in the authorized deployment. No helper source or shared subflow is changed here.
+4. Reload the running B editor and compare it with this checkout before importing
+   just the two new tabs. Preserve newer server edits and existing polling; no
+   A/C flow export changes are needed. Publish both updated schemas and manifest.
+5. Verify recurring timestamp/weather states and device ownership before adding
+   PLC polling or emergency rules. Timestamp availability does not prove PLC health.
+
+Focused offline checks (mock Redis; no external weather request or PLC connection):
+
+```bash
+node --test --test-isolation=none \
+  flow-space-nodered-b/comfort-flows.test.js \
+  flow-space-nodered-a/src/helpers/get-weather-from-cache.test.js \
+  flow-space-nodered-a/src/helpers/store-weather-to-cache.test.js
+python3 flow-space-nodered-a/flows-diff.py HEAD flow-space-nodered-b/flows.json
+```
+
+All 218 prior B nodes, including the shared Weather definition, remain unchanged.
+The existing all-B weather regression now checks a PLC outdoor-temperature field
+only when the site's schema defines one, while keeping the same PLC assertions
+for the six integrated sites. Comfort's new tests exercise the actual collector
+functions and shared storage helpers, including cross-room isolation and failures.
 
 **Permissions on the server**: git writes this folder as the deploying user (uid 1001), Node-RED runs as uid 1000.
 Both can write when the group is node-red and folders carry the setgid bit (once, after the folder first arrives):

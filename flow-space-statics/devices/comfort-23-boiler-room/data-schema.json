@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "comfort-23-boiler-room",
+  "description": "Блочно-модульная котельная Комфорт-AMK-2,3-ГД, с. Верхний Услон. Базовая схема состояния; оборудование пока не настроено.",
+  "$comment": "Initial timestamp/weather collection: isConnected is supplied by the API from collector state availability and does not test the PLC link. timestamp is the collector execution time in Unix milliseconds, optional for the API offline state. Weather is optional cached provider data. Controller channels and alarm states await confirmed mappings. All editors are read-only.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "isConnected": {
+      "type": "boolean",
+      "ui": {
+        "group": 1,
+        "order": 0,
+        "editor": {
+          "editorType": "dxCheckBox",
+          "label": {
+            "text": "На связи"
+          },
+          "editorOptions": {
+            "readOnly": true
+          }
+        }
+      },
+      "description": "Доступность состояния коллектора; не подтверждает связь с ПЛК."
+    },
+    "timestamp": {
+      "type": "integer",
+      "description": "Время выполнения коллектора, Unix milliseconds; опрос ПЛК пока не подключён.",
+      "ui": {
+        "group": 1,
+        "order": 1,
+        "editor": {
+          "editorType": "dxDateBox",
+          "label": {
+            "text": "Время опроса"
+          },
+          "editorOptions": {
+            "readOnly": true,
+            "type": "datetime",
+            "displayFormat": "dd.MM.yyyy HH:mm:ss"
+          }
+        }
+      }
+    },
+    "weather": {
+      "$ref": "#/$defs/WeatherModel"
+    }
+  },
+  "required": [
+    "isConnected"
+  ],
+  "$defs": {
+    "WeatherModel": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Погода из Redis-кэша; объект отсутствует, если доступных данных нет.",
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Описание погоды из первого элемента weather провайдера",
+          "ui": {
+            "group": 2,
+            "order": 10,
+            "editor": {
+              "editorType": "dxTextBox",
+              "label": {
+                "text": "Описание погоды"
+              },
+              "editorOptions": {
+                "readOnly": true
+              },
+              "visible": false
+            }
+          }
+        },
+        "temp": {
+          "type": "number",
+          "description": "Температура наружного воздуха",
+          "unit": "°C",
+          "ui": {
+            "group": 2,
+            "order": 20,
+            "editor": {
+              "editorType": "dxNumberBox",
+              "label": {
+                "text": "Температура воздуха"
+              },
+              "editorOptions": {
+                "readOnly": true
+              },
+              "visible": false
+            },
+            "chart": {}
+          }
+        },
+        "humidity": {
+          "type": "number",
+          "nullable": true,
+          "description": "Относительная влажность воздуха",
+          "unit": "%",
+          "ui": {
+            "group": 2,
+            "order": 30,
+            "editor": {
+              "editorType": "dxNumberBox",
+              "label": {
+                "text": "Влажность воздуха"
+              },
+              "editorOptions": {
+                "readOnly": true
+              },
+              "visible": false
+            },
+            "chart": {}
+          }
+        },
+        "pressure": {
+          "type": "number",
+          "nullable": true,
+          "description": "Атмосферное давление, приведенное к уровню моря",
+          "unit": "гПа",
+          "ui": {
+            "group": 2,
+            "order": 40,
+            "editor": {
+              "editorType": "dxNumberBox",
+              "label": {
+                "text": "Давление"
+              },
+              "editorOptions": {
+                "readOnly": true
+              },
+              "visible": false
+            },
+            "chart": {}
+          }
+        },
+        "wind": {
+          "$ref": "#/$defs/WeatherWindModel"
+        },
+        "icon": {
+          "type": "string",
+          "description": "Код значка погоды провайдера с признаком дня или ночи, например 04d",
+          "ui": {
+            "group": 2,
+            "order": 80,
+            "editor": {
+              "editorType": "dxTextBox",
+              "label": {
+                "text": "Код значка погоды"
+              },
+              "editorOptions": {
+                "readOnly": true
+              },
+              "visible": false
+            }
+          }
+        }
+      },
+      "required": [
+        "temp",
+        "pressure",
+        "humidity"
+      ]
+    },
+    "WeatherWindModel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "speed": {
+          "type": "number",
+          "nullable": true,
+          "description": "Скорость ветра",
+          "unit": "м/с",
+          "ui": {
+            "group": 2,
+            "order": 50,
+            "editor": {
+              "editorType": "dxNumberBox",
+              "label": {
+                "text": "Скорость ветра"
+              },
+              "editorOptions": {
+                "readOnly": true
+              },
+              "visible": false
+            },
+            "chart": {}
+          }
+        },
+        "deg": {
+          "type": "number",
+          "nullable": true,
+          "description": "Направление, откуда дует ветер",
+          "unit": "°",
+          "ui": {
+            "group": 2,
+            "order": 60,
+            "editor": {
+              "editorType": "dxNumberBox",
+              "label": {
+                "text": "Направление ветра"
+              },
+              "editorOptions": {
+                "readOnly": true
+              },
+              "visible": false
+            },
+            "chart": {}
+          }
+        },
+        "gust": {
+          "type": "number",
+          "nullable": true,
+          "description": "Скорость порывов ветра; поле присутствует, если его вернул провайдер погоды",
+          "unit": "м/с",
+          "ui": {
+            "group": 2,
+            "order": 70,
+            "editor": {
+              "editorType": "dxNumberBox",
+              "label": {
+                "text": "Порывы ветра"
+              },
+              "editorOptions": {
+                "readOnly": true
+              },
+              "visible": false
+            },
+            "chart": {}
+          }
+        }
+      },
+      "required": [
+        "speed",
+        "deg"
+      ]
+    }
+  },
+  "ui": {
+    "groups": [
+      {
+        "id": 1,
+        "name": "state",
+        "caption": "Состояние",
+        "order": 100
+      },
+      {
+        "id": 2,
+        "name": "weather",
+        "caption": "Погода",
+        "order": 200
+      }
+    ]
+  }
+}

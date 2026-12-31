@@ -16,7 +16,7 @@ deployment order and the reversible database switch. No Node-RED flow edits are 
 
 ## Shared weather state mapping
 
-All 12 weather-enabled controller collectors in A and B use
+All 14 weather-enabled collectors in A and B use
 `getWeatherStateFromCacheAsync(global, deviceCode, flowUid, node)` from
 `global.get('helpers')`. It reads the existing location cache and uses the pure
 `mapWeatherToState` mapper to return the optional device-state `weather` object.

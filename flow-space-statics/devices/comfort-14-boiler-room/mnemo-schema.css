@@ -1,0 +1,21 @@
+#comfort14-mnemoschema [data-state] {
+    cursor: pointer;
+}
+
+#comfort14-mnemoschema text[data-state]:hover,
+#comfort14-mnemoschema #weather-description-box:hover #weather-description {
+    font-weight: bold;
+}
+
+#comfort14-mnemoschema use[data-state]:hover,
+#comfort14-mnemoschema rect[data-state]:hover {
+    stroke: #ffeb3b !important;
+    stroke-width: 1px !important;
+    filter: drop-shadow(0 0 4px rgba(255, 235, 59, 0.5));
+}
+
+@media (max-width: 599px) {
+    body:has(#comfort14-mnemoschema) .mnemoschema-popover .dx-overlay-content {
+        max-width: calc(100vw - 20px);
+    }
+}
