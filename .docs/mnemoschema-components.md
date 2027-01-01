@@ -62,6 +62,16 @@ neighbouring frames, tanks and equipment at normal/alarm/hover stroke widths; ad
 nearby placement rather than shrinking the value text. Wider frames may be used when
 the real value and units require more room. Larger parameter cards keep their own layout.
 
+An instrument's connection stem (sensor leg) is a **process pipe**, not part of
+the thin reading-frame outline. Use the same **1-unit stroke** as the attached
+pipe (`instrument.stemStrokeWidth`, equal to `pipe.strokeWidth`); non-gas legs
+are black. Draw straight legs with `<line>` and count them in the pipe-topology
+audit (`instrument.stemCountsAsPipe`). The sensor leg forms the third branch of
+a connected tee, which requires a **radius-1.5 junction dot**. Keep the tap
+separate from an existing equipment or makeup tee so it does not create an
+ambiguous four-way join. Move the frame, label, value and leg together when
+clearance requires a different tap position. Header cards have no process leg.
+
 When changing frame height, keep its top position and update attached stems and value
 alignment together. The older reference diagrams use 45-unit reading frames and earlier
 stroke/radius values. Their geometry is a starting point; the accepted defaults above
@@ -209,6 +219,10 @@ Count the incident pipe directions, including a pipe that continues through the 
 rather than the number of SVG path elements. A straight run has two segments, as does
 an elbow; neither gets a dot. Pipe endpoints and equipment ports also have no dot unless
 a third pipe segment joins there. Crossings separated by a bridge or gap are not junctions.
+
+Include instrument connection legs in this count. Their tap into a continuing
+pipe is a tee and always carries a dot; a thin instrument-frame stroke does not
+make its leg decorative. Do not exclude sensor legs from a topology audit.
 
 Check both ends of every pump branch against the actual header routing. In Tsarevo-2,
 the НС1 upper tee and НС4 lower tee carry dots; the НС1 lower elbow and НС4 upper elbow

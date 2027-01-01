@@ -19,3 +19,15 @@
         max-width: calc(100vw - 20px);
     }
 }
+
+/* Unmapped process symbols keep neutral state colours; hover adds no data popup. */
+#comfort23-mnemoschema .valve:hover .valve-body,
+#comfort23-mnemoschema .valve:hover .valve-stem,
+#comfort23-mnemoschema .valve:hover .valve-actuator,
+#comfort23-mnemoschema .pump:hover .pump-frame,
+#comfort23-mnemoschema .pump:hover .pump-state,
+#comfort23-mnemoschema .boiler:hover .boiler-frame {
+    stroke: #ffeb3b !important;
+    stroke-width: 1px !important;
+    filter: drop-shadow(0 0 4px rgba(255, 235, 59, 0.5));
+}

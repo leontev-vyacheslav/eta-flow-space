@@ -128,6 +128,12 @@ prove that only text and `aria-label` changed, and preserve original line ending
 - Keep each sensor frame, label, value anchor and stem aligned. Match the corresponding
   upper/lower sensor layout when requested. Maintain value/unit clearance at the agreed
   font size; use wider frames where real values need them, as allowed by the guide.
+- Treat every instrument connection leg as a process pipe: use the attached pipe's
+  1-unit stroke (`instrument.stemStrokeWidth`) and include the leg in junction audits
+  (`instrument.stemCountsAsPipe`). Add a radius-1.5 dot at its three-direction tee.
+  Keep the sensor tap separate from existing equipment/makeup tees; move the complete
+  aligned instrument if needed to avoid a four-way join. Reading-frame outlines
+  retain their own thin stroke; header cards have no process leg.
 - Move complete requested assemblies coherently. If longer inlet drops or another local
   clearance also change internal offsets, report that separately from the assembly's
   translation. Choose stem lengths and gaps for the actual layout and requested reference.
