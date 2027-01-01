@@ -50,7 +50,8 @@ chart metadata follow the existing ART City starter schema.
 
 The [SVG](mnemo-schema.svg) and [scoped CSS](mnemo-schema.css) provide a neutral
 placeholder with no invented equipment, readings or alarms. The canvas is
-`0 4 640 240`; the header frame is `(4, 8)`, `632 × 70`, radius 10. It uses the
+`0 4 736 485` (Spring-2 width/height, with this diagram's existing origin);
+the header frame is `(4, 8)`, `728 × 70`, radius 10. It uses the
 standard heading, date/time, top-right information icon, and the unchanged Nurlat-5
 weather station artwork. Weather offsets match the shared profile: 27 × 27 hitbox
 at `(13, 44)`, artwork at `(15, 45)`, 8 px temperature at `(45, 54)`, and 65 × 19
@@ -117,3 +118,21 @@ that define PLC temperature and allows the two timestamp-only starter schemas.
 
 No numeric device/flow/location IDs, gateway addresses, PLC channels, equipment
 counts or alarm rules have been guessed. These records need no table or ORM change.
+
+## Canvas dimensions — 1 January 2027
+
+Both Comfort diagrams use Spring-2's **736 × 485** viewBox dimensions. Their own
+origin `(0, 4)` is retained rather than copying Spring-2's layout-specific
+`(-98, 8)` origin. The header expands to 728 units with four-unit side insets;
+its heading is at x=368 and the information icon moves to x=712, preserving its
+right inset. Placeholder text follows the canvas centre, at x=368 and baselines
+260.5/280.5. Header height, fonts, weather artwork/hitbox/readout geometry, state
+bindings, IDs and CSS remain unchanged. The enlarged blank canvas is available
+for later equipment layout; no equipment is inferred.
+
+XML comparison confirms only eight geometry attributes on six elements change;
+all bindings, IDs, fonts and other artwork are preserved. Both diagrams passed
+local desktop/phone browser checks with synthetic data, including the moved
+information popup and weather popup. No browser errors or external requests were
+observed. Only the two SVG manifest hashes change. The change remains undeployed.
+[Before/after previews and measurements](../../../.previews/2027-01-01-comfort-viewbox/README.md).
